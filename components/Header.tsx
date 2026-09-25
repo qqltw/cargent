@@ -13,6 +13,9 @@ const NAV = [
   { label: "Вопросы", href: "/#faq" },
 ];
 
+// Кнопка «Войти» в платформу — временно скрыта, вернуть: true
+const SHOW_LOGIN = false;
+
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -53,9 +56,11 @@ export default function Header() {
         </nav>
 
         <div className="hidden items-center gap-5 lg:flex">
-          <a href="https://app.cargent.ru" className="text-[14px] text-ink/60 transition-colors duration-150 hover:text-ink">
-            Войти
-          </a>
+          {SHOW_LOGIN && (
+            <a href="https://app.cargent.ru" className="text-[14px] text-ink/60 transition-colors duration-150 hover:text-ink">
+              Войти
+            </a>
+          )}
           <Link
             href="/demo"
             className="inline-flex items-center rounded-[4px] bg-ink px-[1.2em] py-[0.62em] text-[14px] text-parchment transition-colors duration-150 ease-standard hover:bg-ink/85"
@@ -94,14 +99,16 @@ export default function Header() {
                 {item.label}
               </Link>
             ))}
-            <div className="mt-auto grid grid-cols-2 gap-2">
-              <a
-                href="https://app.cargent.ru"
-                onClick={() => setOpen(false)}
-                className="flex h-11 items-center justify-center rounded-[4px] bg-linen text-[14px]"
-              >
-                Войти
-              </a>
+            <div className={`mt-auto grid gap-2 ${SHOW_LOGIN ? "grid-cols-2" : ""}`}>
+              {SHOW_LOGIN && (
+                <a
+                  href="https://app.cargent.ru"
+                  onClick={() => setOpen(false)}
+                  className="flex h-11 items-center justify-center rounded-[4px] bg-linen text-[14px]"
+                >
+                  Войти
+                </a>
+              )}
               <Link
                 href="/demo"
                 onClick={() => setOpen(false)}
