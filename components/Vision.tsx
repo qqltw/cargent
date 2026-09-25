@@ -54,7 +54,7 @@ export default function Vision() {
               }`}
             />
             <p className="mt-5 font-mono text-[12px] text-ash">
-              {t.stage} · <span className={t.status === "работает" ? "text-verdant" : "text-amber"}>{t.status}</span>
+              {t.stage}
             </p>
             <h3 className="mt-3 text-[20px] leading-[1.3] tracking-[-0.005em] text-ink">{t.title}</h3>
             <p className="mt-3 text-[15px] leading-[1.5] text-driftwood">{t.text}</p>

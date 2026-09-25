@@ -75,13 +75,7 @@ export default function Integrations() {
           const logo = findLogo(p.slug);
           return (
             <li key={p.slug} className="flex flex-col rounded-[4px] border border-ink/[0.06] bg-bone p-6">
-              <div className="flex items-center justify-between font-mono text-[12px]">
-                <span className="text-ash">{p.kind}</span>
-                <span className="flex items-center gap-1.5 text-verdant">
-                  <span className="h-1.5 w-1.5 rounded-full bg-verdant" />
-                  работает
-                </span>
-              </div>
+              <p className="font-mono text-[12px] text-ash">{p.kind}</p>
               <div className="mt-8 flex h-16 items-center">
                 {logo ? (
                   <Image
