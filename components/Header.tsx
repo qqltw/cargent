@@ -29,7 +29,7 @@ export default function Header() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-150 ease-standard ${
-        scrolled || open ? "bg-parchment/90 backdrop-blur-md" : "bg-transparent"
+        scrolled || open ? "bg-canvas/90 backdrop-blur-md" : "bg-transparent"
       }`}
     >
       <div className="px-4 md:px-6">
@@ -56,7 +56,7 @@ export default function Header() {
           </a>
           <a
             href="#demo"
-            className="inline-flex items-center rounded-[4px] bg-ink px-[1.2em] py-[0.62em] text-[14px] text-parchment transition-colors duration-150 ease-standard hover:bg-ink/85"
+            className="inline-flex items-center rounded-[4px] bg-ink px-[1.2em] py-[0.62em] text-[14px] text-white transition-colors duration-150 ease-standard hover:bg-ink/85"
           >
             Запросить демо
           </a>
@@ -96,14 +96,14 @@ export default function Header() {
               <a
                 href="#login"
                 onClick={() => setOpen(false)}
-                className="flex h-11 items-center justify-center rounded-[4px] bg-linen text-[14px]"
+                className="flex h-11 items-center justify-center rounded-[4px] bg-fog text-[14px]"
               >
                 Войти
               </a>
               <a
                 href="#demo"
                 onClick={() => setOpen(false)}
-                className="flex h-11 items-center justify-center rounded-[4px] bg-ink text-[14px] text-parchment"
+                className="flex h-11 items-center justify-center rounded-[4px] bg-ink text-[14px] text-white"
               >
                 Запросить демо
               </a>
