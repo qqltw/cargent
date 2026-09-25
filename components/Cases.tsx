@@ -1,45 +1,11 @@
 "use client";
 
 import { motion } from "motion/react";
+import type { CaseStudy, ClientLogo } from "@/lib/content";
+import LogoImage from "./LogoImage";
 import { Section, SectionHead, reveal } from "./ui";
 
-// TODO: заменить на реальные кейсы и цифры клиентов, убрать метку «пример кейса»
-const CASES = [
-  {
-    who: "Экспедиторская компания",
-    meta: "Москва · 6 логистов · 60+ заявок в день",
-    problem: "Логисты не успевали обзвонить базу, часть заявок уходила конкурентам ещё до того, как находилась машина.",
-    did: "Подключили агента поиска на базу из 1 200 перевозчиков и ATI.SU, задали коридоры ставок по ключевым направлениям.",
-    results: [
-      { value: "3 ч → 40 мин", label: "среднее время поиска машины" },
-      { value: "+35%", label: "закрытых заявок без найма" },
-    ],
-  },
-  {
-    who: "Производство стройматериалов",
-    meta: "Центральный ФО · 2 склада · регулярные рейсы",
-    problem: "Клиенты звонили с вопросом «где груз?», а о срывах выгрузки узнавали постфактум.",
-    did: "Запустили контроль перевозки с тремя звонками на рейс и входящую линию для получателей.",
-    results: [
-      { value: "−70%", label: "звонков «где груз?» логистам" },
-      { value: "за 2–3 ч", label: "до выгрузки видно риск срыва" },
-    ],
-  },
-  {
-    who: "Транспортная компания",
-    meta: "Юг России · собственный парк 40 машин",
-    problem: "Ночью и в выходные обращения водителей и клиентов терялись, утро начиналось с разбора пропущенных.",
-    did: "Подключили входящую линию 24/7 с передачей карточек обращений в Битрикс24.",
-    results: [
-      { value: "0", label: "потерянных обращений" },
-      { value: "18%", label: "обращений приходят вне рабочего времени" },
-    ],
-  },
-];
-
-const LOGOS = Array.from({ length: 6 });
-
-export default function Cases() {
+export default function Cases({ cases, logos }: { cases: CaseStudy[]; logos: ClientLogo[] }) {
   return (
     <Section id="cases" className="bg-bone">
       <SectionHead
@@ -49,16 +15,16 @@ export default function Cases() {
       />
 
       <div className="mt-14 space-y-2">
-        {CASES.map((c, i) => (
+        {cases.map((c, i) => (
           <motion.article
-            key={c.who}
+            key={c.id}
             {...reveal(i * 0.05)}
             className="grid gap-8 rounded-[4px] border border-ink/[0.06] bg-parchment p-6 md:p-8 lg:grid-cols-[3fr_6fr_3fr] lg:gap-10"
           >
             <div>
-              <span className="font-mono text-[11px] text-mist">пример кейса</span>
-              <h3 className="mt-2 text-[22px] leading-[1.3] tracking-[-0.005em] text-ink">{c.who}</h3>
-              <p className="mt-2 font-mono text-[12px] leading-[1.6] text-ash">{c.meta}</p>
+              {c.isExample && <span className="font-mono text-[11px] text-mist">пример кейса</span>}
+              <h3 className="mt-2 text-[22px] leading-[1.3] tracking-[-0.005em] text-ink">{c.company}</h3>
+              {c.meta && <p className="mt-2 font-mono text-[12px] leading-[1.6] text-ash">{c.meta}</p>}
             </div>
 
             <div className="grid gap-6 sm:grid-cols-2">
@@ -68,7 +34,7 @@ export default function Cases() {
               </div>
               <div>
                 <p className="font-mono text-[12px] text-ash">Что сделали</p>
-                <p className="mt-2 text-[15px] leading-[1.5] text-ink">{c.did}</p>
+                <p className="mt-2 text-[15px] leading-[1.5] text-ink">{c.solution}</p>
               </div>
             </div>
 
@@ -87,14 +53,20 @@ export default function Cases() {
       <motion.div {...reveal()} className="mt-20">
         <p className="font-mono text-[12px] text-ash">Нам уже доверяют</p>
         <ul className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
-          {LOGOS.map((_, i) => (
-            <li
-              key={i}
-              className="flex h-16 items-center justify-center rounded-[4px] bg-linen font-mono text-[12px] text-ink/40"
-            >
-              логотип
-            </li>
-          ))}
+          {logos.length
+            ? logos.map((l) => (
+                <li key={l.id} className="flex h-20 items-center justify-center rounded-[4px] bg-linen px-5">
+                  {l.logo && <LogoImage logo={l.logo} alt={l.name} height={32} />}
+                </li>
+              ))
+            : Array.from({ length: 6 }, (_, i) => (
+                <li
+                  key={i}
+                  className="flex h-20 items-center justify-center rounded-[4px] bg-linen font-mono text-[12px] text-ink/40"
+                >
+                  логотип
+                </li>
+              ))}
         </ul>
       </motion.div>
     </Section>

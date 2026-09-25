@@ -1,43 +1,8 @@
-import fs from "node:fs";
-import path from "node:path";
-import Image from "next/image";
+import type { Integration, Partner } from "@/lib/content";
+import LogoImage from "./LogoImage";
 import { Section, SectionHead } from "./ui";
 
-// Логотип партнёра подхватывается из public/partners/<slug>.png, иначе — текстовый знак
-const PARTNERS = [
-  {
-    slug: "ati",
-    name: "ATI.SU",
-    logoH: 54,
-    kind: "Биржа грузоперевозок",
-    text: "Берёт заявки и контакты перевозчиков с биржи — агент звонит не только по вашей базе.",
-  },
-  {
-    slug: "bitrix24",
-    name: "Битрикс24",
-    logoH: 36,
-    kind: "CRM",
-    text: "Создаёт и обновляет карточку перевозчика: итоги звонков, ставки, записи разговоров.",
-  },
-  {
-    slug: "1c",
-    name: "1С",
-    logoH: 64,
-    kind: "Учётная система",
-    text: "Передаёт заявки, рейсы, согласованные ставки и статусы доставки.",
-  },
-];
-
-// Логотипы — PNG; размеры читаем из заголовка файла, чтобы сохранить пропорции
-function findLogo(slug: string) {
-  const file = path.join(process.cwd(), "public", "partners", `${slug}.png`);
-  if (!fs.existsSync(file)) return null;
-  const head = fs.readFileSync(file).subarray(16, 24);
-  return { src: `/partners/${slug}.png`, width: head.readUInt32BE(0), height: head.readUInt32BE(4) };
-}
-
-export default function Integrations() {
-  const beeline = findLogo("beeline");
+export default function Integrations({ partners, integrations }: { partners: Partner[]; integrations: Integration[] }) {
   return (
     <Section id="integrations">
       <SectionHead
@@ -46,50 +11,42 @@ export default function Integrations() {
         lead="Интеграции уже разработаны: подключаем их на этапе настройки, без доработок с вашей стороны."
       />
 
-      {/* TODO: уточнить формулировку партнёрства с билайном */}
-      <div className="mt-14 grid gap-6 rounded-[4px] border border-ink/[0.06] bg-bone p-6 md:grid-cols-[5fr_7fr] md:items-center md:gap-10 md:p-8">
-        <div className="flex h-20 items-center">
-          {beeline ? (
-            <Image
-              src={beeline.src}
-              alt="билайн"
-              width={beeline.width}
-              height={beeline.height}
-              style={{ height: 52, width: "auto" }}
-            />
-          ) : (
-            <span className="text-[40px] leading-none tracking-[-0.03em] text-ink">билайн</span>
-          )}
-        </div>
-        <div>
-          <p className="font-mono text-[12px] text-ash">Наш партнёр</p>
-          <p className="mt-3 text-[20px] leading-[1.4] tracking-[-0.005em] text-ink">
-            Работаем в партнёрстве с билайном — одним из крупнейших операторов связи в России.
-          </p>
-        </div>
+      <div className="mt-14 space-y-2">
+        {partners.map((p) => (
+          <div
+            key={p.id}
+            className="grid gap-6 rounded-[4px] border border-ink/[0.06] bg-bone p-6 md:grid-cols-[5fr_7fr] md:items-center md:gap-10 md:p-8"
+          >
+            <div className="flex h-20 items-center">
+              {p.logo ? (
+                <LogoImage logo={p.logo} alt={p.name} height={52} />
+              ) : (
+                <span className="text-[40px] leading-none tracking-[-0.03em] text-ink">{p.name}</span>
+              )}
+            </div>
+            <div>
+              <p className="font-mono text-[12px] text-ash">Наш партнёр</p>
+              <p className="mt-3 text-[20px] leading-[1.4] tracking-[-0.005em] text-ink">{p.description}</p>
+            </div>
+          </div>
+        ))}
       </div>
 
       <p className="mt-14 font-mono text-[12px] text-ash">Готовые интеграции</p>
       <ul className="mt-4 grid gap-2 md:grid-cols-3">
-        {PARTNERS.map((p) => {
-          const logo = findLogo(p.slug);
+        {integrations.map((p) => {
+          const logo = p.logo;
           return (
-            <li key={p.slug} className="flex flex-col rounded-[4px] border border-ink/[0.06] bg-bone p-6">
-              <p className="font-mono text-[12px] text-ash">{p.kind}</p>
+            <li key={p.id} className="flex flex-col rounded-[4px] border border-ink/[0.06] bg-bone p-6">
+              <p className="font-mono text-[12px] text-ash">{p.category}</p>
               <div className="mt-8 flex h-16 items-center">
                 {logo ? (
-                  <Image
-                    src={logo.src}
-                    alt={p.name}
-                    width={logo.width}
-                    height={logo.height}
-                    style={{ height: p.logoH, width: "auto" }}
-                  />
+                  <LogoImage logo={logo} alt={p.name} height={p.logoHeight} />
                 ) : (
                   <span className="text-[32px] leading-none tracking-[-0.02em] text-ink">{p.name}</span>
                 )}
               </div>
-              <p className="mt-6 text-[15px] leading-[1.5] text-driftwood">{p.text}</p>
+              <p className="mt-6 text-[15px] leading-[1.5] text-driftwood">{p.description}</p>
             </li>
           );
         })}

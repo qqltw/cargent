@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import Logo from "./Logo";
 import PhoneInput from "./PhoneInput";
+import { reachGoal } from "@/lib/analytics";
 import { isValidPhone } from "@/lib/phone";
 import { isValidEmail, isValidName } from "@/lib/validate";
 
@@ -51,6 +52,7 @@ export default function DemoFlow() {
       return;
     }
     setErrors({});
+    reachGoal("demo_email");
     window.history.pushState({ step: 2 }, "");
     setStep(2);
   }
@@ -72,6 +74,7 @@ export default function DemoFlow() {
         body: JSON.stringify({ email, firstName, lastName, phone, website }),
       });
       if (!res.ok) throw new Error(String(res.status));
+      reachGoal("demo_submit");
       setStep(3);
     } catch {
       setErrors({ form: "Не получилось отправить заявку. Попробуйте ещё раз или напишите нам в Telegram." });

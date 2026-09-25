@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import PhoneInput from "./PhoneInput";
 import { Section, reveal } from "./ui";
+import { reachGoal } from "@/lib/analytics";
 import { isValidPhone } from "@/lib/phone";
 
 const OFFERS = ["Демо-доступ на 20 минут", "Разбор процесса и расчёт тарифа"];
@@ -45,6 +46,7 @@ export default function Contact() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...data, phone, offer }),
       });
+      if (res.ok) reachGoal("lead_submit");
       setState(res.ok ? "done" : "error");
     } catch {
       setState("error");

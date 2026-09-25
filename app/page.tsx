@@ -11,8 +11,18 @@ import Products from "@/components/Products";
 import ProductShot from "@/components/ProductShot";
 import Vision from "@/components/Vision";
 import Why from "@/components/Why";
+import { getCases, getClientLogos, getIntegrations, getPartners } from "@/lib/content";
 
-export default function Home() {
+export const revalidate = 60;
+
+export default async function Home() {
+  const [cases, logos, partners, integrations] = await Promise.all([
+    getCases(),
+    getClientLogos(),
+    getPartners(),
+    getIntegrations(),
+  ]);
+
   return (
     <>
       <Header />
@@ -20,9 +30,9 @@ export default function Home() {
         <Hero shot={<ProductShot />} />
         <Problem />
         <Products />
-        <Integrations />
+        <Integrations partners={partners} integrations={integrations} />
         <Process />
-        <Cases />
+        <Cases cases={cases} logos={logos} />
         <Why />
         <Faq />
         <Vision />
