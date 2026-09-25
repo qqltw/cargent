@@ -10,7 +10,6 @@ const PARTNERS = [
     name: "ATI.SU",
     logoH: 54,
     kind: "Биржа грузоперевозок",
-    flow: "ATI.SU → Cargent",
     text: "Берёт заявки и контакты перевозчиков с биржи — агент звонит не только по вашей базе.",
   },
   {
@@ -18,7 +17,6 @@ const PARTNERS = [
     name: "Битрикс24",
     logoH: 36,
     kind: "CRM",
-    flow: "Cargent → Битрикс24",
     text: "Создаёт и обновляет карточку перевозчика: итоги звонков, ставки, записи разговоров.",
   },
   {
@@ -26,7 +24,6 @@ const PARTNERS = [
     name: "1С",
     logoH: 64,
     kind: "Учётная система",
-    flow: "Cargent → 1С",
     text: "Передаёт заявки, рейсы, согласованные ставки и статусы доставки.",
   },
 ];
@@ -99,9 +96,6 @@ export default function Integrations() {
                 )}
               </div>
               <p className="mt-6 text-[15px] leading-[1.5] text-driftwood">{p.text}</p>
-              <div className="mt-auto pt-6">
-                <p className="border-t border-ink/[0.06] pt-4 font-mono text-[12px] text-ink">{p.flow}</p>
-              </div>
             </li>
           );
         })}
