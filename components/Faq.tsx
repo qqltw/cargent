@@ -88,7 +88,7 @@ export default function Faq() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="max-w-[620px] pb-6 font-serif text-[18px] leading-[1.45] text-driftwood">{f.a}</p>
+                    <p className="max-w-[620px] pb-6 text-[18px] leading-[1.45] text-driftwood">{f.a}</p>
                   </div>
                 </div>
               </li>

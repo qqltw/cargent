@@ -17,7 +17,6 @@
   --color-crimson: #cf2d56;
 
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-garamond), "Iowan Old Style", Georgia, ui-serif, serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --radius-sm: 4px;

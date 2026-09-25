@@ -45,7 +45,7 @@ export function SectionHead({
           {title}
         </h2>
         {lead && (
-          <p className="mt-5 max-w-[560px] font-serif text-[19px] leading-[1.45] text-driftwood">{lead}</p>
+          <p className="mt-5 max-w-[560px] text-[18px] leading-[1.5] text-driftwood">{lead}</p>
         )}
       </div>
       {aside}

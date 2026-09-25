@@ -36,7 +36,7 @@ export default function Hero({ shot }: { shot: ReactNode }) {
 
           <motion.p
             {...rise(0.12)}
-            className="mt-6 max-w-[600px] font-serif text-[19px] leading-[1.45] text-driftwood md:text-[21px]"
+            className="mt-6 max-w-[600px] text-[18px] leading-[1.5] text-driftwood md:text-[20px]"
           >
             Голосовой агент обзванивает вашу базу и&nbsp;перевозчиков с&nbsp;ATI.SU, договаривается
             строго в&nbsp;пределах вашей ставки и&nbsp;созванивается с&nbsp;водителем до выгрузки.
@@ -49,6 +49,20 @@ export default function Hero({ shot }: { shot: ReactNode }) {
               Послушать звонок агента <span aria-hidden="true">→</span>
             </SecondaryButton>
           </motion.div>
+
+          <motion.a
+            {...rise(0.22)}
+            href="#integrations"
+            className="mt-6 inline-flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[12px] text-ash transition-colors hover:text-ink"
+          >
+            <span>Интеграции:</span>
+            <span className="text-ink">ATI.SU</span>
+            <span aria-hidden="true">·</span>
+            <span className="text-ink">Битрикс24</span>
+            <span aria-hidden="true">·</span>
+            <span className="text-ink">1С</span>
+            <span>→</span>
+          </motion.a>
         </div>
 
         <motion.dl

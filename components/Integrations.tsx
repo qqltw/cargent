@@ -1,0 +1,91 @@
+import fs from "node:fs";
+import path from "node:path";
+import Image from "next/image";
+import { Section, SectionHead } from "./ui";
+
+// Логотип партнёра подхватывается из public/partners/<slug>.svg|png, иначе — текстовый знак
+const PARTNERS = [
+  {
+    slug: "ati",
+    name: "ATI.SU",
+    kind: "Биржа грузоперевозок",
+    flow: "ATI.SU → Cargent",
+    text: "Берёт заявки и контакты перевозчиков с биржи — агент звонит не только по вашей базе.",
+  },
+  {
+    slug: "bitrix24",
+    name: "Битрикс24",
+    kind: "CRM",
+    flow: "Cargent → Битрикс24",
+    text: "Создаёт и обновляет карточку перевозчика: итоги звонков, ставки, записи разговоров.",
+  },
+  {
+    slug: "1c",
+    name: "1С",
+    kind: "Учётная система",
+    flow: "Cargent → 1С",
+    text: "Передаёт заявки, рейсы, согласованные ставки и статусы доставки.",
+  },
+];
+
+function findLogo(slug: string) {
+  const dir = path.join(process.cwd(), "public", "partners");
+  const file = ["svg", "png", "webp"].map((ext) => `${slug}.${ext}`).find((f) => fs.existsSync(path.join(dir, f)));
+  return file ? `/partners/${file}` : null;
+}
+
+export default function Integrations() {
+  return (
+    <Section id="integrations">
+      <SectionHead
+        eyebrow="Партнёры и интеграции"
+        title="Работает с системами, где уже живут ваши заявки"
+        lead="Интеграции уже разработаны: подключаем их на этапе настройки, без доработок с вашей стороны."
+      />
+
+      <ul className="mt-14 grid gap-2 md:grid-cols-3">
+        {PARTNERS.map((p) => {
+          const logo = findLogo(p.slug);
+          return (
+            <li key={p.slug} className="flex flex-col rounded-[4px] border border-ink/[0.06] bg-bone p-6">
+              <div className="flex items-center justify-between font-mono text-[12px]">
+                <span className="text-ash">{p.kind}</span>
+                <span className="flex items-center gap-1.5 text-verdant">
+                  <span className="h-1.5 w-1.5 rounded-full bg-verdant" />
+                  работает
+                </span>
+              </div>
+              <div className="mt-10 flex h-12 items-center">
+                {logo ? (
+                  <Image src={logo} alt={p.name} width={160} height={48} className="h-10 w-auto" />
+                ) : (
+                  <span className="text-[32px] leading-none tracking-[-0.02em] text-ink">{p.name}</span>
+                )}
+              </div>
+              <p className="mt-6 text-[15px] leading-[1.5] text-driftwood">{p.text}</p>
+              <div className="mt-auto pt-6">
+                <p className="border-t border-ink/[0.06] pt-4 font-mono text-[12px] text-ink">{p.flow}</p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div className="mt-2 grid gap-2 md:grid-cols-[1fr_2fr]">
+        <div className="flex items-baseline gap-4 rounded-[4px] bg-linen p-6">
+          <span className="text-[40px] leading-none tracking-[-0.03em] text-ink">20</span>
+          <span className="text-[15px] leading-[1.4] text-ink">интеграций в&nbsp;разработке</span>
+        </div>
+        <a
+          href="#contact"
+          className="group flex flex-col justify-center gap-1 rounded-[4px] border border-ink/[0.06] p-6 transition-colors duration-150 hover:bg-bone"
+        >
+          <span className="text-[18px] tracking-[-0.005em] text-ink">Нужна другая система?</span>
+          <span className="text-[15px] text-ember group-hover:underline">
+            Разработаем интеграцию под ваш процесс →
+          </span>
+        </a>
+      </div>
+    </Section>
+  );
+}

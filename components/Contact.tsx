@@ -49,7 +49,7 @@ export default function Contact() {
           <h2 className="mt-5 max-w-[560px] text-[clamp(32px,4vw,52px)] font-normal leading-[1.1] tracking-[-0.025em] text-ink">
             Поговорите с агентом сами — <span className="text-ember">бесплатно</span>
           </h2>
-          <p className="mt-6 max-w-[480px] font-serif text-[19px] leading-[1.45] text-driftwood">
+          <p className="mt-6 max-w-[480px] text-[18px] leading-[1.5] text-driftwood">
             Без настройки и обязательств. Оставьте телефон — дальше всё сделаем мы.
           </p>
 

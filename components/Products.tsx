@@ -151,7 +151,7 @@ export default function Products() {
                 </div>
                 <div>
                   <p className="font-mono text-[12px] text-ash">Что получаете</p>
-                  <p className="mt-3 font-serif text-[19px] leading-[1.4] text-ink">{seg.result}</p>
+                  <p className="mt-3 text-[18px] leading-[1.45] text-ink">{seg.result}</p>
                 </div>
               </motion.div>
             </AnimatePresence>

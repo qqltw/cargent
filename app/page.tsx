@@ -4,6 +4,7 @@ import Faq from "@/components/Faq";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import Integrations from "@/components/Integrations";
 import Problem from "@/components/Problem";
 import Process from "@/components/Process";
 import Products from "@/components/Products";
@@ -19,6 +20,7 @@ export default function Home() {
         <Hero shot={<ProductShot />} />
         <Problem />
         <Products />
+        <Integrations />
         <Process />
         <Cases />
         <Why />

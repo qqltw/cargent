@@ -35,7 +35,7 @@ export default function Problem() {
           <h2 className="mt-5 max-w-[420px] text-[clamp(28px,3vw,36px)] font-normal leading-[1.2] tracking-[-0.02em] text-ink">
             Если слышите это у&nbsp;себя в&nbsp;отделе — вы по адресу
           </h2>
-          <p className="mt-5 max-w-[400px] font-serif text-[19px] leading-[1.45] text-driftwood">
+          <p className="mt-5 max-w-[400px] text-[18px] leading-[1.5] text-driftwood">
             Так звучит логистика, которая упирается не в&nbsp;спрос, а&nbsp;в&nbsp;телефон логиста.
           </p>
         </motion.div>
@@ -48,7 +48,7 @@ export default function Problem() {
               className="grid gap-4 border-t border-stone py-8 first:border-t-0 first:pt-0 md:grid-cols-[1fr_180px] md:gap-8 md:py-10"
             >
               <div>
-                <blockquote className="font-serif text-[clamp(22px,2.2vw,28px)] leading-[1.3] text-ink">
+                <blockquote className="text-[clamp(22px,2.2vw,28px)] leading-[1.3] text-ink">
                   «{p.quote}»
                 </blockquote>
                 <p className="mt-4 max-w-[560px] text-[16px] leading-[1.5] text-driftwood">{p.text}</p>

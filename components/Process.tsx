@@ -143,7 +143,7 @@ export default function Process() {
               </div>
             ))}
           </dl>
-          <p className="mt-6 font-serif text-[19px] leading-[1.4] text-ink">
+          <p className="mt-6 text-[18px] leading-[1.45] text-ink">
             Базовый тариф — 44 900 ₽ против <span className="text-ember">96 000 ₽</span> за логиста в штате.
           </p>
           <div className="mt-6">
