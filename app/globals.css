@@ -11,8 +11,11 @@
   --color-ocean: #112b42;        /* Ocean Freight Blue */
   --color-khaki: #f3f1e6;        /* Cargo Khaki */
 
-  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --radius-card: 15px;
+  --shadow-subtle: 0 2px 2px rgba(0, 0, 0, 0.05);
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -32,15 +35,6 @@ body {
 ::selection {
   background: var(--color-buoy);
   color: var(--color-anchor);
-}
-
-@keyframes wave {
-  0%, 100% { transform: scaleY(0.25); }
-  50% { transform: scaleY(1); }
-}
-
-@keyframes blink {
-  50% { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
