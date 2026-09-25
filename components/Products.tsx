@@ -106,7 +106,7 @@ export default function Products() {
         {...reveal()}
         className="mt-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 text-[16px] leading-[1.5] text-ink"
       >
-        <span>Все три агента входят в подписку — платите только за минуты разговоров.</span>
+        <span>Вся система входит в подписку — платите только за минуты разговоров.</span>
         <a href="#pricing" className="text-[14px] text-ember underline-offset-4 hover:underline">
           Тарифы →
         </a>
