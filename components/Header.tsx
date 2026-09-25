@@ -57,7 +57,7 @@ export default function Header() {
 
         <div className="hidden items-center gap-5 lg:flex">
           {SHOW_LOGIN && (
-            <a href="https://app.cargent.ru" className="text-[14px] text-ink/60 transition-colors duration-150 hover:text-ink">
+            <a href="https://app.cargent.su" className="text-[14px] text-ink/60 transition-colors duration-150 hover:text-ink">
               Войти
             </a>
           )}
@@ -102,7 +102,7 @@ export default function Header() {
             <div className={`mt-auto grid gap-2 ${SHOW_LOGIN ? "grid-cols-2" : ""}`}>
               {SHOW_LOGIN && (
                 <a
-                  href="https://app.cargent.ru"
+                  href="https://app.cargent.su"
                   onClick={() => setOpen(false)}
                   className="flex h-11 items-center justify-center rounded-[4px] bg-linen text-[14px]"
                 >
