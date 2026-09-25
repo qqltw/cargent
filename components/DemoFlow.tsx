@@ -4,13 +4,14 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import Logo from "./Logo";
+import ConsentCheckbox from "./ConsentCheckbox";
 import PhoneInput from "./PhoneInput";
 import { reachGoal } from "@/lib/analytics";
 import { isValidPhone } from "@/lib/phone";
 import { isValidEmail, isValidName } from "@/lib/validate";
 
 type Step = 1 | 2 | 3;
-type Errors = Partial<Record<"email" | "firstName" | "lastName" | "phone" | "form", string>>;
+type Errors = Partial<Record<"email" | "firstName" | "lastName" | "phone" | "consent" | "form", string>>;
 
 const PERKS = [
   { title: "20 минут полного доступа", text: "Платформа с настроенным агентом — без настройки и обязательств." },
@@ -24,6 +25,7 @@ export default function DemoFlow() {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [phone, setPhone] = useState("");
+  const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState(""); // ловушка для ботов
   const [errors, setErrors] = useState<Errors>({});
   const [sending, setSending] = useState(false);
@@ -63,6 +65,7 @@ export default function DemoFlow() {
     if (!isValidName(firstName)) next.firstName = "Укажите имя";
     if (!isValidName(lastName)) next.lastName = "Укажите фамилию";
     if (!isValidPhone(phone)) next.phone = "Номер в формате +7 (999) 123-45-67";
+    if (!consent) next.consent = "Без согласия мы не можем принять заявку";
     setErrors(next);
     if (Object.keys(next).length) return;
 
@@ -71,7 +74,7 @@ export default function DemoFlow() {
       const res = await fetch("/api/demo", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, firstName, lastName, phone, website }),
+        body: JSON.stringify({ email, firstName, lastName, phone, consent, website }),
       });
       if (!res.ok) throw new Error(String(res.status));
       reachGoal("demo_submit");
@@ -200,25 +203,25 @@ export default function DemoFlow() {
                       aria-hidden="true"
                     />
 
+                    <ConsentCheckbox
+                      checked={consent}
+                      onChange={(v) => {
+                        setConsent(v);
+                        clearError("consent");
+                      }}
+                      error={errors.consent}
+                    />
+
                     <SubmitButton disabled={sending}>{sending ? "Отправляем…" : "Получить доступ"}</SubmitButton>
                     {errors.form && <p className="text-[14px] text-crimson">{errors.form}</p>}
 
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <button
-                        type="button"
-                        onClick={() => window.history.back()}
-                        className="text-[14px] text-ash transition-colors hover:text-ink"
-                      >
-                        ← Изменить email
-                      </button>
-                      <p className="text-[12px] text-ash">
-                        Нажимая кнопку, вы соглашаетесь на{" "}
-                <Link href="/consent" className="underline underline-offset-2 hover:text-ink">
-                  обработку персональных данных
-                </Link>
-                .
-                      </p>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={() => window.history.back()}
+                      className="self-start text-[14px] text-ash transition-colors hover:text-ink"
+                    >
+                      ← Изменить email
+                    </button>
                   </form>
                 </Pane>
               )}

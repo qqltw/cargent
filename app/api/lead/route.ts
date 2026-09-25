@@ -1,5 +1,6 @@
 import { formatPhone, isValidPhone, phoneDigits } from "@/lib/phone";
 import { moscowTime, sendLead } from "@/lib/telegram";
+import { PD_CONSENT_VERSION } from "@/lib/legal";
 
 // Заявка из формы внизу главной страницы
 export async function POST(request: Request) {
@@ -15,13 +16,13 @@ export async function POST(request: Request) {
   const comment = String(body.comment ?? "").trim().slice(0, 2000);
   const offer = String(body.offer ?? "").trim().slice(0, 80);
 
-  if (!name || !isValidPhone(phone)) {
+  if (!name || !isValidPhone(phone) || body.consent !== true) {
     return Response.json({ ok: false, error: "validation" }, { status: 422 });
   }
 
   const lines = [`Заявка с сайта: ${offer || "—"}`, "", `Имя: ${name}`, `Телефон: ${formatPhone(phone)}`];
   if (comment) lines.push(`Комментарий: ${comment}`);
-  lines.push("", `${moscowTime()} МСК · cargent.ru`);
+  lines.push("", `Согласие на обработку ПД: дано (редакция ${PD_CONSENT_VERSION})`, `${moscowTime()} МСК · cargent.ru`);
   const text = lines.join("\n");
 
   const result = await sendLead(text);

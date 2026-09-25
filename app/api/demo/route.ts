@@ -1,5 +1,6 @@
 import { isValidPhone, formatPhone, phoneDigits } from "@/lib/phone";
 import { moscowTime, sendLead } from "@/lib/telegram";
+import { PD_CONSENT_VERSION } from "@/lib/legal";
 import { isValidEmail, isValidName } from "@/lib/validate";
 
 // Заявка на демо-доступ со страницы /demo
@@ -24,6 +25,7 @@ export async function POST(request: Request) {
   if (!isValidName(firstName)) errors.push("firstName");
   if (!isValidName(lastName)) errors.push("lastName");
   if (!isValidPhone(phone)) errors.push("phone");
+  if (body.consent !== true) errors.push("consent");
   if (errors.length) return Response.json({ ok: false, error: "validation", fields: errors }, { status: 422 });
 
   const text = [
@@ -33,6 +35,7 @@ export async function POST(request: Request) {
     `Телефон: ${formatPhone(phone)}`,
     `Email: ${email}`,
     "",
+    `Согласие на обработку ПД: дано (редакция ${PD_CONSENT_VERSION})`,
     `${moscowTime()} МСК · cargent.ru/demo`,
   ].join("\n");
 

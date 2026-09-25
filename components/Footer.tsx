@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CookieSettingsButton from "./CookieSettingsButton";
 import Logo from "./Logo";
 
 type FooterLink = { label: string; href: string; external?: boolean };
@@ -38,6 +39,7 @@ const LEGAL: FooterLink[] = [
   { label: "Политика конфиденциальности", href: "/privacy" },
   { label: "Пользовательское соглашение", href: "/terms" },
   { label: "Согласие на обработку данных", href: "/consent" },
+  { label: "Политика cookie", href: "/cookies" },
 ];
 
 function FooterAnchor({ link, className }: { link: FooterLink; className: string }) {
@@ -101,6 +103,9 @@ export default function Footer() {
                   <FooterAnchor link={l} className="text-[14px] text-ash transition-colors duration-150 hover:text-ink" />
                 </li>
               ))}
+              <li>
+                <CookieSettingsButton className="text-[14px] text-ash transition-colors duration-150 hover:text-ink" />
+              </li>
             </ul>
           </nav>
         </div>

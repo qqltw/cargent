@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, type FormEvent, type InputHTMLAttributes } from "react";
-import Link from "next/link";
 import { motion } from "motion/react";
+import ConsentCheckbox from "./ConsentCheckbox";
 import PhoneInput from "./PhoneInput";
 import { Section, reveal } from "./ui";
 import { reachGoal } from "@/lib/analytics";
@@ -30,21 +30,22 @@ export default function Contact() {
   const [state, setState] = useState<State>("idle");
   const [phone, setPhone] = useState("");
   const [phoneError, setPhoneError] = useState(false);
+  const [consent, setConsent] = useState(false);
+  const [consentError, setConsentError] = useState(false);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.currentTarget));
-    if (!isValidPhone(phone)) {
-      setPhoneError(true);
-      return;
-    }
-    setPhoneError(false);
+    const phoneBad = !isValidPhone(phone);
+    setPhoneError(phoneBad);
+    setConsentError(!consent);
+    if (phoneBad || !consent) return;
     setState("sending");
     try {
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, phone, offer }),
+        body: JSON.stringify({ ...data, phone, offer, consent }),
       });
       if (res.ok) reachGoal("lead_submit");
       setState(res.ok ? "done" : "error");
@@ -133,6 +134,15 @@ export default function Contact() {
                 />
               </label>
 
+              <ConsentCheckbox
+                checked={consent}
+                onChange={(v) => {
+                  setConsent(v);
+                  setConsentError(false);
+                }}
+                error={consentError ? "Без согласия мы не можем принять заявку" : undefined}
+              />
+
               <button
                 type="submit"
                 disabled={state === "sending"}
@@ -143,13 +153,6 @@ export default function Contact() {
               {state === "error" && (
                 <p className="text-[14px] text-crimson">Не получилось отправить. Напишите нам в Telegram.</p>
               )}
-              <p className="text-[12px] leading-[1.5] text-ash">
-                Нажимая кнопку, вы соглашаетесь на{" "}
-                <Link href="/consent" className="underline underline-offset-2 hover:text-ink">
-                  обработку персональных данных
-                </Link>
-                .
-              </p>
             </form>
           )}
         </motion.div>
