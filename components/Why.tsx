@@ -3,17 +3,52 @@
 import { motion } from "motion/react";
 import { Section, SectionHead, reveal } from "./ui";
 
+// С чем на самом деле сравнивает логист: нанять ещё человека, поставить робота-обзвонщика или отдать диспетчерам
+const VERSUS = [
+  {
+    vs: "Против ещё одного логиста",
+    title: "В два раза дешевле и не упирается в один телефон",
+    points: [
+      "От 44 900 ₽ в месяц против 96 000 ₽ за логиста в штате с налогами",
+      "20+ разговоров одновременно, а не один звонок за другим",
+      "Запуск за 7 дней вместо найма и месяца обучения",
+      "База перевозчиков и история ставок не уходят вместе с сотрудником",
+    ],
+  },
+  {
+    vs: "Против голосового робота",
+    title: "Торгуется, а не зачитывает скрипт",
+    points: [
+      "Понимает кузов, тоннаж, даты погрузки и догруз, а не только «да» и «нет»",
+      "Ведёт торг о ставке в коридоре, который задали вы",
+      "Сам заносит итог в карточку перевозчика и в ATI.SU, Битрикс24 или 1С",
+      "Не бросает рейс после брони: созванивается с водителем до выгрузки",
+    ],
+  },
+  {
+    vs: "Против аутсорса диспетчеров",
+    title: "Контроль и данные остаются у вас",
+    points: [
+      "Каждый разговор записан: слушаете, как ведут переговоры от вашего имени",
+      "Границы ставки задаёте вы, агент за них не выходит",
+      "Платите за минуты разговоров, а не за смены и чужую наценку",
+      "Ночи и выходные без доплаты",
+    ],
+  },
+];
+
 const COLS = ["Cargent", "Ещё логист", "Голосовой робот", "Аутсорс диспетчеров"];
 
 // true — да, false — нет, string — оговорка
 const ROWS: [string, ...(boolean | string)[]][] = [
+  ["Стоимость в месяц", "от 44 900 ₽", "≈ 96 000 ₽", "дешевле, но только обзвон", "смены + наценка"],
+  ["Разговоров одновременно", "20+", "1", "много", "1 на диспетчера"],
   ["Торгуется о ставке в заданном коридоре", true, true, false, true],
   ["Понимает логистику: заявка, груз, кузов, даты", true, true, false, true],
   ["Ведёт рейс до выгрузки", true, true, false, true],
-  ["20+ разговоров одновременно", true, false, true, false],
   ["Работает ночью и в выходные", true, false, true, "за доплату"],
   ["Все записи и итоги — в вашей системе", true, false, "частично", false],
-  ["Стоимость не растёт с каждым новым человеком", true, false, true, false],
+  ["База перевозчиков остаётся при уходе сотрудника", true, false, true, false],
 ];
 
 const APPROACH = [
@@ -35,10 +70,10 @@ const APPROACH = [
   },
 ];
 
-function Mark({ v }: { v: boolean | string }) {
+function Mark({ v, ours }: { v: boolean | string; ours?: boolean }) {
   if (v === true) return <span className="text-ink">Да</span>;
   if (v === false) return <span className="text-mist">—</span>;
-  return <span className="text-[13px] text-ink/70">{v}</span>;
+  return <span className={ours ? "whitespace-nowrap text-ink" : "text-[14px] text-ink/70"}>{v}</span>;
 }
 
 export default function Why() {
@@ -50,7 +85,26 @@ export default function Why() {
         lead="Робот обзванивает по скрипту, но не торгуется. Человек торгуется, но не масштабируется. Агент Cargent делает и то и другое."
       />
 
-      <motion.div {...reveal()} className="mt-14 overflow-x-auto">
+      <div className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
+        {VERSUS.map((v, i) => (
+          <motion.div key={v.vs} {...reveal(i * 0.05)} className="border-t border-ink pt-5">
+            <p className="text-[13px] text-ink/70">{v.vs}</p>
+            <h3 className="mt-3 text-[22px] leading-[1.25] tracking-[-0.01em] text-ink">{v.title}</h3>
+            <ul className="mt-5 space-y-3">
+              {v.points.map((p) => (
+                <li key={p} className="grid grid-cols-[14px_1fr] gap-2 text-[15px] leading-[1.5] text-driftwood">
+                  <span aria-hidden="true" className="text-ember">
+                    —
+                  </span>
+                  {p}
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        ))}
+      </div>
+
+      <motion.div {...reveal()} className="mt-20 overflow-x-auto md:mt-24">
         <table className="w-full min-w-[720px] border-collapse text-left text-[15px]">
           <thead>
             <tr className="text-[13px] text-ink/70">
@@ -68,7 +122,7 @@ export default function Why() {
                 <td className="py-4 pr-6 text-ink">{label}</td>
                 {vals.map((v, i) => (
                   <td key={i} className={`px-4 py-4 ${i === 0 ? "bg-bone" : ""}`}>
-                    <Mark v={v} />
+                    <Mark v={v} ours={i === 0} />
                   </td>
                 ))}
               </tr>
