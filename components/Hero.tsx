@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import Console from "./Console";
+import type { ReactNode } from "react";
 
 const rise = (delay: number) => ({
   initial: { opacity: 0, y: 12 },
@@ -9,7 +9,7 @@ const rise = (delay: number) => ({
   transition: { duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] as const },
 });
 
-export default function Hero() {
+export default function Hero({ shot }: { shot: ReactNode }) {
   return (
     <section className="px-4 pb-16 pt-[120px] md:px-6 md:pb-24 md:pt-[148px]">
       <div className="mx-auto max-w-[1300px]">
@@ -58,12 +58,8 @@ export default function Hero() {
           className="mt-14 md:mt-20"
           id="product"
         >
-          <Console />
+          {shot}
         </motion.div>
-
-        <p className="mt-5 font-mono text-[12px] text-ash">
-          Демонстрация: исходящий звонок по заявке Москва → Казань. Имена и номера условные.
-        </p>
       </div>
     </section>
   );
