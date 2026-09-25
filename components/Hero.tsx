@@ -44,7 +44,7 @@ export default function Hero({ shot }: { shot: ReactNode }) {
           </motion.p>
 
           <motion.div {...rise(0.18)} className="mt-9 flex flex-wrap items-center gap-2">
-            <PrimaryButton href="#contact">Получить демо-доступ</PrimaryButton>
+            <PrimaryButton href="/demo">Получить демо-доступ</PrimaryButton>
             <SecondaryButton href="#product">
               Послушать звонок агента <span aria-hidden="true">→</span>
             </SecondaryButton>

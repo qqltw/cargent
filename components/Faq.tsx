@@ -58,7 +58,7 @@ export default function Faq() {
               процесс и посчитаем, сколько минут и какой тариф нужны под ваш поток.
             </p>
             <div className="mt-6">
-              <PrimaryButton href="#contact">Попробовать бесплатно</PrimaryButton>
+              <PrimaryButton href="/demo">Попробовать бесплатно</PrimaryButton>
             </div>
           </motion.div>
         </div>

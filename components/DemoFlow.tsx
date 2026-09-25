@@ -1,0 +1,328 @@
+"use client";
+
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import Link from "next/link";
+import { AnimatePresence, motion } from "motion/react";
+import Logo from "./Logo";
+import PhoneInput from "./PhoneInput";
+import { isValidPhone } from "@/lib/phone";
+import { isValidEmail, isValidName } from "@/lib/validate";
+
+type Step = 1 | 2 | 3;
+type Errors = Partial<Record<"email" | "firstName" | "lastName" | "phone" | "form", string>>;
+
+const PERKS = [
+  { title: "20 минут полного доступа", text: "Платформа с настроенным агентом — без настройки и обязательств." },
+  { title: "Звонок агенту", text: "Позвоните ему как перевозчик: услышите, как он звучит, и попробуйте поторговаться." },
+  { title: "Карточка в системе", text: "После звонка агент сам заносит ставку, перевозчика и запись разговора." },
+];
+
+export default function DemoFlow() {
+  const [step, setStep] = useState<Step>(1);
+  const [email, setEmail] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [website, setWebsite] = useState(""); // ловушка для ботов
+  const [errors, setErrors] = useState<Errors>({});
+  const [sending, setSending] = useState(false);
+  const firstFieldRef = useRef<HTMLInputElement>(null);
+
+  // Кнопка «назад» в браузере возвращает на шаг с email
+  useEffect(() => {
+    const onPop = () => setStep((s) => (s === 2 ? 1 : s));
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  useEffect(() => {
+    firstFieldRef.current?.focus();
+  }, [step]);
+
+  // Ошибку поля убираем сразу при правке, чтобы кнопка не «уезжала» из-под курсора в момент клика
+  function clearError(field: keyof Errors) {
+    setErrors((er) => (er[field] || er.form ? { ...er, [field]: undefined, form: undefined } : er));
+  }
+
+  function submitEmail(e: FormEvent) {
+    e.preventDefault();
+    if (!isValidEmail(email)) {
+      setErrors({ email: "Проверьте email — например, name@company.ru" });
+      return;
+    }
+    setErrors({});
+    window.history.pushState({ step: 2 }, "");
+    setStep(2);
+  }
+
+  async function submitDetails(e: FormEvent) {
+    e.preventDefault();
+    const next: Errors = {};
+    if (!isValidName(firstName)) next.firstName = "Укажите имя";
+    if (!isValidName(lastName)) next.lastName = "Укажите фамилию";
+    if (!isValidPhone(phone)) next.phone = "Номер в формате +7 (999) 123-45-67";
+    setErrors(next);
+    if (Object.keys(next).length) return;
+
+    setSending(true);
+    try {
+      const res = await fetch("/api/demo", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, firstName, lastName, phone, website }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      setStep(3);
+    } catch {
+      setErrors({ form: "Не получилось отправить заявку. Попробуйте ещё раз или напишите нам в Telegram." });
+    } finally {
+      setSending(false);
+    }
+  }
+
+  return (
+    <div className="flex min-h-dvh flex-col">
+      <header className="px-4 md:px-6">
+        <div className="mx-auto flex h-[52px] max-w-[1300px] items-center justify-between">
+          <Link href="/" aria-label="Cargent — на главную" className="text-ink">
+            <Logo className="h-[17px] w-auto" />
+          </Link>
+          <Link href="/" className="text-[14px] text-ink/60 transition-colors hover:text-ink">
+            ← Вернуться на сайт
+          </Link>
+        </div>
+      </header>
+
+      <main className="flex-1 px-4 pb-16 pt-10 md:px-6 md:pt-20">
+        <div className="mx-auto grid max-w-[1300px] gap-12 lg:grid-cols-[6fr_5fr] lg:gap-20">
+          <div className="max-w-[520px]">
+            {step < 3 && <Progress step={step} />}
+
+            <AnimatePresence mode="wait">
+              {step === 1 && (
+                <Pane key="email">
+                  <h1 className="text-[clamp(32px,4vw,48px)] font-normal leading-[1.1] tracking-[-0.025em] text-ink">
+                    Получите демо-доступ к&nbsp;Cargent
+                  </h1>
+                  <p className="mt-4 text-[18px] leading-[1.5] text-driftwood">
+                    Укажите рабочий email — пришлём на него доступ к платформе.
+                  </p>
+                  <form onSubmit={submitEmail} noValidate className="mt-10 flex flex-col gap-5">
+                    <Field label="Рабочий email" error={errors.email}>
+                      <input
+                        ref={firstFieldRef}
+                        type="email"
+                        name="email"
+                        autoComplete="email"
+                        inputMode="email"
+                        placeholder="name@company.ru"
+                        value={email}
+                        onChange={(e) => {
+                          setEmail(e.target.value);
+                          clearError("email");
+                        }}
+                        aria-invalid={!!errors.email}
+                        className={inputClass(!!errors.email)}
+                      />
+                    </Field>
+                    <SubmitButton>Продолжить</SubmitButton>
+                  </form>
+                </Pane>
+              )}
+
+              {step === 2 && (
+                <Pane key="details">
+                  <h1 className="text-[clamp(32px,4vw,48px)] font-normal leading-[1.1] tracking-[-0.025em] text-ink">
+                    Как к вам обращаться?
+                  </h1>
+                  <p className="mt-4 text-[18px] leading-[1.5] text-driftwood">
+                    Пришлём доступ на <span className="text-ink">{email}</span> и позвоним, чтобы помочь с первым
+                    звонком агенту.
+                  </p>
+                  <form onSubmit={submitDetails} noValidate className="mt-10 flex flex-col gap-5">
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      <Field label="Имя" error={errors.firstName}>
+                        <input
+                          ref={firstFieldRef}
+                          name="firstName"
+                          autoComplete="given-name"
+                          value={firstName}
+                          onChange={(e) => {
+                            setFirstName(e.target.value);
+                            clearError("firstName");
+                          }}
+                          aria-invalid={!!errors.firstName}
+                          className={inputClass(!!errors.firstName)}
+                        />
+                      </Field>
+                      <Field label="Фамилия" error={errors.lastName}>
+                        <input
+                          name="lastName"
+                          autoComplete="family-name"
+                          value={lastName}
+                          onChange={(e) => {
+                            setLastName(e.target.value);
+                            clearError("lastName");
+                          }}
+                          aria-invalid={!!errors.lastName}
+                          className={inputClass(!!errors.lastName)}
+                        />
+                      </Field>
+                    </div>
+                    <Field label="Телефон" error={errors.phone}>
+                      <PhoneInput
+                        name="phone"
+                        digits={phone}
+                        onDigitsChange={(d) => {
+                          setPhone(d);
+                          clearError("phone");
+                        }}
+                        onBlur={() => {
+                          if (phone && !isValidPhone(phone))
+                            setErrors((er) => ({ ...er, phone: "Номер в формате +7 (999) 123-45-67" }));
+                        }}
+                        aria-invalid={!!errors.phone}
+                        className={inputClass(!!errors.phone)}
+                      />
+                    </Field>
+
+                    <input
+                      type="text"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={website}
+                      onChange={(e) => setWebsite(e.target.value)}
+                      className="hidden"
+                      aria-hidden="true"
+                    />
+
+                    <SubmitButton disabled={sending}>{sending ? "Отправляем…" : "Получить доступ"}</SubmitButton>
+                    {errors.form && <p className="text-[14px] text-crimson">{errors.form}</p>}
+
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <button
+                        type="button"
+                        onClick={() => window.history.back()}
+                        className="text-[14px] text-ash transition-colors hover:text-ink"
+                      >
+                        ← Изменить email
+                      </button>
+                      <p className="text-[12px] text-ash">
+                        Нажимая кнопку, вы соглашаетесь на обработку персональных данных.
+                      </p>
+                    </div>
+                  </form>
+                </Pane>
+              )}
+
+              {step === 3 && (
+                <Pane key="done">
+                  <p className="font-mono text-[12px] text-ash">Заявка принята</p>
+                  <h1 className="mt-5 text-[clamp(32px,4vw,48px)] font-normal leading-[1.1] tracking-[-0.025em] text-ink">
+                    Спасибо, {firstName}!
+                  </h1>
+                  <p className="mt-4 text-[18px] leading-[1.5] text-driftwood">
+                    Свяжемся с вами в течение рабочего дня и пришлём доступ на{" "}
+                    <span className="text-ink">{email}</span>.
+                  </p>
+                  <div className="mt-10 flex flex-wrap gap-2">
+                    <Link
+                      href="/"
+                      className="inline-flex items-center rounded-[4px] bg-ink px-[1.35em] py-[0.8em] text-[14px] text-parchment transition-colors duration-150 hover:bg-ink/85"
+                    >
+                      Вернуться на сайт
+                    </Link>
+                    <a
+                      href="https://t.me/vladislav_chebotarev"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center rounded-[4px] bg-linen px-[1.35em] py-[0.8em] text-[14px] text-ink transition-colors duration-150 hover:bg-stone/70"
+                    >
+                      Написать в Telegram
+                    </a>
+                  </div>
+                </Pane>
+              )}
+            </AnimatePresence>
+          </div>
+
+          <aside className="self-start rounded-[4px] bg-bone p-6 md:p-8">
+            <p className="font-mono text-[12px] text-ash">Что вы получите</p>
+            <ol className="mt-4">
+              {PERKS.map((p, i) => (
+                <li key={p.title} className="grid grid-cols-[32px_1fr] border-t border-ink/[0.08] py-4">
+                  <span className="font-mono text-[12px] leading-[24px] text-ash">0{i + 1}</span>
+                  <div>
+                    <p className="text-[16px] leading-[1.5] text-ink">{p.title}</p>
+                    <p className="mt-1 text-[14px] leading-[1.5] text-driftwood">{p.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-2 border-t border-ink/[0.08] pt-4 text-[14px] leading-[1.5] text-ash">
+              Внедрение бесплатно. Если решите подключаться — запуск на ваших заявках до&nbsp;7&nbsp;дней.
+            </p>
+          </aside>
+        </div>
+      </main>
+    </div>
+  );
+}
+
+function Progress({ step }: { step: Step }) {
+  return (
+    <div className="mb-10">
+      <p className="font-mono text-[12px] text-ash">Шаг {step} из 2</p>
+      <div className="mt-3 grid grid-cols-2 gap-1.5">
+        {[1, 2].map((n) => (
+          <span
+            key={n}
+            className={`h-[2px] transition-colors duration-300 ${n <= step ? "bg-ink" : "bg-stone"}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Pane({ children }: { children: ReactNode }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -6 }}
+      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+function Field({ label, error, children }: { label: string; error?: string; children: ReactNode }) {
+  return (
+    <label className="flex flex-col gap-1.5">
+      <span className="font-mono text-[12px] text-ash">{label}</span>
+      {children}
+      {error && <span className="text-[13px] text-crimson">{error}</span>}
+    </label>
+  );
+}
+
+function SubmitButton({ children, disabled }: { children: ReactNode; disabled?: boolean }) {
+  return (
+    <button
+      type="submit"
+      disabled={disabled}
+      className="rounded-[4px] bg-ink px-[1.35em] py-[0.95em] text-[15px] text-parchment transition-colors duration-150 ease-standard hover:bg-ink/85 disabled:opacity-60"
+    >
+      {children}
+    </button>
+  );
+}
+
+function inputClass(invalid: boolean) {
+  return `h-12 rounded-[4px] border bg-transparent px-3.5 text-[16px] text-ink outline-none transition-colors placeholder:text-mist ${
+    invalid ? "border-crimson" : "border-ink/15 focus:border-ink/50"
+  }`;
+}

@@ -56,12 +56,12 @@ export default function Header() {
           <a href="https://app.cargent.ru" className="text-[14px] text-ink/60 transition-colors duration-150 hover:text-ink">
             Войти
           </a>
-          <a
-            href="#contact"
+          <Link
+            href="/demo"
             className="inline-flex items-center rounded-[4px] bg-ink px-[1.2em] py-[0.62em] text-[14px] text-parchment transition-colors duration-150 ease-standard hover:bg-ink/85"
           >
             Демо-доступ
-          </a>
+          </Link>
         </div>
 
         <button
@@ -102,13 +102,13 @@ export default function Header() {
               >
                 Войти
               </a>
-              <a
-                href="#contact"
+              <Link
+                href="/demo"
                 onClick={() => setOpen(false)}
                 className="flex h-11 items-center justify-center rounded-[4px] bg-ink text-[14px] text-parchment"
               >
                 Демо-доступ
-              </a>
+              </Link>
             </div>
           </nav>
         </div>

@@ -1,7 +1,9 @@
-// Заявка с сайта. Если заданы TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID — пересылаем в Telegram,
-// иначе только пишем в лог сервера.
+import { formatPhone, isValidPhone, phoneDigits } from "@/lib/phone";
+import { moscowTime, sendLead } from "@/lib/telegram";
+
+// Заявка из формы внизу главной страницы
 export async function POST(request: Request) {
-  let body: { name?: unknown; phone?: unknown; comment?: unknown; offer?: unknown };
+  let body: Record<string, unknown>;
   try {
     body = await request.json();
   } catch {
@@ -9,31 +11,20 @@ export async function POST(request: Request) {
   }
 
   const name = String(body.name ?? "").trim().slice(0, 120);
-  const phone = String(body.phone ?? "").trim().slice(0, 40);
+  const phone = phoneDigits(String(body.phone ?? ""));
   const comment = String(body.comment ?? "").trim().slice(0, 2000);
   const offer = String(body.offer ?? "").trim().slice(0, 80);
 
-  if (!name || phone.replace(/\D/g, "").length < 10) {
+  if (!name || !isValidPhone(phone)) {
     return Response.json({ ok: false, error: "validation" }, { status: 422 });
   }
 
-  const text = [`Заявка с сайта: ${offer || "—"}`, `Имя: ${name}`, `Телефон: ${phone}`, comment && `Комментарий: ${comment}`]
-    .filter(Boolean)
-    .join("\n");
+  const lines = [`Заявка с сайта: ${offer || "—"}`, "", `Имя: ${name}`, `Телефон: ${formatPhone(phone)}`];
+  if (comment) lines.push(`Комментарий: ${comment}`);
+  lines.push("", `${moscowTime()} МСК · cargent.ru`);
+  const text = lines.join("\n");
 
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatId = process.env.TELEGRAM_CHAT_ID;
-
-  if (token && chatId) {
-    const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: chatId, text }),
-    });
-    if (!res.ok) return Response.json({ ok: false, error: "delivery" }, { status: 502 });
-  } else {
-    console.log("[lead]", text);
-  }
-
+  const result = await sendLead(text);
+  if (!result.ok) return Response.json({ ok: false, error: result.error }, { status: result.status });
   return Response.json({ ok: true });
 }

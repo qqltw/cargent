@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { motion } from "motion/react";
 
 export const reveal = (delay = 0) => ({
@@ -81,12 +82,12 @@ export function WindowFrame({
 
 export function PrimaryButton({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <a
+    <Link
       href={href}
       className="inline-flex items-center rounded-[4px] bg-ink px-[1.35em] py-[0.8em] text-[14px] text-parchment transition-colors duration-150 ease-standard hover:bg-ink/85"
     >
       {children}
-    </a>
+    </Link>
   );
 }
 

@@ -2,7 +2,9 @@
 
 import { useState, type FormEvent, type InputHTMLAttributes } from "react";
 import { motion } from "motion/react";
+import PhoneInput from "./PhoneInput";
 import { Section, reveal } from "./ui";
+import { isValidPhone } from "@/lib/phone";
 
 const OFFERS = ["Демо-доступ на 20 минут", "Разбор процесса и расчёт тарифа"];
 
@@ -24,16 +26,23 @@ type State = "idle" | "sending" | "done" | "error";
 export default function Contact() {
   const [offer, setOffer] = useState(OFFERS[0]);
   const [state, setState] = useState<State>("idle");
+  const [phone, setPhone] = useState("");
+  const [phoneError, setPhoneError] = useState(false);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.currentTarget));
+    if (!isValidPhone(phone)) {
+      setPhoneError(true);
+      return;
+    }
+    setPhoneError(false);
     setState("sending");
     try {
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, offer }),
+        body: JSON.stringify({ ...data, phone, offer }),
       });
       setState(res.ok ? "done" : "error");
     } catch {
@@ -95,7 +104,22 @@ export default function Contact() {
               </fieldset>
 
               <Field label="Имя" name="name" autoComplete="name" required />
-              <Field label="Телефон" name="phone" type="tel" autoComplete="tel" placeholder="+7" required />
+              <label className="flex flex-col gap-1.5">
+                <span className="font-mono text-[12px] text-ash">Телефон</span>
+                <PhoneInput
+                  name="phone"
+                  digits={phone}
+                  onDigitsChange={(d) => {
+                    setPhone(d);
+                    setPhoneError(false);
+                  }}
+                  aria-invalid={phoneError}
+                  className={`rounded-[4px] border bg-parchment px-3 py-2.5 text-[15px] text-ink outline-none placeholder:text-mist ${
+                    phoneError ? "border-crimson" : "border-ink/10 focus:border-ink/40"
+                  }`}
+                />
+                {phoneError && <span className="text-[13px] text-crimson">Номер в формате +7 (999) 123-45-67</span>}
+              </label>
               <label className="flex flex-col gap-1.5">
                 <span className="font-mono text-[12px] text-ash">Комментарий</span>
                 <textarea

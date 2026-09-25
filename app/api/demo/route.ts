@@ -1,0 +1,42 @@
+import { isValidPhone, formatPhone, phoneDigits } from "@/lib/phone";
+import { moscowTime, sendLead } from "@/lib/telegram";
+import { isValidEmail, isValidName } from "@/lib/validate";
+
+// Заявка на демо-доступ со страницы /demo
+export async function POST(request: Request) {
+  let body: Record<string, unknown>;
+  try {
+    body = await request.json();
+  } catch {
+    return Response.json({ ok: false, error: "bad_json" }, { status: 400 });
+  }
+
+  // Ловушка для ботов: скрытое поле должно быть пустым
+  if (String(body.website ?? "")) return Response.json({ ok: true });
+
+  const email = String(body.email ?? "").trim().slice(0, 254);
+  const firstName = String(body.firstName ?? "").trim().slice(0, 60);
+  const lastName = String(body.lastName ?? "").trim().slice(0, 60);
+  const phone = phoneDigits(String(body.phone ?? ""));
+
+  const errors: string[] = [];
+  if (!isValidEmail(email)) errors.push("email");
+  if (!isValidName(firstName)) errors.push("firstName");
+  if (!isValidName(lastName)) errors.push("lastName");
+  if (!isValidPhone(phone)) errors.push("phone");
+  if (errors.length) return Response.json({ ok: false, error: "validation", fields: errors }, { status: 422 });
+
+  const text = [
+    "Заявка на демо-доступ",
+    "",
+    `Имя: ${firstName} ${lastName}`,
+    `Телефон: ${formatPhone(phone)}`,
+    `Email: ${email}`,
+    "",
+    `${moscowTime()} МСК · cargent.ru/demo`,
+  ].join("\n");
+
+  const result = await sendLead(text);
+  if (!result.ok) return Response.json({ ok: false, error: result.error }, { status: result.status });
+  return Response.json({ ok: true });
+}
