@@ -4,7 +4,6 @@ import Logo from "./Logo";
 
 type FooterLink = { label: string; href: string; external?: boolean };
 
-// TODO: ссылка на Instagram компании
 const COLUMNS: { title: string; links: FooterLink[] }[] = [
   {
     title: "Навигация",
@@ -29,9 +28,10 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
       { label: "Заказать демо", href: "/demo" },
       { label: "+7 (988) 943-27-07", href: "tel:+79889432707" },
       { label: "qqltw1@yandex.ru", href: "mailto:qqltw1@yandex.ru" },
-      { label: "Telegram", href: "https://t.me/vladislav_chebotarev", external: true },
+      { label: "Написать в Telegram", href: "https://t.me/vladislav_chebotarev", external: true },
       { label: "WhatsApp", href: "https://wa.me/79889432707", external: true },
-      { label: "Instagram*", href: "#", external: true },
+      { label: "Telegram-канал", href: "https://t.me/cargent_io", external: true },
+      { label: "Instagram*", href: "https://www.instagram.com/cargent.io/", external: true },
     ],
   },
 ];

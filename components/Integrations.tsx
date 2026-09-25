@@ -1,7 +1,35 @@
-import type { Integration, Partner } from "@/lib/content";
+import { localLogo, type Integration, type Partner } from "@/lib/content";
 import Link from "next/link";
 import LogoImage from "./LogoImage";
 import { Section, SectionHead } from "./ui";
+
+const MESSENGERS = [
+  { name: "MAX", file: "max.png" },
+  { name: "Telegram", file: "telegram.png" },
+  { name: "WhatsApp", file: "whatsapp.png" },
+];
+
+function MessengersCard() {
+  return (
+    <li className="flex flex-col rounded-[4px] border border-ink/[0.06] bg-bone p-6">
+      <p className="text-[13px] text-ink/70">Мессенджеры</p>
+      <ul className="mt-8 space-y-4">
+        {MESSENGERS.map((m) => {
+          const logo = localLogo(m.file);
+          return (
+            <li key={m.name} className="flex h-9 items-center gap-3 text-[20px] tracking-[-0.01em] text-ink">
+              {logo && <LogoImage logo={logo} alt="" height={36} />}
+              {m.name}
+            </li>
+          );
+        })}
+      </ul>
+      <p className="mt-6 text-[15px] leading-[1.5] text-driftwood">
+        Связь с перевозчиками, водителями и клиентами там, где им удобно.
+      </p>
+    </li>
+  );
+}
 
 export default function Integrations({ partners, integrations }: { partners: Partner[]; integrations: Integration[] }) {
   return (
@@ -34,7 +62,7 @@ export default function Integrations({ partners, integrations }: { partners: Par
       </div>
 
       <p className="mt-14 text-[13px] text-ink/70">Готовые интеграции</p>
-      <ul className="mt-4 grid gap-2 md:grid-cols-3">
+      <ul className="mt-4 grid gap-2 md:grid-cols-2 lg:grid-cols-4">
         {integrations.map((p) => {
           const logo = p.logo;
           return (
@@ -51,6 +79,7 @@ export default function Integrations({ partners, integrations }: { partners: Par
             </li>
           );
         })}
+        <MessengersCard />
       </ul>
 
       <div className="mt-2 grid gap-2 md:grid-cols-[1fr_2fr]">

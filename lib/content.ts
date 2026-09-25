@@ -43,7 +43,7 @@ const LOGO = `{ "src": asset->url, "width": asset->metadata.dimensions.width, "h
 
 // ---------- встроенные данные ----------
 
-function localLogo(file: string): Logo {
+export function localLogo(file: string): Logo {
   const full = path.join(process.cwd(), "public", "partners", file);
   if (!fs.existsSync(full)) return null;
   const head = fs.readFileSync(full).subarray(16, 24); // размеры из заголовка PNG

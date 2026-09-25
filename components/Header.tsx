@@ -62,9 +62,9 @@ export default function Header() {
           )}
           <Link
             href="/demo"
-            className="inline-flex items-center rounded-[4px] bg-ink px-[1.2em] py-[0.62em] text-[14px] text-parchment transition-colors duration-150 ease-standard hover:bg-ink/85"
+            className="inline-flex min-w-[200px] items-center justify-center rounded-[4px] bg-ink px-[1.2em] py-[0.62em] text-[14px] text-parchment transition-colors duration-150 ease-standard hover:bg-ink/85"
           >
-            Демо-доступ
+            Получить демо-доступ
           </Link>
         </div>
 
@@ -113,7 +113,7 @@ export default function Header() {
                 onClick={() => setOpen(false)}
                 className="flex h-11 items-center justify-center rounded-[4px] bg-ink text-[14px] text-parchment"
               >
-                Демо-доступ
+                Получить демо-доступ
               </Link>
             </div>
           </nav>
