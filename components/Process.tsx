@@ -51,7 +51,8 @@ const PLANS = [
 const TERMS = [
   ["Внедрение", "бесплатно"],
   ["Настройка сценариев", "без доплат"],
-  ["Все агенты платформы", "в тарифе"],
+  ["Все 3 агента", "в тарифе"],
+  ["Интеграции ATI.SU, Битрикс24, 1С", "в тарифе"],
   ["Минуты сверх пакета", "15 ₽"],
   ["Запуск", "до 7 дней"],
   ["Оплата", "ежемесячно, по счёту"],
@@ -99,6 +100,10 @@ export default function Process() {
           <h3 className="mt-4 text-[clamp(24px,2.4vw,30px)] leading-[1.25] tracking-[-0.015em] text-ink">
             Платите за минуты разговоров — дешевле половины логиста
           </h3>
+          <p className="mt-4 max-w-[620px] text-[16px] leading-[1.5] text-driftwood">
+            В подписку входит всё, что описано на сайте: три агента, интеграции, записи разговоров и
+            аналитика. Отдельно ничего докупать не нужно.
+          </p>
 
           <div className="mt-8 overflow-x-auto rounded-[4px] border border-ink/[0.06] bg-bone">
             <table className="w-full min-w-[560px] border-collapse text-left">

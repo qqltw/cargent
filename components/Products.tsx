@@ -36,7 +36,7 @@ const AGENTS = [
       "Принимает звонки, пока логисты заняты или офис закрыт",
       "Собирает договор, компанию, ФИО, суть вопроса и контакт",
       "Ночью и в выходные фиксирует обращение и обещает перезвон",
-      "Входит в тариф — отдельно платить не нужно",
+      "Передаёт обращение ответственному логисту",
     ],
   },
 ];
@@ -101,6 +101,16 @@ export default function Products() {
           </motion.article>
         ))}
       </div>
+
+      <motion.p
+        {...reveal()}
+        className="mt-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 text-[16px] leading-[1.5] text-ink"
+      >
+        <span>Все три агента входят в подписку — платите только за минуты разговоров.</span>
+        <a href="#pricing" className="text-[14px] text-ember underline-offset-4 hover:underline">
+          Тарифы →
+        </a>
+      </motion.p>
 
       <motion.div {...reveal()} id="segments" className="mt-24 scroll-mt-20 md:mt-32">
         <p className="text-[13px] text-ink/70">Для вашего бизнеса</p>
