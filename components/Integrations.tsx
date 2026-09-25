@@ -3,11 +3,12 @@ import path from "node:path";
 import Image from "next/image";
 import { Section, SectionHead } from "./ui";
 
-// Логотип партнёра подхватывается из public/partners/<slug>.svg|png, иначе — текстовый знак
+// Логотип партнёра подхватывается из public/partners/<slug>.png, иначе — текстовый знак
 const PARTNERS = [
   {
     slug: "ati",
     name: "ATI.SU",
+    logoH: 54,
     kind: "Биржа грузоперевозок",
     flow: "ATI.SU → Cargent",
     text: "Берёт заявки и контакты перевозчиков с биржи — агент звонит не только по вашей базе.",
@@ -15,6 +16,7 @@ const PARTNERS = [
   {
     slug: "bitrix24",
     name: "Битрикс24",
+    logoH: 36,
     kind: "CRM",
     flow: "Cargent → Битрикс24",
     text: "Создаёт и обновляет карточку перевозчика: итоги звонков, ставки, записи разговоров.",
@@ -22,16 +24,19 @@ const PARTNERS = [
   {
     slug: "1c",
     name: "1С",
+    logoH: 64,
     kind: "Учётная система",
     flow: "Cargent → 1С",
     text: "Передаёт заявки, рейсы, согласованные ставки и статусы доставки.",
   },
 ];
 
+// Логотипы — PNG; размеры читаем из заголовка файла, чтобы сохранить пропорции
 function findLogo(slug: string) {
-  const dir = path.join(process.cwd(), "public", "partners");
-  const file = ["svg", "png", "webp"].map((ext) => `${slug}.${ext}`).find((f) => fs.existsSync(path.join(dir, f)));
-  return file ? `/partners/${file}` : null;
+  const file = path.join(process.cwd(), "public", "partners", `${slug}.png`);
+  if (!fs.existsSync(file)) return null;
+  const head = fs.readFileSync(file).subarray(16, 24);
+  return { src: `/partners/${slug}.png`, width: head.readUInt32BE(0), height: head.readUInt32BE(4) };
 }
 
 export default function Integrations() {
@@ -55,9 +60,15 @@ export default function Integrations() {
                   работает
                 </span>
               </div>
-              <div className="mt-10 flex h-12 items-center">
+              <div className="mt-8 flex h-16 items-center">
                 {logo ? (
-                  <Image src={logo} alt={p.name} width={160} height={48} className="h-10 w-auto" />
+                  <Image
+                    src={logo.src}
+                    alt={p.name}
+                    width={logo.width}
+                    height={logo.height}
+                    style={{ height: p.logoH, width: "auto" }}
+                  />
                 ) : (
                   <span className="text-[32px] leading-none tracking-[-0.02em] text-ink">{p.name}</span>
                 )}
