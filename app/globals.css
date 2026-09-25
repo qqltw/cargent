@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/* Каргент — brand palette */
+@theme {
+  --color-anchor: #0e0d0c;       /* Anchor Black */
+  --color-harbor: #f2f2f2;       /* Harbor Gray */
+  --color-hull: #fcfcfc;         /* Hull White */
+  --color-rust: #d59566;         /* Container Rust */
+  --color-buoy: #ffda6c;         /* Buoy Yellow */
+  --color-deck: #a9c59d;         /* Deck Green */
+  --color-ocean: #112b42;        /* Ocean Freight Blue */
+  --color-khaki: #f3f1e6;        /* Cargo Khaki */
+
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background: var(--color-anchor);
+}
+
+body {
+  background: var(--color-hull);
+  color: var(--color-anchor);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-buoy);
+  color: var(--color-anchor);
+}
+
+@keyframes wave {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
