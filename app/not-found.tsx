@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 const LINKS = [
-  { label: "Продукты", href: "/#products", note: "три агента для логистики" },
+  { label: "Продукты", href: "/#products", note: "мультиагентная система для логистики" },
   { label: "Как работаем", href: "/#process", note: "от демо до запуска за неделю" },
   { label: "Тарифы", href: "/#pricing", note: "от 44 900 ₽ в месяц" },
   { label: "Блог", href: "/blog", note: "статьи о логистике и AI" },

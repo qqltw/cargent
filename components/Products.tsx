@@ -75,8 +75,8 @@ export default function Products() {
     <Section id="products" className="bg-bone">
       <SectionHead
         eyebrow="Продукты"
-        title="Три агента закрывают телефонную рутину от заявки до выгрузки"
-        lead="Подключайте одного или все сразу. Агенты работают в одной системе и передают друг другу контекст рейса."
+        title="Мультиагентная система закрывает телефонную рутину от заявки до выгрузки"
+        lead="Каждый агент отвечает за свой участок работы. Они действуют в одной системе и передают друг другу контекст рейса — подключайте те направления, которые нужны вам."
       />
 
       <div className="mt-14 grid gap-2 md:grid-cols-3">
@@ -86,7 +86,7 @@ export default function Products() {
             {...reveal(i * 0.06)}
             className="flex flex-col rounded-[4px] border border-ink/[0.06] bg-parchment p-6"
           >
-            <span className="font-mono text-[12px] text-ash">Агент {a.n}</span>
+            <span className="font-mono text-[12px] text-ash">{a.n}</span>
             <h3 className="mt-3 text-[22px] leading-[1.3] tracking-[-0.005em] text-ink">{a.title}</h3>
             <p className="mt-2 text-[16px] leading-[1.5] text-driftwood">{a.benefit}</p>
             <ul className="mt-6 space-y-2.5 border-t border-ink/[0.06] pt-5 text-[14px] leading-[1.45] text-ink">
