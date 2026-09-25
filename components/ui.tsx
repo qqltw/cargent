@@ -93,11 +93,11 @@ export function PrimaryButton({ href, children }: { href: string; children: Reac
 
 export function SecondaryButton({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <a
+    <Link
       href={href}
       className="inline-flex items-center gap-2 rounded-[4px] bg-linen px-[1.35em] py-[0.8em] text-[14px] text-ink transition-colors duration-150 ease-standard hover:bg-stone/70"
     >
       {children}
-    </a>
+    </Link>
   );
 }
