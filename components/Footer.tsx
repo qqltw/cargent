@@ -37,7 +37,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
 
 const LEGAL: FooterLink[] = [
   { label: "Политика конфиденциальности", href: "/privacy" },
-  { label: "Пользовательское соглашение", href: "/terms" },
+  { label: "Публичная оферта", href: "/offer" },
   { label: "Согласие на обработку данных", href: "/consent" },
   { label: "Политика cookie", href: "/cookies" },
 ];

@@ -4,13 +4,16 @@
 import { chromium } from "playwright";
 
 const base = process.argv[2] ?? "http://localhost:3000";
-const DOCS = [["/privacy", "public/docs/cargent-privacy-policy.pdf"]];
+const DOCS = [
+  ["/privacy", "public/docs/cargent-privacy-policy.pdf", "Политика конфиденциальности"],
+  ["/offer", "public/docs/cargent-offer.pdf", "Публичная оферта"],
+];
 
 const browser = await chromium.launch(
   process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {},
 );
 const page = await browser.newPage();
-for (const [path, out] of DOCS) {
+for (const [path, out, name] of DOCS) {
   await page.goto(base + path, { waitUntil: "networkidle" });
   await page.emulateMedia({ media: "print" });
   await page.pdf({
@@ -21,7 +24,7 @@ for (const [path, out] of DOCS) {
     displayHeaderFooter: true,
     headerTemplate: "<span></span>",
     footerTemplate:
-      '<div style="width:100%;font-size:8px;color:#7a7974;padding:0 16mm;display:flex;justify-content:space-between;font-family:sans-serif"><span>Cargent · Политика конфиденциальности</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',
+      `<div style="width:100%;font-size:8px;color:#7a7974;padding:0 16mm;display:flex;justify-content:space-between;font-family:sans-serif"><span>Cargent · ${name}</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,
   });
   console.log("готово:", out);
 }
