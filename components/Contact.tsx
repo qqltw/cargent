@@ -16,7 +16,7 @@ const AFTER = [
   "Смотрите, как он сам заносит карточку: ставку, перевозчика, запись",
 ];
 
-// TODO: подтвердить ссылки на MAX и WhatsApp, почту и формат встреч
+// TODO: подтвердить ссылки на MAX и WhatsApp и формат встреч
 const CHANNELS = [
   { label: "Telegram", href: "https://t.me/vladislav_chebotarev", note: "@vladislav_chebotarev" },
   { label: "WhatsApp", href: "https://wa.me/79889432707", note: "+7 988 943-27-07" },
@@ -184,8 +184,8 @@ export default function Contact() {
             </a>
           </p>
           <p className="mt-1 text-[15px] text-driftwood">
-            <a href="mailto:hello@cargent.ru" className="hover:text-ember">
-              hello@cargent.ru
+            <a href="mailto:qqltw1@yandex.ru" className="hover:text-ember">
+              qqltw1@yandex.ru
             </a>{" "}
             · Владислав Чеботарев
           </p>

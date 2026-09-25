@@ -114,7 +114,7 @@ export default function Footer() {
       <div className="border-t border-stone">
         <div className="mx-auto flex max-w-[1300px] flex-col gap-3 px-4 py-6 font-mono text-[11px] leading-[1.6] text-ash md:px-6 lg:flex-row lg:items-center lg:justify-between">
           <span>
-            © {new Date().getFullYear()} Cargent · ИП Чеботарев Владислав Иванович · ОГРНИП 326619600107928
+            © {new Date().getFullYear()} Cargent · ИП Чеботарев Владислав Иванович · ИНН 614006921167 · ОГРНИП 326619600107928
           </span>
           <span className="max-w-[520px] lg:text-right">
             * Instagram принадлежит компании Meta, деятельность которой признана экстремистской и запрещена
