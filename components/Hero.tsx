@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import type { ReactNode } from "react";
-import { PrimaryButton, SecondaryButton, reveal } from "./ui";
+import { PrimaryButton, reveal } from "./ui";
 
 const rise = (delay: number) => ({
   initial: { opacity: 0, y: 12 },
@@ -44,10 +44,9 @@ export default function Hero({ shot }: { shot: ReactNode }) {
             </motion.p>
 
             <motion.div {...rise(0.18)} className="mt-7 flex flex-wrap items-center gap-2">
-              <PrimaryButton href="/demo">Получить демо-доступ</PrimaryButton>
-              <SecondaryButton href="#product">
-                Послушать звонок агента <span aria-hidden="true">→</span>
-              </SecondaryButton>
+              <PrimaryButton href="/demo" className="w-full justify-center sm:w-auto sm:min-w-[280px]">
+                Получить демо-доступ
+              </PrimaryButton>
             </motion.div>
           </div>
         </div>

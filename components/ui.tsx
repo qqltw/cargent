@@ -80,11 +80,19 @@ export function WindowFrame({
   );
 }
 
-export function PrimaryButton({ href, children }: { href: string; children: ReactNode }) {
+export function PrimaryButton({
+  href,
+  children,
+  className = "",
+}: {
+  href: string;
+  children: ReactNode;
+  className?: string;
+}) {
   return (
     <Link
       href={href}
-      className="inline-flex items-center rounded-[4px] bg-ink px-[1.35em] py-[0.8em] text-[14px] text-parchment transition-colors duration-150 ease-standard hover:bg-ink/85"
+      className={`${className} inline-flex items-center rounded-[4px] bg-ink px-[1.35em] py-[0.8em] text-[14px] text-parchment transition-colors duration-150 ease-standard hover:bg-ink/85`}
     >
       {children}
     </Link>
