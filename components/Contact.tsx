@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent, type InputHTMLAttributes } from "react";
+import Link from "next/link";
 import { motion } from "motion/react";
 import PhoneInput from "./PhoneInput";
 import { Section, reveal } from "./ui";
@@ -141,7 +142,11 @@ export default function Contact() {
                 <p className="text-[14px] text-crimson">Не получилось отправить. Напишите нам в Telegram.</p>
               )}
               <p className="text-[12px] leading-[1.5] text-ash">
-                Нажимая кнопку, вы соглашаетесь на обработку персональных данных.
+                Нажимая кнопку, вы соглашаетесь на{" "}
+                <Link href="/consent" className="underline underline-offset-2 hover:text-ink">
+                  обработку персональных данных
+                </Link>
+                .
               </p>
             </form>
           )}

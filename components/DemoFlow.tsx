@@ -209,7 +209,11 @@ export default function DemoFlow() {
                         ← Изменить email
                       </button>
                       <p className="text-[12px] text-ash">
-                        Нажимая кнопку, вы соглашаетесь на обработку персональных данных.
+                        Нажимая кнопку, вы соглашаетесь на{" "}
+                <Link href="/consent" className="underline underline-offset-2 hover:text-ink">
+                  обработку персональных данных
+                </Link>
+                .
                       </p>
                     </div>
                   </form>

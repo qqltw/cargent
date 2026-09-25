@@ -5,12 +5,12 @@ import Link from "next/link";
 import Logo from "./Logo";
 
 const NAV = [
-  { label: "Продукты", href: "#products" },
-  { label: "Интеграции", href: "#integrations" },
-  { label: "Как работаем", href: "#process" },
-  { label: "Тарифы", href: "#pricing" },
-  { label: "Кейсы", href: "#cases" },
-  { label: "Вопросы", href: "#faq" },
+  { label: "Продукты", href: "/#products" },
+  { label: "Интеграции", href: "/#integrations" },
+  { label: "Как работаем", href: "/#process" },
+  { label: "Тарифы", href: "/#pricing" },
+  { label: "Кейсы", href: "/#cases" },
+  { label: "Вопросы", href: "/#faq" },
 ];
 
 export default function Header() {
@@ -42,13 +42,13 @@ export default function Header() {
 
         <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 lg:flex" aria-label="Основное меню">
           {NAV.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               className="text-[14px] text-ink transition-colors duration-150 ease-standard hover:text-ink/60"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -85,14 +85,14 @@ export default function Header() {
         <div className="overflow-hidden">
           <nav className="flex h-[calc(100dvh-52px)] flex-col px-4 pb-8" aria-label="Мобильное меню">
             {NAV.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
                 className="border-b border-ink/10 py-4 text-[26px] tracking-[-0.012em]"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
             <div className="mt-auto grid grid-cols-2 gap-2">
               <a

@@ -1,62 +1,121 @@
+import Link from "next/link";
 import Logo from "./Logo";
 
-const COLS = [
+type FooterLink = { label: string; href: string; external?: boolean };
+
+// TODO: ссылка на Instagram компании
+const COLUMNS: { title: string; links: FooterLink[] }[] = [
   {
-    title: "Продукты",
+    title: "Навигация",
     links: [
-      ["Поиск машины", "#products"],
-      ["Контроль перевозки", "#products"],
-      ["Входящая линия", "#products"],
-      ["Интеграции", "#integrations"],
+      { label: "Продукты", href: "/#products" },
+      { label: "Интеграции", href: "/#integrations" },
+      { label: "Как работаем", href: "/#process" },
+      { label: "Тарифы", href: "/#pricing" },
+      { label: "Кейсы", href: "/#cases" },
+      { label: "Вопросы", href: "/#faq" },
     ],
   },
   {
     title: "Компания",
     links: [
-      ["Кейсы", "#cases"],
-      ["Почему Cargent", "#why"],
-      ["Куда движемся", "#vision"],
+      { label: "О компании", href: "/about" },
+      { label: "Блог", href: "/blog" },
     ],
   },
   {
-    title: "Клиентам",
+    title: "Связаться",
     links: [
-      ["Как работаем", "#process"],
-      ["Тарифы", "#pricing"],
-      ["Вопросы", "#faq"],
-      ["Войти", "https://app.cargent.ru"],
+      { label: "Заказать демо", href: "/demo" },
+      { label: "Контакты", href: "/#contact" },
+      { label: "Telegram", href: "https://t.me/vladislav_chebotarev", external: true },
+      { label: "Instagram*", href: "#", external: true },
     ],
   },
 ];
 
+const LEGAL: FooterLink[] = [
+  { label: "Политика конфиденциальности", href: "/privacy" },
+  { label: "Пользовательское соглашение", href: "/terms" },
+  { label: "Согласие на обработку данных", href: "/consent" },
+];
+
+function FooterAnchor({ link, className }: { link: FooterLink; className: string }) {
+  if (link.external) {
+    return (
+      <a href={link.href} target="_blank" rel="noreferrer" className={className}>
+        {link.label}
+      </a>
+    );
+  }
+  return (
+    <Link href={link.href} className={className}>
+      {link.label}
+    </Link>
+  );
+}
+
 export default function Footer() {
   return (
-    <footer className="border-t border-stone px-4 pb-10 pt-14 md:px-6">
-      <div className="mx-auto grid max-w-[1300px] gap-10 md:grid-cols-[2fr_1fr_1fr_1fr]">
-        <div>
-          <Logo className="h-[17px] w-auto text-ink" />
-          <p className="mt-4 max-w-[280px] text-[13px] leading-[1.5] text-ash">
-            AI-агенты для грузоперевозок: поиск машины, контроль рейса и входящая линия 24/7.
-          </p>
+    <footer className="border-t border-stone bg-bone">
+      <div className="mx-auto grid max-w-[1300px] grid-cols-2 lg:grid-cols-[3fr_2fr_2fr_2fr_3fr]">
+        <div className="col-span-2 flex items-start px-4 py-10 md:px-6 lg:col-span-1 lg:items-center lg:justify-center lg:py-14">
+          <Link href="/" aria-label="Cargent — на главную" className="text-ink">
+            <Logo className="h-7 w-auto lg:h-9" />
+          </Link>
         </div>
-        {COLS.map((c) => (
-          <nav key={c.title} aria-label={c.title}>
-            <p className="text-[14px] font-medium text-ink">{c.title}</p>
-            <ul className="mt-3 space-y-2">
-              {c.links.map(([label, href]) => (
-                <li key={label}>
-                  <a href={href} className="text-[13px] text-ash transition-colors hover:text-ink">
-                    {label}
-                  </a>
+
+        {COLUMNS.map((col) => (
+          <nav
+            key={col.title}
+            aria-label={col.title}
+            className="border-t border-stone px-4 py-8 md:px-6 lg:border-l lg:border-t-0 lg:py-10"
+          >
+            <p className="font-mono text-[12px] text-ash">{col.title}</p>
+            <ul className="mt-4 space-y-3">
+              {col.links.map((l) => (
+                <li key={l.label}>
+                  <FooterAnchor
+                    link={l}
+                    className="text-[14px] text-ink transition-colors duration-150 hover:text-ash"
+                  />
                 </li>
               ))}
             </ul>
           </nav>
         ))}
+
+        <div className="col-span-2 flex flex-col border-t border-stone lg:col-span-1 lg:border-l lg:border-t-0">
+          <div className="px-4 py-8 md:px-6 lg:py-10">
+            <span aria-hidden="true" className="block h-1.5 w-1.5 bg-ember" />
+            <p className="mt-4 max-w-[260px] text-[14px] leading-[1.4] text-ink">AI-агенты для грузоперевозок.</p>
+            <p className="mt-1 max-w-[260px] text-[14px] leading-[1.5] text-ash">
+              Поиск машины, контроль рейса и входящая линия 24/7 — в одной системе.
+            </p>
+          </div>
+          <nav aria-label="Документы" className="border-t border-stone px-4 py-8 md:px-6 lg:py-10">
+            <p className="font-mono text-[12px] text-ash">Документы</p>
+            <ul className="mt-4 space-y-3">
+              {LEGAL.map((l) => (
+                <li key={l.href}>
+                  <FooterAnchor link={l} className="text-[14px] text-ash transition-colors duration-150 hover:text-ink" />
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
       </div>
-      <div className="mx-auto mt-14 flex max-w-[1300px] flex-wrap justify-between gap-2 font-mono text-[11px] text-mist">
-        <span>ИП Чеботарев Владислав Иванович · ОГРНИП 326619600107928</span>
-        <span>© {new Date().getFullYear()} Cargent</span>
+
+      <div className="border-t border-stone">
+        <div className="mx-auto flex max-w-[1300px] flex-col gap-3 px-4 py-6 font-mono text-[11px] leading-[1.6] text-ash md:px-6 lg:flex-row lg:items-center lg:justify-between">
+          <span>
+            © {new Date().getFullYear()} Cargent · ИП Чеботарев Владислав Иванович · ОГРНИП 326619600107928
+          </span>
+          <span className="max-w-[520px] lg:text-right">
+            * Instagram принадлежит компании Meta, деятельность которой признана экстремистской и запрещена
+            в&nbsp;Российской Федерации.
+          </span>
+        </div>
       </div>
     </footer>
   );
