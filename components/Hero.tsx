@@ -23,12 +23,12 @@ export default function Hero({ shot }: { shot: ReactNode }) {
             className="mt-5 text-[clamp(38px,5.6vw,72px)] font-normal leading-[1.08] tracking-[-0.03em] text-ink"
           >
             Звонки перевозчикам, ставки и&nbsp;трекинг —{" "}
-            <span className="text-blue">на&nbsp;агентах Каргента</span>
+            <span className="text-ember">на&nbsp;агентах Каргента</span>
           </motion.h1>
 
           <motion.p
             {...rise(0.12)}
-            className="mt-6 max-w-[560px] font-serif text-[19px] leading-[1.45] text-graphite md:text-[21px]"
+            className="mt-6 max-w-[560px] font-serif text-[19px] leading-[1.45] text-driftwood md:text-[21px]"
           >
             Голосовой агент сам обзванивает базу, торгуется в&nbsp;пределах вашей
             ставки, бронирует машину и&nbsp;отвечает клиенту, где груз. Логисту
@@ -38,13 +38,13 @@ export default function Hero({ shot }: { shot: ReactNode }) {
           <motion.div {...rise(0.18)} className="mt-9 flex flex-wrap items-center gap-2">
             <a
               href="#demo"
-              className="inline-flex items-center rounded-[4px] bg-ink px-[1.35em] py-[0.8em] text-[14px] text-white transition-colors duration-150 ease-standard hover:bg-ink/85"
+              className="inline-flex items-center rounded-[4px] bg-ink px-[1.35em] py-[0.8em] text-[14px] text-parchment transition-colors duration-150 ease-standard hover:bg-ink/85"
             >
               Запросить демо
             </a>
             <a
               href="#product"
-              className="inline-flex items-center gap-2 rounded-[4px] bg-fog px-[1.35em] py-[0.8em] text-[14px] text-ink transition-colors duration-150 ease-standard hover:bg-line"
+              className="inline-flex items-center gap-2 rounded-[4px] bg-linen px-[1.35em] py-[0.8em] text-[14px] text-ink transition-colors duration-150 ease-standard hover:bg-stone/70"
             >
               Послушать звонок агента <span aria-hidden="true">→</span>
             </a>

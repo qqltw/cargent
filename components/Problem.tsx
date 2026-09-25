@@ -3,176 +3,152 @@
 import { motion } from "motion/react";
 
 const reveal = (delay = 0) => ({
-  initial: { opacity: 0, y: 16 },
+  initial: { opacity: 0, y: 14 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, margin: "-80px" },
   transition: { duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] as const },
 });
 
-const DIALED = [
-  { name: "Магистраль", note: "нет машины" },
-  { name: "ИП Гарипов", note: "дорого, 96 000 ₽" },
-  { name: "СК «Вектор»", note: "перезвонить завтра" },
+type Call = { time: string; who: string; topic: string; dur: string; result: string; tone?: string };
+
+const LOG: Call[] = [
+  { time: "09:04", who: "ТрансЛайн", topic: "поиск · #3894", dur: "2:10", result: "нет машины" },
+  { time: "09:07", who: "ИП Гарипов", topic: "поиск · #3894", dur: "3:45", result: "дорого" },
+  { time: "09:12", who: "СК «Вектор»", topic: "поиск · #3894", dur: "1:20", result: "перезвонить", tone: "text-amber" },
+  { time: "09:15", who: "Клиент", topic: "где груз · #3871", dur: "0:50", result: "уточню" },
+  { time: "09:16", who: "Водитель", topic: "статус · #3871", dur: "1:30", result: "в пути" },
+  { time: "09:19", who: "Клиент", topic: "где груз · #3871", dur: "0:40", result: "передал" },
+  { time: "09:23", who: "Магистраль", topic: "поиск · #3894", dur: "4:05", result: "нет машины" },
+  { time: "09:31", who: "Логос-Авто", topic: "поиск · #3894", dur: "5:20", result: "договорились", tone: "text-verdant" },
 ];
 
-const LOOP = ["Клиент", "Логист", "Водитель", "Логист", "Клиент"];
+const PAINS = [
+  {
+    n: "01",
+    title: "Поиск машины",
+    text: "Каждому перевозчику одни и те же параметры: маршрут, груз, дата, ставка. Пока идёт девятый звонок, остальная база ждёт.",
+    meta: "≈ 20 звонков на заявку",
+  },
+  {
+    n: "02",
+    title: "Контроль рейса",
+    text: "После погрузки всё сначала: где машина, всё ли по графику. Клиент звонит логисту, логист водителю, и обратно.",
+    meta: "3–4 звонка на каждый рейс",
+  },
+  {
+    n: "03",
+    title: "Итоги разговоров",
+    text: "Договорённости остаются в блокноте и мессенджерах. О форс-мажоре часто узнают от клиента, а не от перевозчика.",
+    meta: "0 записей в системе",
+  },
+];
 
 export default function Problem() {
   return (
-    <section id="problem" className="bg-ink px-4 py-20 text-white md:px-6 md:py-32">
+    <section id="problem" className="px-4 py-24 md:px-6 md:py-32">
       <div className="mx-auto max-w-[1300px]">
-        <div className="grid gap-6 md:grid-cols-[1fr_minmax(0,420px)] md:items-end">
-          <motion.div {...reveal()}>
-            <p className="font-mono text-[12px] text-mist">Проблема</p>
-            <h2 className="mt-5 max-w-[720px] text-[clamp(32px,4.2vw,56px)] font-normal leading-[1.1] tracking-[-0.025em]">
-              Объём упирается в&nbsp;телефон логиста
+        <div className="grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-16">
+          <motion.div {...reveal()} className="lg:pt-6">
+            <p className="font-mono text-[12px] text-ash">Где теряется время</p>
+            <h2 className="mt-5 max-w-[520px] text-[clamp(28px,3vw,36px)] font-normal leading-[1.2] tracking-[-0.02em] text-ink">
+              Рост упирается не в&nbsp;спрос, а&nbsp;в&nbsp;телефон логиста
             </h2>
+            <p className="mt-6 max-w-[480px] font-serif text-[19px] leading-[1.45] text-driftwood">
+              Заявка — это десятки одинаковых разговоров, а после погрузки ещё столько же. Чтобы
+              вывезти больше рейсов, компания нанимает новых людей на&nbsp;телефон и через квартал
+              снова упирается в&nbsp;потолок.
+            </p>
+            <a
+              href="#solution"
+              className="mt-7 inline-block text-[16px] text-ember underline-offset-4 transition-colors duration-150 ease-standard hover:underline"
+            >
+              Как это снимает Каргент →
+            </a>
           </motion.div>
-          <motion.p {...reveal(0.08)} className="font-serif text-[19px] leading-[1.45] text-mist md:text-[20px]">
-            Каждая заявка превращается в десятки одинаковых звонков. Поток растёт,
-            и компания упирается не в спрос, а в людей на телефоне.
-          </motion.p>
+
+          <motion.div {...reveal(0.1)}>
+            <CallLog />
+          </motion.div>
         </div>
 
-        <div className="mt-12 grid gap-2 md:mt-16 md:grid-cols-12">
-          {/* Поиск машины */}
-          <motion.article {...reveal(0)} className="flex flex-col rounded-[4px] bg-night p-6 md:col-span-7 md:p-8">
-            <CardHead index="01" label="Поиск машины" />
-            <div className="mt-8 rounded-[4px] bg-surface p-5 text-ink">
-              <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
-                <span className="text-[15px]">Заявка #3894 · Самара → Уфа</span>
-                <span className="shrink-0 rounded-[4px] bg-sky px-2 py-0.5 font-mono text-[11px] text-blue">
-                  ищем машину — 2-й день
-                </span>
-              </div>
-              <div className="mt-5 flex items-center justify-between font-mono text-[11px] text-ash">
-                <span>обзвонено 9 из 48</span>
-                <span>39 ждут</span>
-              </div>
-              <div className="mt-2 h-1 overflow-hidden rounded-full bg-canvas">
-                <motion.div
-                  className="h-full bg-blue"
-                  initial={{ width: 0 }}
-                  whileInView={{ width: `${(9 / 48) * 100}%` }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 1.2, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                />
-              </div>
-              <ul className="mt-4 divide-y divide-line text-[13px]">
-                {DIALED.map((c) => (
-                  <li key={c.name} className="flex justify-between py-2">
-                    <span>{c.name}</span>
-                    <span className="text-ash">{c.note}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <p className="mt-6 max-w-[520px] text-[16px] leading-[1.5] text-mist">
-              <span className="text-white">Каждому перевозчику одно и то же:</span> маршрут, груз,
-              дата, ставка. Пока логист на девятом звонке, остальные сорок ждут.
-            </p>
-          </motion.article>
-
-          {/* Цена роста */}
-          <motion.article
-            {...reveal(0.08)}
-            className="flex flex-col justify-between rounded-[4px] bg-blue p-6 md:col-span-5 md:p-8"
-          >
-            <p className="font-mono text-[12px] text-white/70">Цена ещё одной пары рук</p>
-            <div className="mt-16">
-              <div className="text-[clamp(48px,6vw,80px)] leading-none tracking-[-0.03em]">96&nbsp;000&nbsp;₽</div>
-              <p className="mt-4 max-w-[340px] text-[16px] leading-[1.5]">
-                в месяц стоит новый логист в&nbsp;штате, когда растёт поток.
-              </p>
-              <p className="mt-6 font-mono text-[11px] leading-[1.6] text-white/60">
-                Медиана 70–74 000 ₽ по РФ + страховые взносы
-              </p>
-            </div>
-          </motion.article>
-
-          {/* Где груз */}
-          <motion.article {...reveal(0)} className="flex flex-col rounded-[4px] bg-night p-6 md:col-span-5 md:p-8">
-            <CardHead index="02" label="Контроль рейса" />
-            <div className="mt-10 text-[clamp(30px,3vw,40px)] leading-[1.1] tracking-[-0.02em]">«Где груз?»</div>
-            <ol className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-2 font-mono text-[12px]">
-              {LOOP.map((who, i) => (
-                <li key={i} className="flex items-center gap-2">
-                  <span className="rounded-[4px] border border-white/15 px-2 py-1 text-white/80">{who}</span>
-                  {i < LOOP.length - 1 && <span className="text-mist">→</span>}
-                </li>
-              ))}
-            </ol>
-            <p className="mt-auto pt-8 text-[16px] leading-[1.5] text-mist">
-              После погрузки всё сначала: <span className="text-white">где машина, всё ли по графику.</span> И так
-              по каждому рейсу, каждый день.
-            </p>
-          </motion.article>
-
-          {/* Форс-мажоры */}
-          <motion.article {...reveal(0.08)} className="flex flex-col rounded-[4px] bg-night p-6 md:col-span-7 md:p-8">
-            <CardHead index="03" label="Форс-мажоры" />
-            <div className="mt-8 space-y-2 font-mono text-[12px]">
-              <Note time="14:02" who="водитель → логист" text="Встал на М-7 под Владимиром, пробило колесо" />
-              <Note time="14:05" who="логист" text="записал в блокнот, звонок по другой заявке" muted />
-              <Note time="17:40" who="клиент → логист" text="Почему машины до сих пор нет на выгрузке?" alert />
-            </div>
-            <p className="mt-6 max-w-[520px] text-[16px] leading-[1.5] text-mist">
-              <span className="text-white">О проблеме узнают последними</span>, а итоги разговоров
-              остаются в блокнотах и мессенджерах. Истории по перевозчику нет.
-            </p>
-          </motion.article>
+        <div className="mt-20 grid gap-10 md:mt-28 md:grid-cols-3 md:gap-8">
+          {PAINS.map((p, i) => (
+            <motion.article key={p.n} {...reveal(i * 0.06)} className="border-t border-stone pt-5">
+              <span className="font-mono text-[12px] text-ash">{p.n}</span>
+              <h3 className="mt-3 text-[22px] leading-[1.3] tracking-[-0.005em] text-ink">{p.title}</h3>
+              <p className="mt-3 text-[16px] leading-[1.5] text-driftwood">{p.text}</p>
+              <p className="mt-5 font-mono text-[12px] text-ink">{p.meta}</p>
+            </motion.article>
+          ))}
         </div>
 
-        <motion.a
-          {...reveal(0.1)}
-          href="#solution"
-          className="group mt-10 flex items-center justify-between gap-6 border-t border-white/10 pt-6 md:mt-14"
-        >
-          <span className="text-[clamp(20px,2vw,26px)] tracking-[-0.012em]">
-            Cargent снимает потолок, а&nbsp;не&nbsp;логиста
-          </span>
-          <span className="shrink-0 font-mono text-[12px] text-mist transition-colors group-hover:text-white">
-            Как это работает →
-          </span>
-        </motion.a>
+        <motion.figure {...reveal()} className="mt-20 max-w-[820px] md:mt-28">
+          <blockquote className="font-serif text-[clamp(24px,2.6vw,32px)] leading-[1.3] text-ink">
+            Ещё один логист в штате — это <span className="text-ember">+96&nbsp;000&nbsp;₽ в месяц</span>.
+            Навсегда. А потолок возвращается вместе с ростом потока.
+          </blockquote>
+          <figcaption className="mt-4 font-mono text-[12px] text-ash">
+            медиана зарплаты логиста 70–74 тыс. ₽ по РФ + страховые взносы
+          </figcaption>
+        </motion.figure>
       </div>
     </section>
   );
 }
 
-function CardHead({ index, label }: { index: string; label: string }) {
+function CallLog() {
   return (
-    <div className="flex items-center justify-between font-mono text-[12px] text-mist">
-      <span>{label}</span>
-      <span>{index}</span>
-    </div>
-  );
-}
+    <div className="overflow-hidden rounded-[4px] bg-bone shadow-xl">
+      <div className="relative flex h-10 items-center border-b border-ink/[0.06] px-4">
+        <div className="flex gap-2" aria-hidden="true">
+          <span className="h-[11px] w-[11px] rounded-full bg-stone" />
+          <span className="h-[11px] w-[11px] rounded-full bg-stone" />
+          <span className="h-[11px] w-[11px] rounded-full bg-stone" />
+        </div>
+        <span className="absolute left-1/2 -translate-x-1/2 whitespace-nowrap [font-family:system-ui] text-[13px] text-ash">
+          Журнал звонков
+        </span>
+      </div>
 
-function Note({
-  time,
-  who,
-  text,
-  muted,
-  alert,
-}: {
-  time: string;
-  who: string;
-  text: string;
-  muted?: boolean;
-  alert?: boolean;
-}) {
-  return (
-    <div
-      className={`grid grid-cols-[44px_1fr] gap-3 rounded-[4px] px-3 py-2.5 ${
-        alert ? "bg-white/[0.06] ring-1 ring-white/15" : "bg-white/[0.03]"
-      }`}
-    >
-      <span className="tabular-nums text-mist">{time}</span>
-      <span className={muted ? "text-mist" : "text-white/85"}>
-        <span className="text-mist">{who}: </span>
-        {text}
-      </span>
+      <div className="flex items-center justify-between px-5 pb-2 pt-4 font-mono text-[12px] text-ash">
+        <span>логист · вторник</span>
+        <span>до обеда</span>
+      </div>
+
+      <table className="w-full border-collapse font-mono text-[12px]">
+        <thead className="sr-only">
+          <tr>
+            <th>Время</th>
+            <th>Контакт</th>
+            <th>Тема</th>
+            <th>Длительность</th>
+            <th>Итог</th>
+          </tr>
+        </thead>
+        <tbody>
+          {LOG.map((c) => (
+            <tr key={c.time} className="border-t border-ink/[0.06]">
+              <td className="w-[64px] py-2.5 pl-5 tabular-nums text-mist">{c.time}</td>
+              <td className="py-2.5 pr-3 font-sans text-[13px] text-ink">{c.who}</td>
+              <td className="hidden py-2.5 pr-3 text-ash sm:table-cell">{c.topic}</td>
+              <td className="hidden py-2.5 pr-3 tabular-nums text-ash sm:table-cell">{c.dur}</td>
+              <td className={`py-2.5 pr-5 text-right ${c.tone ?? "text-ash"}`}>{c.result}</td>
+            </tr>
+          ))}
+          <tr className="border-t border-ink/[0.06]">
+            <td colSpan={5} className="py-2.5 pl-5 text-mist">
+              … ещё 39 звонков до конца дня
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-ink/[0.08] bg-parchment px-5 py-4">
+        <span className="font-mono text-[12px] text-ash">47 звонков · 3 ч 52 мин на линии</span>
+        <span className="text-[14px] text-ink">
+          Машин найдено: <span className="tabular-nums">1</span>
+        </span>
+      </div>
     </div>
   );
 }

@@ -15,12 +15,12 @@ export default function ProductShot() {
   const src = findShot();
 
   return (
-    <div className="overflow-hidden rounded-[4px] bg-surface shadow-xl">
+    <div className="overflow-hidden rounded-[4px] bg-bone shadow-xl">
       <div className="relative flex h-10 items-center border-b border-ink/[0.06] px-4">
         <div className="flex gap-2" aria-hidden="true">
-          <span className="h-[11px] w-[11px] rounded-full bg-line" />
-          <span className="h-[11px] w-[11px] rounded-full bg-line" />
-          <span className="h-[11px] w-[11px] rounded-full bg-line" />
+          <span className="h-[11px] w-[11px] rounded-full bg-stone" />
+          <span className="h-[11px] w-[11px] rounded-full bg-stone" />
+          <span className="h-[11px] w-[11px] rounded-full bg-stone" />
         </div>
         <span className="absolute left-1/2 hidden -translate-x-1/2 whitespace-nowrap [font-family:system-ui] text-[13px] text-ash sm:block">
           Каргент
@@ -38,7 +38,7 @@ export default function ProductShot() {
           className="block h-auto w-full"
         />
       ) : (
-        <div className="flex aspect-[16/10] flex-col items-center justify-center gap-2 bg-canvas p-6 text-center">
+        <div className="flex aspect-[16/10] flex-col items-center justify-center gap-2 bg-parchment p-6 text-center">
           <span className="text-[22px] tracking-[-0.005em] text-ink">Здесь будет интерфейс платформы</span>
           <span className="font-mono text-[12px] text-ash">public/product/platform.png · 2880 × 1800</span>
         </div>
