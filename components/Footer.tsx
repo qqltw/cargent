@@ -13,7 +13,6 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
       { label: "Интеграции", href: "/#integrations" },
       { label: "Как работаем", href: "/#process" },
       { label: "Тарифы", href: "/#pricing" },
-      { label: "Кейсы", href: "/#cases" },
       { label: "Вопросы", href: "/#faq" },
     ],
   },
