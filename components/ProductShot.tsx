@@ -6,14 +6,23 @@ import Topography from "./Topography";
 // Скриншот платформы: положите файл в public/product/platform.(png|jpg|webp)
 const CANDIDATES = ["platform.png", "platform.jpg", "platform.jpeg", "platform.webp"];
 
+// Размер нужен, чтобы место под картинку резервировалось в её пропорциях. Для PNG читаем из заголовка файла.
 function findShot() {
   const dir = path.join(process.cwd(), "public", "product");
   const file = CANDIDATES.find((name) => fs.existsSync(path.join(dir, name)));
-  return file ? `/product/${file}` : null;
+  if (!file) return null;
+  let width = 2880;
+  let height = 1800;
+  if (file.endsWith(".png")) {
+    const head = fs.readFileSync(path.join(dir, file)).subarray(16, 24);
+    width = head.readUInt32BE(0);
+    height = head.readUInt32BE(4);
+  }
+  return { src: `/product/${file}`, width, height };
 }
 
 export default function ProductShot() {
-  const src = findShot();
+  const shot = findShot();
 
   // Витрина: окно платформы на подложке с линиями рельефа
   return (
@@ -27,16 +36,16 @@ export default function ProductShot() {
             <span className="h-[11px] w-[11px] rounded-full bg-stone" />
           </div>
           <span className="absolute left-1/2 hidden -translate-x-1/2 whitespace-nowrap [font-family:system-ui] text-[13px] text-ash sm:block">
-            Каргент
+            Cargent
           </span>
         </div>
 
-        {src ? (
+        {shot ? (
           <Image
-            src={src}
-            alt="Интерфейс платформы Каргент"
-            width={2880}
-            height={1800}
+            src={shot.src}
+            alt="Дашборд платформы Cargent: звонки, сделки и итоги обзвона"
+            width={shot.width}
+            height={shot.height}
             sizes="(min-width: 1348px) 1170px, 100vw"
             priority
             className="block h-auto w-full"
