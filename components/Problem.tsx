@@ -31,7 +31,7 @@ export default function Problem() {
     <Section id="problem">
       <div className="grid gap-12 lg:grid-cols-[4fr_8fr] lg:gap-16">
         <motion.div {...reveal()} className="lg:sticky lg:top-24 lg:self-start">
-          <p className="font-mono text-[12px] text-ash">Узнаёте себя?</p>
+          <p className="text-[13px] text-ink/70">Узнаёте себя?</p>
           <h2 className="mt-5 max-w-[420px] text-[clamp(28px,3vw,36px)] font-normal leading-[1.2] tracking-[-0.02em] text-ink">
             Если слышите это у&nbsp;себя в&nbsp;отделе — вы по адресу
           </h2>
@@ -55,7 +55,7 @@ export default function Problem() {
               </div>
               <a
                 href="#products"
-                className="self-start font-mono text-[12px] text-ember underline-offset-4 hover:underline md:pt-2 md:text-right"
+                className="self-start text-[13px] text-ember underline-offset-4 hover:underline md:pt-2 md:text-right"
               >
                 → {p.fix}
               </a>

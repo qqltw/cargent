@@ -228,7 +228,7 @@ export default function DemoFlow() {
 
               {step === 3 && (
                 <Pane key="done">
-                  <p className="font-mono text-[12px] text-ash">Заявка принята</p>
+                  <p className="text-[13px] text-ink/70">Заявка принята</p>
                   <h1 className="mt-5 text-[clamp(32px,4vw,48px)] font-normal leading-[1.1] tracking-[-0.025em] text-ink">
                     Спасибо, {firstName}!
                   </h1>
@@ -258,11 +258,11 @@ export default function DemoFlow() {
           </div>
 
           <aside className="self-start rounded-[4px] bg-bone p-6 md:p-8">
-            <p className="font-mono text-[12px] text-ash">Что вы получите</p>
+            <p className="text-[13px] text-ink/70">Что вы получите</p>
             <ol className="mt-4">
               {PERKS.map((p, i) => (
                 <li key={p.title} className="grid grid-cols-[32px_1fr] border-t border-ink/[0.08] py-4">
-                  <span className="font-mono text-[12px] leading-[24px] text-ash">0{i + 1}</span>
+                  <span className="text-[13px] leading-[24px] text-ink/70">0{i + 1}</span>
                   <div>
                     <p className="text-[16px] leading-[1.5] text-ink">{p.title}</p>
                     <p className="mt-1 text-[14px] leading-[1.5] text-driftwood">{p.text}</p>
@@ -283,7 +283,7 @@ export default function DemoFlow() {
 function Progress({ step }: { step: Step }) {
   return (
     <div className="mb-10">
-      <p className="font-mono text-[12px] text-ash">Шаг {step} из 2</p>
+      <p className="text-[13px] text-ink/70">Шаг {step} из 2</p>
       <div className="mt-3 grid grid-cols-2 gap-1.5">
         {[1, 2].map((n) => (
           <span
@@ -312,7 +312,7 @@ function Pane({ children }: { children: ReactNode }) {
 function Field({ label, error, children }: { label: string; error?: string; children: ReactNode }) {
   return (
     <label className="flex flex-col gap-1.5">
-      <span className="font-mono text-[12px] text-ash">{label}</span>
+      <span className="text-[13px] text-ink/70">{label}</span>
       {children}
       {error && <span className="text-[13px] text-crimson">{error}</span>}
     </label>

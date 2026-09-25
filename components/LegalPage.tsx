@@ -22,12 +22,12 @@ export default function LegalPage({
       </div>
       <main className="px-4 pb-24 pt-[120px] md:px-6 md:pb-32 md:pt-[160px] print:p-0">
         <div className="mx-auto max-w-[1300px]">
-          <p className="font-mono text-[12px] text-ash print:hidden">Документы</p>
+          <p className="text-[13px] text-ink/70 print:hidden">Документы</p>
           <h1 className="mt-5 max-w-[860px] text-[clamp(32px,4vw,48px)] font-normal leading-[1.12] tracking-[-0.025em] text-ink print:mt-0 print:text-[26px]">
             {title}
           </h1>
           <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <p className="font-mono text-[12px] text-ash">Редакция от {edition}</p>
+            <p className="text-[13px] text-ink/70">Редакция от {edition}</p>
             {pdf && (
               <a
                 href={pdf}

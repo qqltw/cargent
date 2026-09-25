@@ -58,7 +58,7 @@ const components: PortableTextComponents = {
             height={value.asset.height}
             className="h-auto w-full rounded-[4px]"
           />
-          {value.caption && <figcaption className="mt-3 font-mono text-[12px] text-ash">{value.caption}</figcaption>}
+          {value.caption && <figcaption className="mt-3 text-[13px] text-ink/70">{value.caption}</figcaption>}
         </figure>
       ) : null,
   },
@@ -74,13 +74,13 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
       <Header />
       <main className="px-4 pb-24 pt-[120px] md:px-6 md:pb-32 md:pt-[160px]">
         <article className="mx-auto max-w-[760px]">
-          <Link href="/blog" className="font-mono text-[12px] text-ash hover:text-ink">
+          <Link href="/blog" className="text-[13px] text-ink/70 hover:text-ink">
             ← Блог
           </Link>
           <h1 className="mt-6 text-[clamp(32px,4vw,48px)] font-normal leading-[1.12] tracking-[-0.025em] text-ink">
             {post.title}
           </h1>
-          {post.publishedAt && <p className="mt-4 font-mono text-[12px] text-ash">{formatDate(post.publishedAt)}</p>}
+          {post.publishedAt && <p className="mt-4 text-[13px] text-ink/70">{formatDate(post.publishedAt)}</p>}
           {post.cover?.src && (
             // eslint-disable-next-line @next/next/no-img-element
             <img

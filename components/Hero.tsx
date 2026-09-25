@@ -23,7 +23,7 @@ export default function Hero({ shot }: { shot: ReactNode }) {
       <div className="mx-auto max-w-[1300px]">
         <div className="grid gap-6 lg:grid-cols-[7fr_5fr] lg:items-end lg:gap-16">
           <div>
-            <motion.p {...rise(0)} className="font-mono text-[12px] text-ash">
+            <motion.p {...rise(0)} className="text-[13px] text-ink/70">
               Cargent · AI-агенты для грузоперевозок
             </motion.p>
 
@@ -65,7 +65,7 @@ export default function Hero({ shot }: { shot: ReactNode }) {
         <motion.a
           {...rise(0.22)}
           href="#integrations"
-          className="mt-6 inline-flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[12px] text-ash transition-colors hover:text-ink"
+          className="mt-6 inline-flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-ink/70 transition-colors hover:text-ink"
         >
           <span>Интеграции:</span>
           <span className="text-ink">ATI.SU</span>

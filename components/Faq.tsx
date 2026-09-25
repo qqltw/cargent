@@ -49,7 +49,7 @@ export default function Faq() {
           />
 
           <motion.div {...reveal(0.1)} className="mt-10 rounded-[4px] border border-ink/[0.06] bg-parchment p-6">
-            <p className="font-mono text-[12px] text-ember">Бесплатно</p>
+            <p className="text-[13px] text-ember">Бесплатно</p>
             <h3 className="mt-3 text-[22px] leading-[1.3] tracking-[-0.005em] text-ink">
               Демо-доступ и разбор вашего процесса
             </h3>
@@ -77,7 +77,7 @@ export default function Faq() {
                   {f.q}
                   <span
                     aria-hidden="true"
-                    className={`shrink-0 font-mono text-[16px] text-ash transition-transform duration-200 ${isOpen ? "rotate-45" : ""}`}
+                    className={`shrink-0 text-[16px] text-ink/70 transition-transform duration-200 ${isOpen ? "rotate-45" : ""}`}
                   >
                     +
                   </span>

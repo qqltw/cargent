@@ -21,7 +21,7 @@ export default async function BlogPage() {
       <Header />
       <main className="px-4 pb-24 pt-[120px] md:px-6 md:pb-32 md:pt-[160px]">
         <div className="mx-auto max-w-[1300px]">
-          <p className="font-mono text-[12px] text-ash">Блог</p>
+          <p className="text-[13px] text-ink/70">Блог</p>
           <h1 className="mt-5 max-w-[820px] text-[clamp(36px,4.6vw,56px)] font-normal leading-[1.1] tracking-[-0.025em] text-ink">
             Статьи о логистике и AI-агентах
           </h1>
@@ -46,7 +46,7 @@ export default async function BlogPage() {
                       )}
                     </div>
                     {p.publishedAt && (
-                      <p className="mt-5 font-mono text-[12px] text-ash">{formatDate(p.publishedAt)}</p>
+                      <p className="mt-5 text-[13px] text-ink/70">{formatDate(p.publishedAt)}</p>
                     )}
                     <h2 className="mt-2 text-[22px] leading-[1.3] tracking-[-0.005em] text-ink group-hover:underline group-hover:underline-offset-4">
                       {p.title}

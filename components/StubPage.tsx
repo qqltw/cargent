@@ -21,7 +21,7 @@ export default function StubPage({
       <Header />
       <main className="px-4 pb-24 pt-[120px] md:px-6 md:pb-32 md:pt-[160px]">
         <div className="mx-auto max-w-[1300px]">
-          <p className="font-mono text-[12px] text-ash">{eyebrow}</p>
+          <p className="text-[13px] text-ink/70">{eyebrow}</p>
           <h1 className="mt-5 max-w-[820px] text-[clamp(36px,4.6vw,56px)] font-normal leading-[1.1] tracking-[-0.025em] text-ink">
             {title}
           </h1>

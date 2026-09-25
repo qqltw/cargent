@@ -26,20 +26,20 @@ export default function Integrations({ partners, integrations }: { partners: Par
               )}
             </div>
             <div>
-              <p className="font-mono text-[12px] text-ash">Наш партнёр</p>
+              <p className="text-[13px] text-ink/70">Наш партнёр</p>
               <p className="mt-3 text-[20px] leading-[1.4] tracking-[-0.005em] text-ink">{p.description}</p>
             </div>
           </div>
         ))}
       </div>
 
-      <p className="mt-14 font-mono text-[12px] text-ash">Готовые интеграции</p>
+      <p className="mt-14 text-[13px] text-ink/70">Готовые интеграции</p>
       <ul className="mt-4 grid gap-2 md:grid-cols-3">
         {integrations.map((p) => {
           const logo = p.logo;
           return (
             <li key={p.id} className="flex flex-col rounded-[4px] border border-ink/[0.06] bg-bone p-6">
-              <p className="font-mono text-[12px] text-ash">{p.category}</p>
+              <p className="text-[13px] text-ink/70">{p.category}</p>
               <div className="mt-8 flex h-16 items-center">
                 {logo ? (
                   <LogoImage logo={logo} alt={p.name} height={p.logoHeight} />

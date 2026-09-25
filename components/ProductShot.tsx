@@ -44,7 +44,7 @@ export default function ProductShot() {
         ) : (
           <div className="flex aspect-[16/10] flex-col items-center justify-center gap-2 bg-parchment p-6 text-center">
             <span className="text-[22px] tracking-[-0.005em] text-ink">Здесь будет интерфейс платформы</span>
-            <span className="font-mono text-[12px] text-ash">public/product/platform.png · 2880 × 1800</span>
+            <span className="text-[13px] text-ink/70">public/product/platform.png · 2880 × 1800</span>
           </div>
         )}
       </div>

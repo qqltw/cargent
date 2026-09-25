@@ -87,13 +87,13 @@ export default function Products() {
             {...reveal(i * 0.06)}
             className="flex flex-col rounded-[4px] border border-ink/[0.06] bg-parchment p-6"
           >
-            <span className="font-mono text-[12px] text-ash">{a.n}</span>
+            <span className="text-[13px] text-ink/70">{a.n}</span>
             <h3 className="mt-3 text-[22px] leading-[1.3] tracking-[-0.005em] text-ink">{a.title}</h3>
             <p className="mt-2 text-[16px] leading-[1.5] text-driftwood">{a.benefit}</p>
             <ul className="mt-6 space-y-2.5 border-t border-ink/[0.06] pt-5 text-[14px] leading-[1.45] text-ink">
               {a.does.map((d) => (
                 <li key={d} className="grid grid-cols-[16px_1fr] gap-2">
-                  <span className="font-mono text-ash">—</span>
+                  <span className="text-ink/70">—</span>
                   {d}
                 </li>
               ))}
@@ -103,7 +103,7 @@ export default function Products() {
       </div>
 
       <motion.div {...reveal()} id="segments" className="mt-24 scroll-mt-20 md:mt-32">
-        <p className="font-mono text-[12px] text-ash">Для вашего бизнеса</p>
+        <p className="text-[13px] text-ink/70">Для вашего бизнеса</p>
         <h3 className="mt-4 max-w-[640px] text-[clamp(24px,2.4vw,30px)] leading-[1.25] tracking-[-0.015em] text-ink">
           Выберите свою модель — покажем, что подключить
         </h3>
@@ -121,7 +121,7 @@ export default function Products() {
                 }`}
               >
                 {s.name}
-                <span className={`font-mono text-[12px] ${i === active ? "text-ember" : "text-transparent"}`}>●</span>
+                <span className={`text-[13px] ${i === active ? "text-ember" : "text-transparent"}`}>●</span>
               </button>
             ))}
           </div>
@@ -137,11 +137,11 @@ export default function Products() {
                 className="grid gap-8 md:grid-cols-3"
               >
                 <div>
-                  <p className="font-mono text-[12px] text-ash">Что обычно болит</p>
+                  <p className="text-[13px] text-ink/70">Что обычно болит</p>
                   <p className="mt-3 text-[16px] leading-[1.5] text-ink">{seg.pain}</p>
                 </div>
                 <div>
-                  <p className="font-mono text-[12px] text-ash">Что подключаем</p>
+                  <p className="text-[13px] text-ink/70">Что подключаем</p>
                   <ul className="mt-3 flex flex-wrap gap-1.5">
                     {seg.setup.map((s) => (
                       <li key={s} className="rounded-[4px] bg-linen px-2.5 py-1 text-[14px] text-ink">
@@ -151,7 +151,7 @@ export default function Products() {
                   </ul>
                 </div>
                 <div>
-                  <p className="font-mono text-[12px] text-ash">Что получаете</p>
+                  <p className="text-[13px] text-ink/70">Что получаете</p>
                   <p className="mt-3 text-[18px] leading-[1.45] text-ink">{seg.result}</p>
                 </div>
               </motion.div>

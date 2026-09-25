@@ -41,7 +41,7 @@ export function SectionHead({
   return (
     <motion.div {...reveal()} className="grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
       <div>
-        <p className="font-mono text-[12px] text-ash">{eyebrow}</p>
+        <p className="text-[13px] text-ink/70">{eyebrow}</p>
         <h2 className="mt-5 max-w-[760px] text-[clamp(28px,3vw,36px)] font-normal leading-[1.2] tracking-[-0.02em] text-ink">
           {title}
         </h2>

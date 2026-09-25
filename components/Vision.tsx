@@ -53,7 +53,7 @@ export default function Vision() {
                 t.status === "работает" ? "border-ink bg-ink" : "border-ink bg-parchment"
               }`}
             />
-            <p className="mt-5 font-mono text-[12px] text-ash">
+            <p className="mt-5 text-[13px] text-ink/70">
               {t.stage}
             </p>
             <h3 className="mt-3 text-[20px] leading-[1.3] tracking-[-0.005em] text-ink">{t.title}</h3>

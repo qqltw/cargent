@@ -22,18 +22,18 @@ export default function Cases({ cases, logos }: { cases: CaseStudy[]; logos: Cli
             className="grid gap-8 rounded-[4px] border border-ink/[0.06] bg-parchment p-6 md:p-8 lg:grid-cols-[3fr_6fr_3fr] lg:gap-10"
           >
             <div>
-              {c.isExample && <span className="font-mono text-[11px] text-mist">пример кейса</span>}
+              {c.isExample && <span className="text-[12px] text-ink/70">пример кейса</span>}
               <h3 className="mt-2 text-[22px] leading-[1.3] tracking-[-0.005em] text-ink">{c.company}</h3>
-              {c.meta && <p className="mt-2 font-mono text-[12px] leading-[1.6] text-ash">{c.meta}</p>}
+              {c.meta && <p className="mt-2 text-[13px] leading-[1.6] text-ink/70">{c.meta}</p>}
             </div>
 
             <div className="grid gap-6 sm:grid-cols-2">
               <div>
-                <p className="font-mono text-[12px] text-ash">Проблема</p>
+                <p className="text-[13px] text-ink/70">Проблема</p>
                 <p className="mt-2 text-[15px] leading-[1.5] text-driftwood">{c.problem}</p>
               </div>
               <div>
-                <p className="font-mono text-[12px] text-ash">Что сделали</p>
+                <p className="text-[13px] text-ink/70">Что сделали</p>
                 <p className="mt-2 text-[15px] leading-[1.5] text-ink">{c.solution}</p>
               </div>
             </div>
@@ -51,7 +51,7 @@ export default function Cases({ cases, logos }: { cases: CaseStudy[]; logos: Cli
       </div>
 
       <motion.div {...reveal()} className="mt-20">
-        <p className="font-mono text-[12px] text-ash">Нам уже доверяют</p>
+        <p className="text-[13px] text-ink/70">Нам уже доверяют</p>
         <ul className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
           {logos.length
             ? logos.map((l) => (
@@ -62,7 +62,7 @@ export default function Cases({ cases, logos }: { cases: CaseStudy[]; logos: Cli
             : Array.from({ length: 6 }, (_, i) => (
                 <li
                   key={i}
-                  className="flex h-20 items-center justify-center rounded-[4px] bg-linen font-mono text-[12px] text-ink/40"
+                  className="flex h-20 items-center justify-center rounded-[4px] bg-linen text-[13px] text-ink/40"
                 >
                   логотип
                 </li>

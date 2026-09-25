@@ -38,7 +38,7 @@ const APPROACH = [
 function Mark({ v }: { v: boolean | string }) {
   if (v === true) return <span className="text-ink">Да</span>;
   if (v === false) return <span className="text-mist">—</span>;
-  return <span className="font-mono text-[12px] text-ash">{v}</span>;
+  return <span className="text-[13px] text-ink/70">{v}</span>;
 }
 
 export default function Why() {
@@ -53,7 +53,7 @@ export default function Why() {
       <motion.div {...reveal()} className="mt-14 overflow-x-auto">
         <table className="w-full min-w-[720px] border-collapse text-left text-[15px]">
           <thead>
-            <tr className="font-mono text-[12px] text-ash">
+            <tr className="text-[13px] text-ink/70">
               <th className="w-[36%] pb-3 font-normal" />
               {COLS.map((c, i) => (
                 <th key={c} className={`px-4 pb-3 font-normal ${i === 0 ? "text-ember" : ""}`}>
@@ -80,7 +80,7 @@ export default function Why() {
       <div className="mt-20 grid gap-10 md:mt-28 md:grid-cols-2 md:gap-x-8 md:gap-y-12 lg:grid-cols-4">
         {APPROACH.map((a, i) => (
           <motion.div key={a.title} {...reveal(i * 0.05)} className="border-t border-stone pt-5">
-            <span className="font-mono text-[12px] text-ash">0{i + 1}</span>
+            <span className="text-[13px] text-ink/70">0{i + 1}</span>
             <h3 className="mt-3 text-[20px] leading-[1.3] tracking-[-0.005em] text-ink">{a.title}</h3>
             <p className="mt-3 text-[15px] leading-[1.5] text-driftwood">{a.text}</p>
           </motion.div>

@@ -67,7 +67,7 @@ export default function Process() {
       />
 
       <ol className="mt-14">
-        <li className="hidden grid-cols-[220px_1fr_1fr] gap-8 pb-3 font-mono text-[12px] text-ash md:grid">
+        <li className="hidden grid-cols-[220px_1fr_1fr] gap-8 pb-3 text-[13px] text-ink/70 md:grid">
           <span>Этап</span>
           <span>Что делаем</span>
           <span>Что получаете</span>
@@ -79,14 +79,14 @@ export default function Process() {
             className="grid gap-3 border-t border-stone py-6 md:grid-cols-[220px_1fr_1fr] md:gap-8"
           >
             <div>
-              <span className="font-mono text-[12px] text-ash">
+              <span className="text-[13px] text-ink/70">
                 {s.n} · {s.when}
               </span>
               <h3 className="mt-2 text-[22px] leading-[1.3] tracking-[-0.005em] text-ink">{s.title}</h3>
             </div>
             <p className="text-[16px] leading-[1.5] text-driftwood">{s.we}</p>
             <p className="text-[16px] leading-[1.5] text-ink">
-              <span className="font-mono text-[12px] text-ash md:hidden">получаете: </span>
+              <span className="text-[13px] text-ink/70 md:hidden">получаете: </span>
               {s.you}
             </p>
           </motion.li>
@@ -95,14 +95,14 @@ export default function Process() {
 
       <div id="pricing" className="mt-24 grid scroll-mt-20 gap-10 md:mt-32 lg:grid-cols-[8fr_4fr] lg:gap-16">
         <motion.div {...reveal()} className="min-w-0">
-          <p className="font-mono text-[12px] text-ash">Стоимость</p>
+          <p className="text-[13px] text-ink/70">Стоимость</p>
           <h3 className="mt-4 text-[clamp(24px,2.4vw,30px)] leading-[1.25] tracking-[-0.015em] text-ink">
             Платите за минуты разговоров — дешевле половины логиста
           </h3>
 
           <div className="mt-8 overflow-x-auto rounded-[4px] border border-ink/[0.06] bg-bone">
             <table className="w-full min-w-[560px] border-collapse text-left">
-              <thead className="font-mono text-[12px] text-ash">
+              <thead className="text-[13px] text-ink/70">
                 <tr>
                   <th className="px-5 py-3 font-normal">Тариф</th>
                   <th className="px-3 py-3 font-normal">Минут / мес</th>
@@ -116,7 +116,7 @@ export default function Process() {
                   <tr key={p.name} className={`border-t border-ink/[0.06] ${p.popular ? "bg-parchment" : ""}`}>
                     <td className="px-5 py-4">
                       {p.name}
-                      {p.popular && <span className="ml-2 font-mono text-[11px] text-ember">популярный</span>}
+                      {p.popular && <span className="ml-2 text-[12px] text-ember">популярный</span>}
                     </td>
                     <td className="px-3 py-4 tabular-nums text-driftwood">{p.minutes}</td>
                     <td className="px-3 py-4 tabular-nums text-driftwood">{p.trips}</td>
@@ -127,14 +127,14 @@ export default function Process() {
               </tbody>
             </table>
           </div>
-          <p className="mt-4 max-w-[680px] font-mono text-[12px] leading-[1.6] text-ash">
+          <p className="mt-4 max-w-[680px] text-[13px] leading-[1.6] text-ink/70">
             * ≈ 35 минут на рейс: около 20 коротких звонков на поиск машины и 3–4 контрольных в пути.
             Точная оценка зависит от направления и базы.
           </p>
         </motion.div>
 
         <motion.aside {...reveal(0.08)} className="lg:pt-[92px]">
-          <p className="font-mono text-[12px] text-ash">Условия</p>
+          <p className="text-[13px] text-ink/70">Условия</p>
           <dl className="mt-3">
             {TERMS.map(([k, v]) => (
               <div key={k} className="flex items-baseline justify-between gap-4 border-t border-stone py-3 text-[15px]">

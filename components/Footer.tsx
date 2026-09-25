@@ -81,7 +81,7 @@ export default function Footer() {
             aria-label={col.title}
             className="border-t border-stone px-4 py-8 md:px-6 lg:border-l lg:border-t-0 lg:py-10"
           >
-            <p className="font-mono text-[12px] text-ash">{col.title}</p>
+            <p className="text-[13px] text-ink/70">{col.title}</p>
             <ul className="mt-4 space-y-3">
               {col.links.map((l) => (
                 <li key={l.label}>
@@ -104,7 +104,7 @@ export default function Footer() {
             </p>
           </div>
           <nav aria-label="Документы" className="border-t border-stone px-4 py-8 md:px-6 lg:py-10">
-            <p className="font-mono text-[12px] text-ash">Документы</p>
+            <p className="text-[13px] text-ink/70">Документы</p>
             <ul className="mt-4 space-y-3">
               {LEGAL.map((l) => (
                 <li key={l.href}>
@@ -120,7 +120,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-stone">
-        <div className="mx-auto flex max-w-[1300px] flex-col gap-3 px-4 py-6 font-mono text-[11px] leading-[1.6] text-ash md:px-6 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mx-auto flex max-w-[1300px] flex-col gap-3 px-4 py-6 text-[12px] leading-[1.6] text-ink/70 md:px-6 lg:flex-row lg:items-center lg:justify-between">
           <span>
             © {new Date().getFullYear()} Cargent · ИП Чеботарев Владислав Иванович · ИНН 614006921167 · ОГРНИП 326619600107928
           </span>

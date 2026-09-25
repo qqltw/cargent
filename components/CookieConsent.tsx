@@ -46,7 +46,7 @@ export default function CookieConsent() {
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           className="fixed inset-x-3 bottom-3 z-[60] print:hidden rounded-[4px] bg-bone p-5 shadow-xl sm:inset-x-auto sm:bottom-5 sm:left-5 sm:w-[440px] md:p-6"
         >
-          <p className="font-mono text-[12px] text-ash">Файлы cookie</p>
+          <p className="text-[13px] text-ink/70">Файлы cookie</p>
           <p className="mt-3 text-[14px] leading-[1.55] text-ink">
             Мы используем необходимые cookie для работы сайта. С вашего согласия — ещё и аналитические
             (Яндекс.Метрика), чтобы понимать, какие разделы полезны. Подробнее — в{" "}

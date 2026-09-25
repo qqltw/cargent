@@ -17,7 +17,7 @@
   --color-crimson: #cf2d56;
 
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --radius-sm: 4px;
   --radius-md: 4px;
@@ -105,9 +105,8 @@ body {
   color: var(--color-ember);
 }
 .legal .num {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--color-ash);
+  font-size: 14px;
+  color: color-mix(in srgb, var(--color-ink) 70%, transparent);
   margin-right: 8px;
 }
 .legal table {
@@ -119,10 +118,9 @@ body {
 }
 .legal th {
   text-align: left;
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 400;
-  color: var(--color-ash);
+  color: color-mix(in srgb, var(--color-ink) 70%, transparent);
   padding: 0 16px 10px 0;
   vertical-align: bottom;
 }

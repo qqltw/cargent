@@ -23,7 +23,7 @@ export default function NotFound() {
       <main className="px-4 pb-24 pt-[120px] md:px-6 md:pb-32 md:pt-[160px]">
         <div className="mx-auto grid max-w-[1300px] gap-14 lg:grid-cols-[7fr_5fr] lg:items-start lg:gap-20">
           <div>
-            <p className="font-mono text-[12px] text-ash">Ошибка 404</p>
+            <p className="text-[13px] text-ink/70">Ошибка 404</p>
             <p aria-hidden="true" className="mt-4 text-[clamp(96px,16vw,208px)] leading-[0.9] tracking-[-0.05em] text-ink">
               404
             </p>
@@ -45,7 +45,7 @@ export default function NotFound() {
             </div>
 
             <nav aria-label="Разделы сайта" className="mt-12 max-w-[620px] lg:mt-16">
-              <p className="font-mono text-[12px] text-ash">Куда можно пойти</p>
+              <p className="text-[13px] text-ink/70">Куда можно пойти</p>
               <ul className="mt-3">
                 {LINKS.map((l) => (
                   <li key={l.href} className="border-t border-stone last:border-b">
