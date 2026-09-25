@@ -13,93 +13,104 @@ const NAV = [
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
   }, [open]);
 
-  return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-6 md:pt-5">
-      <div className="mx-auto max-w-[1200px] rounded-[15px] bg-anchor text-hull">
-        <div className="flex h-14 items-center justify-between pl-5 pr-2 md:h-[60px] md:pl-6">
-          <Link href="/" aria-label="Каргент — на главную">
-            <Logo />
-          </Link>
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-          <nav className="hidden items-center gap-8 md:flex" aria-label="Основное меню">
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-150 ease-standard ${
+        scrolled || open ? "bg-parchment/90 backdrop-blur-md" : "bg-transparent"
+      }`}
+    >
+      <div className="px-4 md:px-6">
+      <div className="relative mx-auto flex h-[52px] max-w-[1300px] items-center justify-between">
+        <Link href="/" aria-label="Каргент — на главную" className="text-ink">
+          <Logo className="h-[17px] w-auto" />
+        </Link>
+
+        <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 md:flex" aria-label="Основное меню">
+          {NAV.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="text-[14px] text-ink transition-colors duration-150 ease-standard hover:text-ink/60"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="hidden items-center gap-5 md:flex">
+          <a href="#login" className="text-[14px] text-ink/60 transition-colors duration-150 hover:text-ink">
+            Войти
+          </a>
+          <a
+            href="#demo"
+            className="inline-flex items-center rounded-[4px] bg-ink px-[1.2em] py-[0.62em] text-[14px] text-parchment transition-colors duration-150 ease-standard hover:bg-ink/85"
+          >
+            Запросить демо
+          </a>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-label={open ? "Закрыть меню" : "Открыть меню"}
+          className="relative -mr-2 flex h-10 w-10 items-center justify-center md:hidden"
+        >
+          <span className={`absolute h-px w-[18px] bg-ink transition-transform duration-300 ${open ? "rotate-45" : "-translate-y-[3.5px]"}`} />
+          <span className={`absolute h-px w-[18px] bg-ink transition-transform duration-300 ${open ? "-rotate-45" : "translate-y-[3.5px]"}`} />
+        </button>
+      </div>
+      </div>
+
+      <div
+        className={`grid transition-[grid-template-rows] duration-300 ease-out-expo md:hidden ${
+          open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <nav className="flex h-[calc(100dvh-52px)] flex-col px-4 pb-8" aria-label="Мобильное меню">
             {NAV.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="text-[15px] tracking-[-0.005em] text-hull/60 transition-colors hover:text-hull"
+                onClick={() => setOpen(false)}
+                className="border-b border-ink/10 py-4 text-[26px] tracking-[-0.012em]"
               >
                 {item.label}
               </a>
             ))}
-          </nav>
-
-          <div className="hidden items-center gap-5 md:flex">
-            <a href="#login" className="text-[15px] text-hull/60 transition-colors hover:text-hull">
-              Войти
-            </a>
-            <a
-              href="#demo"
-              className="inline-flex h-11 items-center gap-2 rounded-full bg-buoy px-5 text-[15px] font-bold tracking-[-0.009em] text-anchor transition-opacity hover:opacity-90"
-            >
-              Запросить демо
-              <Chevron />
-            </a>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-label={open ? "Закрыть меню" : "Открыть меню"}
-            className="relative flex h-10 w-10 items-center justify-center md:hidden"
-          >
-            <span className={`absolute h-[1.5px] w-5 bg-hull transition-transform duration-300 ${open ? "rotate-45" : "-translate-y-[4px]"}`} />
-            <span className={`absolute h-[1.5px] w-5 bg-hull transition-transform duration-300 ${open ? "-rotate-45" : "translate-y-[4px]"}`} />
-          </button>
-        </div>
-
-        <div
-          className={`grid transition-[grid-template-rows] duration-400 ease-out-expo md:hidden ${
-            open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-          }`}
-        >
-          <div className="overflow-hidden">
-            <nav className="flex flex-col px-5 pb-5" aria-label="Мобильное меню">
-              {NAV.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="border-t border-hull/10 py-4 text-[22px] tracking-[-0.012em]"
-                >
-                  {item.label}
-                </a>
-              ))}
+            <div className="mt-auto grid grid-cols-2 gap-2">
+              <a
+                href="#login"
+                onClick={() => setOpen(false)}
+                className="flex h-11 items-center justify-center rounded-[4px] bg-linen text-[14px]"
+              >
+                Войти
+              </a>
               <a
                 href="#demo"
                 onClick={() => setOpen(false)}
-                className="mt-3 flex h-12 items-center justify-center gap-2 rounded-full bg-buoy font-bold text-anchor"
+                className="flex h-11 items-center justify-center rounded-[4px] bg-ink text-[14px] text-parchment"
               >
                 Запросить демо
-                <Chevron />
               </a>
-            </nav>
-          </div>
+            </div>
+          </nav>
         </div>
       </div>
     </header>
-  );
-}
-
-function Chevron() {
-  return (
-    <svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true">
-      <path d="M1.5 1l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.6" />
-    </svg>
   );
 }
