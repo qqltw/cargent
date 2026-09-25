@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { Section, SectionHead, reveal } from "./ui";
 
@@ -157,9 +158,9 @@ export default function Products() {
             </AnimatePresence>
             <p className="mt-10 border-t border-ink/[0.06] pt-5 text-[14px] text-ash">
               Не нашли свою модель?{" "}
-              <a href="#contact" className="text-ember underline-offset-4 hover:underline">
+              <Link href="/demo" className="text-ember underline-offset-4 hover:underline">
                 Настроим сценарий под ваш процесс →
-              </a>
+              </Link>
             </p>
           </div>
         </div>

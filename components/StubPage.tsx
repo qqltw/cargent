@@ -1,10 +1,21 @@
 import type { ReactNode } from "react";
+import CtaBanner from "./CtaBanner";
 import Footer from "./Footer";
 import Header from "./Header";
 import { PrimaryButton } from "./ui";
 
 // Временная страница-заглушка в общем стиле сайта
-export default function StubPage({ eyebrow, title, children }: { eyebrow: string; title: string; children: ReactNode }) {
+export default function StubPage({
+  eyebrow,
+  title,
+  cta = false,
+  children,
+}: {
+  eyebrow: string;
+  title: string;
+  cta?: boolean;
+  children: ReactNode;
+}) {
   return (
     <>
       <Header />
@@ -20,6 +31,7 @@ export default function StubPage({ eyebrow, title, children }: { eyebrow: string
           </div>
         </div>
       </main>
+      {cta && <CtaBanner />}
       <Footer />
     </>
   );

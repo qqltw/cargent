@@ -1,5 +1,5 @@
 import Cases from "@/components/Cases";
-import Contact from "@/components/Contact";
+import CtaBanner from "@/components/CtaBanner";
 import Faq from "@/components/Faq";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
@@ -36,7 +36,7 @@ export default async function Home() {
         <Why />
         <Faq />
         <Vision />
-        <Contact />
+        <CtaBanner />
       </main>
       <Footer />
     </>

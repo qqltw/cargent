@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import type { ReactNode } from "react";
-import { PrimaryButton, SecondaryButton } from "./ui";
+import { PrimaryButton, SecondaryButton, reveal } from "./ui";
 
 const rise = (delay: number) => ({
   initial: { opacity: 0, y: 12 },
@@ -19,54 +19,65 @@ const TRUST = [
 
 export default function Hero({ shot }: { shot: ReactNode }) {
   return (
-    <section className="px-4 pb-16 pt-[120px] md:px-6 md:pb-24 md:pt-[148px]">
+    <section className="px-4 pb-16 pt-[104px] md:px-6 md:pb-24 md:pt-[128px]">
       <div className="mx-auto max-w-[1300px]">
-        <div className="max-w-[900px]">
-          <motion.p {...rise(0)} className="font-mono text-[12px] text-ash">
-            Cargent · AI-агенты для грузоперевозок
-          </motion.p>
+        <div className="grid gap-6 lg:grid-cols-[7fr_5fr] lg:items-end lg:gap-16">
+          <div>
+            <motion.p {...rise(0)} className="font-mono text-[12px] text-ash">
+              Cargent · AI-агенты для грузоперевозок
+            </motion.p>
 
-          <motion.h1
-            {...rise(0.06)}
-            className="mt-5 text-[clamp(38px,5.6vw,72px)] font-normal leading-[1.08] tracking-[-0.03em] text-ink"
-          >
-            Агент находит машину, торгуется и&nbsp;ведёт рейс —{" "}
-            <span className="text-ember">логист только принимает решение</span>
-          </motion.h1>
+            <motion.h1
+              {...rise(0.06)}
+              className="mt-5 text-[clamp(36px,4.4vw,60px)] font-normal leading-[1.08] tracking-[-0.03em] text-ink"
+            >
+              Агент находит машину, торгуется и&nbsp;ведёт рейс —{" "}
+              <span className="text-ember">логист только принимает решение</span>
+            </motion.h1>
+          </div>
 
-          <motion.p
-            {...rise(0.12)}
-            className="mt-6 max-w-[600px] text-[18px] leading-[1.5] text-driftwood md:text-[20px]"
-          >
-            Голосовой агент обзванивает вашу базу и&nbsp;перевозчиков с&nbsp;ATI.SU, договаривается
-            строго в&nbsp;пределах вашей ставки и&nbsp;созванивается с&nbsp;водителем до выгрузки.
-            Каждый разговор, ставка и&nbsp;запись — в&nbsp;одной системе.
-          </motion.p>
+          <div className="lg:pb-2">
+            <motion.p {...rise(0.12)} className="text-[17px] leading-[1.5] text-driftwood md:text-[18px]">
+              Голосовой агент обзванивает вашу базу и&nbsp;перевозчиков с&nbsp;ATI.SU, договаривается
+              строго в&nbsp;пределах вашей ставки и&nbsp;созванивается с&nbsp;водителем до выгрузки.
+              Каждый разговор, ставка и&nbsp;запись — в&nbsp;одной системе.
+            </motion.p>
 
-          <motion.div {...rise(0.18)} className="mt-9 flex flex-wrap items-center gap-2">
-            <PrimaryButton href="/demo">Получить демо-доступ</PrimaryButton>
-            <SecondaryButton href="#product">
-              Послушать звонок агента <span aria-hidden="true">→</span>
-            </SecondaryButton>
-          </motion.div>
-
-          <motion.a
-            {...rise(0.22)}
-            href="#integrations"
-            className="mt-6 inline-flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[12px] text-ash transition-colors hover:text-ink"
-          >
-            <span>Интеграции:</span>
-            <span className="text-ink">ATI.SU</span>
-            <span aria-hidden="true">·</span>
-            <span className="text-ink">Битрикс24</span>
-            <span aria-hidden="true">·</span>
-            <span className="text-ink">1С</span>
-            <span>→</span>
-          </motion.a>
+            <motion.div {...rise(0.18)} className="mt-7 flex flex-wrap items-center gap-2">
+              <PrimaryButton href="/demo">Получить демо-доступ</PrimaryButton>
+              <SecondaryButton href="#product">
+                Послушать звонок агента <span aria-hidden="true">→</span>
+              </SecondaryButton>
+            </motion.div>
+          </div>
         </div>
 
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-10 scroll-mt-20 md:mt-14"
+          id="product"
+        >
+          {shot}
+        </motion.div>
+
+        <motion.a
+          {...rise(0.22)}
+          href="#integrations"
+          className="mt-6 inline-flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[12px] text-ash transition-colors hover:text-ink"
+        >
+          <span>Интеграции:</span>
+          <span className="text-ink">ATI.SU</span>
+          <span aria-hidden="true">·</span>
+          <span className="text-ink">Битрикс24</span>
+          <span aria-hidden="true">·</span>
+          <span className="text-ink">1С</span>
+          <span>→</span>
+        </motion.a>
+
         <motion.dl
-          {...rise(0.24)}
+          {...reveal()}
           className="mt-14 grid grid-cols-2 gap-x-6 gap-y-8 md:mt-20 md:grid-cols-4 md:gap-x-8"
         >
           {TRUST.map((t) => (
@@ -76,16 +87,6 @@ export default function Hero({ shot }: { shot: ReactNode }) {
             </div>
           ))}
         </motion.dl>
-
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-14 scroll-mt-20 md:mt-20"
-          id="product"
-        >
-          {shot}
-        </motion.div>
       </div>
     </section>
   );

@@ -147,7 +147,7 @@ export default function Process() {
             Базовый тариф — 44 900 ₽ против <span className="text-ember">96 000 ₽</span> за логиста в штате.
           </p>
           <div className="mt-6">
-            <PrimaryButton href="#contact">Рассчитать под мой поток</PrimaryButton>
+            <PrimaryButton href="/demo">Рассчитать под мой поток</PrimaryButton>
           </div>
         </motion.aside>
       </div>

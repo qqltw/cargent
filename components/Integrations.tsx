@@ -1,4 +1,5 @@
 import type { Integration, Partner } from "@/lib/content";
+import Link from "next/link";
 import LogoImage from "./LogoImage";
 import { Section, SectionHead } from "./ui";
 
@@ -57,15 +58,15 @@ export default function Integrations({ partners, integrations }: { partners: Par
           <span className="text-[40px] leading-none tracking-[-0.03em] text-ink">20</span>
           <span className="text-[15px] leading-[1.4] text-ink">интеграций в&nbsp;разработке</span>
         </div>
-        <a
-          href="#contact"
+        <Link
+          href="/demo"
           className="group flex flex-col justify-center gap-1 rounded-[4px] border border-ink/[0.06] p-6 transition-colors duration-150 hover:bg-bone"
         >
           <span className="text-[18px] tracking-[-0.005em] text-ink">Нужна другая система?</span>
           <span className="text-[15px] text-ember group-hover:underline">
             Разработаем интеграцию под ваш процесс →
           </span>
-        </a>
+        </Link>
       </div>
     </Section>
   );

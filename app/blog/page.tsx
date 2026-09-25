@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import CtaBanner from "@/components/CtaBanner";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { getPosts } from "@/lib/content";
@@ -58,6 +59,7 @@ export default async function BlogPage() {
           )}
         </div>
       </main>
+      <CtaBanner />
       <Footer />
     </>
   );

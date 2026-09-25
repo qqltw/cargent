@@ -28,8 +28,10 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
     title: "Связаться",
     links: [
       { label: "Заказать демо", href: "/demo" },
-      { label: "Контакты", href: "/#contact" },
+      { label: "+7 (988) 943-27-07", href: "tel:+79889432707" },
+      { label: "qqltw1@yandex.ru", href: "mailto:qqltw1@yandex.ru" },
       { label: "Telegram", href: "https://t.me/vladislav_chebotarev", external: true },
+      { label: "WhatsApp", href: "https://wa.me/79889432707", external: true },
       { label: "Instagram*", href: "#", external: true },
     ],
   },
@@ -43,6 +45,13 @@ const LEGAL: FooterLink[] = [
 ];
 
 function FooterAnchor({ link, className }: { link: FooterLink; className: string }) {
+  if (/^(tel|mailto):/.test(link.href)) {
+    return (
+      <a href={link.href} className={className}>
+        {link.label}
+      </a>
+    );
+  }
   if (link.external) {
     return (
       <a href={link.href} target="_blank" rel="noreferrer" className={className}>

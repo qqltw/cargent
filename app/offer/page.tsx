@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import LegalPage, { Fill } from "@/components/LegalPage";
+import LegalPage from "@/components/LegalPage";
 
 export const metadata: Metadata = {
   title: "Публичная оферта — Cargent",

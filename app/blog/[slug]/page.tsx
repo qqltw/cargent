@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PortableText, type PortableTextComponents } from "next-sanity";
+import CtaBanner from "@/components/CtaBanner";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { getPost, getPosts } from "@/lib/content";
@@ -93,6 +94,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
           </div>
         </article>
       </main>
+      <CtaBanner />
       <Footer />
     </>
   );

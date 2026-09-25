@@ -8,7 +8,7 @@ function ym(): Ym | undefined {
 }
 
 // Цели для отчётов по заявкам. В Метрике создайте цели типа «JavaScript-событие» с такими идентификаторами.
-export type Goal = "demo_email" | "demo_submit" | "lead_submit";
+export type Goal = "demo_email" | "demo_submit";
 
 export function reachGoal(goal: Goal) {
   if (YM_ID) ym()?.(YM_ID, "reachGoal", goal);
