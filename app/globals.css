@@ -54,6 +54,10 @@ body {
   50% { transform: scaleY(1); }
 }
 
+@keyframes road-dash {
+  to { stroke-dashoffset: -36; }
+}
+
 @keyframes blink {
   50% { opacity: 0; }
 }

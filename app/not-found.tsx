@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import NotFoundRoute from "@/components/NotFoundRoute";
+import NotFoundRoad from "@/components/NotFoundRoad";
 import { PrimaryButton, SecondaryButton } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -40,7 +40,11 @@ export default function NotFound() {
               </SecondaryButton>
             </div>
 
-            <nav aria-label="Разделы сайта" className="mt-16 max-w-[620px]">
+            <div className="mx-auto mt-12 w-full max-w-[340px] lg:hidden">
+              <NotFoundRoad />
+            </div>
+
+            <nav aria-label="Разделы сайта" className="mt-12 max-w-[620px] lg:mt-16">
               <p className="font-mono text-[12px] text-ash">Куда можно пойти</p>
               <ul className="mt-3">
                 {LINKS.map((l) => (
@@ -60,8 +64,8 @@ export default function NotFound() {
             </nav>
           </div>
 
-          <div className="lg:pt-[52px]">
-            <NotFoundRoute />
+          <div className="hidden lg:block lg:pt-[40px]">
+            <NotFoundRoad />
           </div>
         </div>
       </main>
