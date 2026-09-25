@@ -40,15 +40,40 @@ function findLogo(slug: string) {
 }
 
 export default function Integrations() {
+  const beeline = findLogo("beeline");
   return (
     <Section id="integrations">
       <SectionHead
         eyebrow="Партнёры и интеграции"
-        title="Работает с системами, где уже живут ваши заявки"
+        title="Партнёры и системы, с которыми мы уже работаем"
         lead="Интеграции уже разработаны: подключаем их на этапе настройки, без доработок с вашей стороны."
       />
 
-      <ul className="mt-14 grid gap-2 md:grid-cols-3">
+      {/* TODO: уточнить формулировку партнёрства с билайном */}
+      <div className="mt-14 grid gap-6 rounded-[4px] border border-ink/[0.06] bg-bone p-6 md:grid-cols-[5fr_7fr] md:items-center md:gap-10 md:p-8">
+        <div className="flex h-20 items-center">
+          {beeline ? (
+            <Image
+              src={beeline.src}
+              alt="билайн"
+              width={beeline.width}
+              height={beeline.height}
+              style={{ height: 52, width: "auto" }}
+            />
+          ) : (
+            <span className="text-[40px] leading-none tracking-[-0.03em] text-ink">билайн</span>
+          )}
+        </div>
+        <div>
+          <p className="font-mono text-[12px] text-ash">Наш партнёр</p>
+          <p className="mt-3 text-[20px] leading-[1.4] tracking-[-0.005em] text-ink">
+            Работаем в партнёрстве с билайном — одним из крупнейших операторов связи в России.
+          </p>
+        </div>
+      </div>
+
+      <p className="mt-14 font-mono text-[12px] text-ash">Готовые интеграции</p>
+      <ul className="mt-4 grid gap-2 md:grid-cols-3">
         {PARTNERS.map((p) => {
           const logo = findLogo(p.slug);
           return (
