@@ -1,0 +1,66 @@
+"use client";
+
+import { motion } from "motion/react";
+import { Section, SectionHead, reveal } from "./ui";
+
+const TIMELINE = [
+  {
+    stage: "Было",
+    title: "Голосовой обзвон",
+    text: "Агент звонит перевозчикам по заявке и торгуется в коридоре ставки.",
+    status: "работает",
+  },
+  {
+    stage: "Сейчас",
+    title: "Весь рейс на агентах",
+    text: "Поиск машины, контроль перевозки до выгрузки и входящая линия 24/7 в одной системе.",
+    status: "работает",
+  },
+  {
+    stage: "Сейчас",
+    title: "Связка с вашими системами",
+    text: "ATI.SU, Битрикс24 и 1С: заявки приходят сами, итоги звонков уходят в карточки.",
+    status: "работает",
+  },
+  {
+    stage: "Дальше",
+    title: "Экосистема для логистики",
+    text: "От заявки до закрывающих документов: 20 интеграций, аналитика по перевозчикам и направлениям.",
+    status: "в разработке",
+  },
+];
+
+export default function Vision() {
+  return (
+    <Section id="vision">
+      <SectionHead
+        eyebrow="Куда мы движемся"
+        title={
+          <>
+            Не голосовой обзвонщик, а&nbsp;<span className="text-ember">экосистема для логистики</span>
+          </>
+        }
+        lead="Мы начали со звонков перевозчикам. Цель — чтобы вся телефонная и учётная рутина рейса жила в одной системе, а логист занимался клиентами и решениями."
+      />
+
+      <ol className="relative mt-16 grid gap-10 md:grid-cols-4 md:gap-8">
+        <div aria-hidden="true" className="absolute left-0 right-0 top-[5px] hidden h-px bg-stone md:block" />
+        {TIMELINE.map((t, i) => (
+          <motion.li key={t.title} {...reveal(i * 0.08)} className="relative">
+            <span
+              aria-hidden="true"
+              className={`block h-[11px] w-[11px] rounded-full border ${
+                t.status === "работает" ? "border-ink bg-ink" : "border-ink bg-parchment"
+              }`}
+            />
+            <p className="mt-5 font-mono text-[12px] text-ash">
+              {t.stage} · <span className={t.status === "работает" ? "text-verdant" : "text-amber"}>{t.status}</span>
+            </p>
+            <h3 className="mt-3 text-[20px] leading-[1.3] tracking-[-0.005em] text-ink">{t.title}</h3>
+            <p className="mt-3 text-[15px] leading-[1.5] text-driftwood">{t.text}</p>
+          </motion.li>
+        ))}
+      </ol>
+    </Section>
+  );
+}

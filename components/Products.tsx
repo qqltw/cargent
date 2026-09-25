@@ -1,0 +1,169 @@
+"use client";
+
+import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { Section, SectionHead, reveal } from "./ui";
+
+const AGENTS = [
+  {
+    n: "01",
+    title: "Поиск машины",
+    benefit: "Логист получает готовые варианты, а не сорок звонков.",
+    does: [
+      "Обзванивает вашу базу и перевозчиков с ATI.SU",
+      "Озвучивает маршрут, груз и дату по заявке",
+      "Торгуется только внутри коридора ставки",
+      "Возвращает итог: перевозчик, ставка, запись",
+    ],
+  },
+  {
+    n: "02",
+    title: "Контроль перевозки",
+    benefit: "О проблеме в пути вы узнаёте первыми, а не от клиента.",
+    does: [
+      "Созванивается с водителем на погрузке, в пути и перед выгрузкой",
+      "Спрашивает про груз, пломбы, задержки и документы",
+      "Фиксирует статусы и форс-мажоры в карточке рейса",
+      "Сразу поднимает логиста, если что-то пошло не так",
+    ],
+  },
+  {
+    n: "03",
+    title: "Входящая линия 24/7",
+    benefit: "Ни один звонок клиента или перевозчика не теряется.",
+    does: [
+      "Принимает звонки, пока логисты заняты или офис закрыт",
+      "Собирает договор, компанию, ФИО, суть вопроса и контакт",
+      "Ночью и в выходные фиксирует обращение и обещает перезвон",
+      "Входит в тариф — отдельно платить не нужно",
+    ],
+  },
+];
+
+const SEGMENTS = [
+  {
+    name: "Экспедиторские компании",
+    pain: "Десятки заявок в день, по каждой — торг с перевозчиками. Рост упирается в число логистов.",
+    setup: ["Поиск машины", "Контроль перевозки"],
+    result: "Логист закрывает больше заявок без расширения штата, торг идёт в заданных рамках маржи.",
+  },
+  {
+    name: "Грузовладельцы и производства",
+    pain: "Регулярные направления, жёсткие окна погрузки и выгрузки, склад и клиенты ждут статус.",
+    setup: ["Поиск машины", "Контроль перевозки"],
+    result: "Машины под регулярные направления находятся заранее, склад знает статус без звонков.",
+  },
+  {
+    name: "Транспортные компании с парком",
+    pain: "Водители, клиенты и диспетчеры звонят одновременно, ночью звонки уходят в никуда.",
+    setup: ["Контроль перевозки", "Входящая линия"],
+    result: "Статусы рейсов собираются автоматически, каждое обращение попадает в систему.",
+  },
+  {
+    name: "Дистрибуция и 3PL",
+    pain: "Много точек выгрузки и получателей, у каждого вопрос «где груз?».",
+    setup: ["Контроль перевозки", "Входящая линия"],
+    result: "Получатели узнают статус от агента, логисты заняты исключениями, а не справками.",
+  },
+];
+
+export default function Products() {
+  const [active, setActive] = useState(0);
+  const seg = SEGMENTS[active];
+
+  return (
+    <Section id="products" className="bg-bone">
+      <SectionHead
+        eyebrow="Продукты"
+        title="Три агента закрывают телефонную рутину от заявки до выгрузки"
+        lead="Подключайте одного или все сразу. Агенты работают в одной системе и передают друг другу контекст рейса."
+      />
+
+      <div className="mt-14 grid gap-2 md:grid-cols-3">
+        {AGENTS.map((a, i) => (
+          <motion.article
+            key={a.n}
+            {...reveal(i * 0.06)}
+            className="flex flex-col rounded-[4px] border border-ink/[0.06] bg-parchment p-6"
+          >
+            <span className="font-mono text-[12px] text-ash">Агент {a.n}</span>
+            <h3 className="mt-3 text-[22px] leading-[1.3] tracking-[-0.005em] text-ink">{a.title}</h3>
+            <p className="mt-2 text-[16px] leading-[1.5] text-driftwood">{a.benefit}</p>
+            <ul className="mt-6 space-y-2.5 border-t border-ink/[0.06] pt-5 text-[14px] leading-[1.45] text-ink">
+              {a.does.map((d) => (
+                <li key={d} className="grid grid-cols-[16px_1fr] gap-2">
+                  <span className="font-mono text-ash">—</span>
+                  {d}
+                </li>
+              ))}
+            </ul>
+          </motion.article>
+        ))}
+      </div>
+
+      <motion.div {...reveal()} id="segments" className="mt-24 scroll-mt-20 md:mt-32">
+        <p className="font-mono text-[12px] text-ash">Для вашего бизнеса</p>
+        <h3 className="mt-4 max-w-[640px] text-[clamp(24px,2.4vw,30px)] leading-[1.25] tracking-[-0.015em] text-ink">
+          Выберите свою модель — покажем, что подключить
+        </h3>
+
+        <div className="mt-10 grid gap-8 lg:grid-cols-[4fr_8fr] lg:gap-16">
+          <div role="tablist" aria-label="Тип бизнеса" className="flex flex-col">
+            {SEGMENTS.map((s, i) => (
+              <button
+                key={s.name}
+                role="tab"
+                aria-selected={i === active}
+                onClick={() => setActive(i)}
+                className={`flex items-center justify-between border-t border-stone py-4 text-left text-[17px] tracking-[-0.005em] transition-colors duration-150 last:border-b ${
+                  i === active ? "text-ink" : "text-ash hover:text-ink"
+                }`}
+              >
+                {s.name}
+                <span className={`font-mono text-[12px] ${i === active ? "text-ember" : "text-transparent"}`}>●</span>
+              </button>
+            ))}
+          </div>
+
+          <div role="tabpanel" className="min-h-[300px] rounded-[4px] border border-ink/[0.06] bg-parchment p-6 md:p-8">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={seg.name}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                className="grid gap-8 md:grid-cols-3"
+              >
+                <div>
+                  <p className="font-mono text-[12px] text-ash">Что обычно болит</p>
+                  <p className="mt-3 text-[16px] leading-[1.5] text-ink">{seg.pain}</p>
+                </div>
+                <div>
+                  <p className="font-mono text-[12px] text-ash">Что подключаем</p>
+                  <ul className="mt-3 flex flex-wrap gap-1.5">
+                    {seg.setup.map((s) => (
+                      <li key={s} className="rounded-[4px] bg-linen px-2.5 py-1 text-[14px] text-ink">
+                        {s}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <p className="font-mono text-[12px] text-ash">Что получаете</p>
+                  <p className="mt-3 font-serif text-[19px] leading-[1.4] text-ink">{seg.result}</p>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+            <p className="mt-10 border-t border-ink/[0.06] pt-5 text-[14px] text-ash">
+              Не нашли свою модель?{" "}
+              <a href="#contact" className="text-ember underline-offset-4 hover:underline">
+                Настроим сценарий под ваш процесс →
+              </a>
+            </p>
+          </div>
+        </div>
+      </motion.div>
+    </Section>
+  );
+}

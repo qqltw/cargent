@@ -5,10 +5,11 @@ import Link from "next/link";
 import Logo from "./Logo";
 
 const NAV = [
-  { label: "Продукт", href: "#product" },
-  { label: "Решения", href: "#solutions" },
+  { label: "Продукты", href: "#products" },
+  { label: "Как работаем", href: "#process" },
+  { label: "Тарифы", href: "#pricing" },
   { label: "Кейсы", href: "#cases" },
-  { label: "Компания", href: "#company" },
+  { label: "Вопросы", href: "#faq" },
 ];
 
 export default function Header() {
@@ -38,7 +39,7 @@ export default function Header() {
           <Logo className="h-[17px] w-auto" />
         </Link>
 
-        <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 md:flex" aria-label="Основное меню">
+        <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 lg:flex" aria-label="Основное меню">
           {NAV.map((item) => (
             <a
               key={item.href}
@@ -50,15 +51,15 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-5 md:flex">
-          <a href="#login" className="text-[14px] text-ink/60 transition-colors duration-150 hover:text-ink">
+        <div className="hidden items-center gap-5 lg:flex">
+          <a href="https://app.cargent.ru" className="text-[14px] text-ink/60 transition-colors duration-150 hover:text-ink">
             Войти
           </a>
           <a
-            href="#demo"
+            href="#contact"
             className="inline-flex items-center rounded-[4px] bg-ink px-[1.2em] py-[0.62em] text-[14px] text-parchment transition-colors duration-150 ease-standard hover:bg-ink/85"
           >
-            Запросить демо
+            Демо-доступ
           </a>
         </div>
 
@@ -67,7 +68,7 @@ export default function Header() {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label={open ? "Закрыть меню" : "Открыть меню"}
-          className="relative -mr-2 flex h-10 w-10 items-center justify-center md:hidden"
+          className="relative -mr-2 flex h-10 w-10 items-center justify-center lg:hidden"
         >
           <span className={`absolute h-px w-[18px] bg-ink transition-transform duration-300 ${open ? "rotate-45" : "-translate-y-[3.5px]"}`} />
           <span className={`absolute h-px w-[18px] bg-ink transition-transform duration-300 ${open ? "-rotate-45" : "translate-y-[3.5px]"}`} />
@@ -76,7 +77,7 @@ export default function Header() {
       </div>
 
       <div
-        className={`grid transition-[grid-template-rows] duration-300 ease-out-expo md:hidden ${
+        className={`grid transition-[grid-template-rows] duration-300 ease-out-expo lg:hidden ${
           open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
         }`}
       >
@@ -94,18 +95,18 @@ export default function Header() {
             ))}
             <div className="mt-auto grid grid-cols-2 gap-2">
               <a
-                href="#login"
+                href="https://app.cargent.ru"
                 onClick={() => setOpen(false)}
                 className="flex h-11 items-center justify-center rounded-[4px] bg-linen text-[14px]"
               >
                 Войти
               </a>
               <a
-                href="#demo"
+                href="#contact"
                 onClick={() => setOpen(false)}
                 className="flex h-11 items-center justify-center rounded-[4px] bg-ink text-[14px] text-parchment"
               >
-                Запросить демо
+                Демо-доступ
               </a>
             </div>
           </nav>
