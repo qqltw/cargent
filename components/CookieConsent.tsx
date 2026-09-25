@@ -44,7 +44,7 @@ export default function CookieConsent() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 12 }}
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed inset-x-3 bottom-3 z-[60] rounded-[4px] bg-bone p-5 shadow-xl sm:inset-x-auto sm:bottom-5 sm:left-5 sm:w-[440px] md:p-6"
+          className="fixed inset-x-3 bottom-3 z-[60] print:hidden rounded-[4px] bg-bone p-5 shadow-xl sm:inset-x-auto sm:bottom-5 sm:left-5 sm:w-[440px] md:p-6"
         >
           <p className="font-mono text-[12px] text-ash">Файлы cookie</p>
           <p className="mt-3 text-[14px] leading-[1.55] text-ink">

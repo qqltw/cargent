@@ -69,3 +69,82 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Юридические документы */
+.legal h2 {
+  margin-top: 48px;
+  font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  color: var(--color-ink);
+}
+.legal h2:first-child {
+  margin-top: 0;
+}
+.legal p,
+.legal li {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: color-mix(in oklab, var(--color-ink) 88%, transparent);
+}
+.legal ul {
+  margin-top: 8px;
+  padding-left: 22px;
+  list-style: disc;
+}
+.legal ul li {
+  margin-top: 6px;
+}
+.legal a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.legal a:hover {
+  color: var(--color-ember);
+}
+.legal .num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-ash);
+  margin-right: 8px;
+}
+.legal table {
+  margin-top: 16px;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.legal th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-ash);
+  padding: 0 16px 10px 0;
+  vertical-align: bottom;
+}
+.legal td {
+  border-top: 1px solid var(--color-stone);
+  padding: 14px 16px 14px 0;
+  vertical-align: top;
+  color: var(--color-ink);
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 18mm 16mm;
+  }
+  body {
+    background: #fff;
+  }
+  .legal h2 {
+    break-after: avoid;
+  }
+  .legal tr {
+    break-inside: avoid;
+  }
+}
