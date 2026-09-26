@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import { Section, SectionHead, reveal } from "./ui";
+import { useScrolledX } from "@/lib/useScrolledX";
 
 // С чем на самом деле сравнивает логист: нанять ещё человека, поставить робота-обзвонщика или отдать диспетчерам
 const VERSUS = [
@@ -77,6 +78,10 @@ function Mark({ v, ours }: { v: boolean | string; ours?: boolean }) {
 }
 
 export default function Why() {
+  const [tableRef, scrolled] = useScrolledX<HTMLDivElement>();
+  // Разделитель у закреплённого столбца, пока таблица прокручена
+  const pin = `sticky left-0 z-10 bg-ink ${scrolled ? "shadow-[1px_0_0_rgba(247,247,244,0.15)]" : ""}`;
+
   return (
     <Section id="why" className="bg-ink pt-8 text-parchment md:pt-12">
       <SectionHead
@@ -105,11 +110,12 @@ export default function Why() {
         ))}
       </div>
 
-      <motion.div {...reveal()} className="mt-12 overflow-x-auto md:mt-16">
-        <table className="w-full min-w-[720px] border-collapse text-left text-[15px]">
+      <motion.div ref={tableRef} {...reveal()} className="mt-12 overflow-x-auto md:mt-16">
+        <table className="w-full min-w-[720px] border-separate border-spacing-0 text-left text-[15px]">
           <thead>
             <tr className="text-[13px] text-parchment/60">
-              <th className="w-[36%] pb-3 font-normal" />
+              {/* Первый столбец закреплён: при прокрутке таблицы на телефоне названия строк остаются на месте */}
+              <th className={`${pin} w-[150px] pb-3 font-normal md:w-[36%]`} />
               {COLS.map((c, i) => (
                 <th
                   key={c}
@@ -122,10 +128,12 @@ export default function Why() {
           </thead>
           <tbody>
             {ROWS.map(([label, ...vals]) => (
-              <tr key={label} className="border-t border-parchment/15">
-                <td className="py-4 pr-6 text-parchment">{label}</td>
+              <tr key={label}>
+                <td className={`${pin} border-t border-parchment/15 py-4 pr-4 text-parchment md:pr-6`}>
+                  {label}
+                </td>
                 {vals.map((v, i) => (
-                  <td key={i} className={`px-4 py-4 ${i === 0 ? "bg-forest/25" : ""}`}>
+                  <td key={i} className={`border-t border-parchment/15 px-4 py-4 ${i === 0 ? "bg-forest/25" : ""}`}>
                     <Mark v={v} ours={i === 0} />
                   </td>
                 ))}

@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import { PrimaryButton, Section, SectionHead, reveal } from "./ui";
+import { useScrolledX } from "@/lib/useScrolledX";
 
 const STEPS = [
   {
@@ -59,6 +60,10 @@ const TERMS = [
 ];
 
 export default function Process() {
+  const [tableRef, scrolled] = useScrolledX<HTMLDivElement>();
+  // Разделитель у закреплённого столбца, пока таблица прокручена
+  const pin = `sticky left-0 z-10 ${scrolled ? "shadow-[1px_0_0_rgba(38,37,30,0.1)]" : ""}`;
+
   return (
     <Section id="process">
       <SectionHead
@@ -105,11 +110,12 @@ export default function Process() {
             записи разговоров и аналитика. Отдельно ничего докупать не нужно.
           </p>
 
-          <div className="mt-8 overflow-x-auto rounded-[4px] border border-ink/[0.06] bg-bone">
-            <table className="w-full min-w-[560px] border-collapse text-left">
+          <div ref={tableRef} className="mt-8 overflow-x-auto rounded-[4px] border border-ink/[0.06] bg-bone">
+            <table className="w-full min-w-[560px] border-separate border-spacing-0 text-left">
               <thead className="text-[13px] text-ink/70">
                 <tr>
-                  <th className="px-5 py-3 font-normal">Тариф</th>
+                  {/* Первый столбец закреплён: при прокрутке на телефоне название тарифа остаётся на месте */}
+                  <th className={`${pin} bg-bone px-5 py-3 font-normal`}>Тариф</th>
                   <th className="px-3 py-3 font-normal">Минут / мес</th>
                   <th className="px-3 py-3 font-normal">Рейсов*</th>
                   <th className="px-3 py-3 font-normal">В месяц</th>
@@ -122,9 +128,9 @@ export default function Process() {
                   return (
                   <tr
                     key={p.name}
-                    className={p.popular ? "bg-ink text-parchment" : "border-t border-ink/[0.06]"}
+                    className={p.popular ? "bg-ink text-parchment" : "[&>td]:border-t [&>td]:border-ink/[0.06]"}
                   >
-                    <td className="px-5 py-4">
+                    <td className={`${pin} px-5 py-4 ${p.popular ? "bg-ink" : "bg-bone"}`}>
                       {p.name}
                       {p.popular && (
                         <span className="ml-2 rounded-[4px] bg-forest px-1.5 py-0.5 text-[12px] text-parchment">
