@@ -1,20 +1,10 @@
 // Отправка заявок в Telegram. Нужны переменные окружения TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID.
-// Без них в разработке заявка пишется в лог, в продакшене возвращается ошибка.
+// Возвращает null, если канал не настроен, иначе — удалось ли доставить.
 
-export type DeliveryResult = { ok: true } | { ok: false; status: number; error: string };
-
-export async function sendLead(text: string): Promise<DeliveryResult> {
+export async function sendTelegram(text: string): Promise<boolean | null> {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
-
-  if (!token || !chatId) {
-    if (process.env.NODE_ENV === "production") {
-      console.error("[lead] TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID не заданы");
-      return { ok: false, status: 503, error: "not_configured" };
-    }
-    console.log("[lead]\n" + text);
-    return { ok: true };
-  }
+  if (!token || !chatId) return null;
 
   try {
     const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
@@ -24,12 +14,12 @@ export async function sendLead(text: string): Promise<DeliveryResult> {
     });
     if (!res.ok) {
       console.error("[lead] Telegram ответил", res.status, await res.text());
-      return { ok: false, status: 502, error: "delivery" };
+      return false;
     }
-    return { ok: true };
+    return true;
   } catch (e) {
     console.error("[lead] Telegram недоступен", e);
-    return { ok: false, status: 502, error: "delivery" };
+    return false;
   }
 }
 

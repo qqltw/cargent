@@ -1,5 +1,6 @@
 import { isValidPhone, formatPhone, phoneDigits } from "@/lib/phone";
-import { moscowTime, sendLead } from "@/lib/telegram";
+import { deliverLead } from "@/lib/leads";
+import { moscowTime } from "@/lib/telegram";
 import { PD_CONSENT_VERSION } from "@/lib/legal";
 import { isValidEmail, isValidName } from "@/lib/validate";
 
@@ -28,18 +29,18 @@ export async function POST(request: Request) {
   if (body.consent !== true) errors.push("consent");
   if (errors.length) return Response.json({ ok: false, error: "validation", fields: errors }, { status: 422 });
 
-  const text = [
-    "Заявка на демо-доступ",
-    "",
-    `Имя: ${firstName} ${lastName}`,
-    `Телефон: ${formatPhone(phone)}`,
-    `Email: ${email}`,
-    "",
-    `Согласие на обработку ПД: дано (редакция ${PD_CONSENT_VERSION})`,
-    `${moscowTime()} МСК · cargent.ru/demo`,
-  ].join("\n");
-
-  const result = await sendLead(text);
+  const result = await deliverLead({
+    title: `Демо: ${firstName} ${lastName}`,
+    heading: "Заявка на демо-доступ",
+    lines: [
+      `Имя: ${firstName} ${lastName}`,
+      `Телефон: ${formatPhone(phone)}`,
+      `Email: ${email}`,
+      "",
+      `Согласие на обработку ПД: дано (редакция ${PD_CONSENT_VERSION})`,
+      `${moscowTime()} МСК · cargent.ru/demo`,
+    ],
+  });
   if (!result.ok) return Response.json({ ok: false, error: result.error }, { status: result.status });
   return Response.json({ ok: true });
 }
