@@ -13,6 +13,13 @@ const NAV = [
   { label: "Вопросы", href: "/#faq" },
 ];
 
+// Полоса над шапкой: видна только вверху страницы, при прокрутке и в открытом меню сворачивается
+const ANNOUNCE = {
+  text: "Cargent в активном поиске партнёров",
+  link: "Обсудить партнёрство",
+  href: "https://t.me/vladislav_chebotarev",
+};
+
 // Кнопка «Войти» в платформу — временно скрыта, вернуть: true
 const SHOW_LOGIN = false;
 
@@ -42,6 +49,28 @@ export default function Header() {
         scrolled || open ? "bg-parchment/90 backdrop-blur-md" : "bg-transparent"
       }`}
     >
+      <div
+        className={`grid bg-ink transition-[grid-template-rows] duration-300 ease-out-expo ${
+          scrolled || open ? "grid-rows-[0fr]" : "grid-rows-[1fr]"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <a
+            href={ANNOUNCE.href}
+            target="_blank"
+            rel="noreferrer"
+            tabIndex={scrolled || open ? -1 : undefined}
+            className="group flex h-9 items-center justify-center gap-x-3 px-4 text-[13px] text-parchment/70"
+          >
+            <span className="truncate">{ANNOUNCE.text}</span>
+            <span className="shrink-0 text-parchment underline underline-offset-4 transition-colors group-hover:text-parchment/70">
+              <span className="sm:hidden">Обсудить</span>
+              <span className="hidden sm:inline">{ANNOUNCE.link}</span>
+            </span>
+          </a>
+        </div>
+      </div>
+
       <div className="px-4 md:px-6">
       <div className="relative mx-auto flex h-[52px] max-w-[1300px] items-center justify-between">
         <Link href="/" aria-label="Cargent — на главную" className="text-ink">
