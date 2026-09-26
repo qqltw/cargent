@@ -10,7 +10,7 @@ import PhoneInput from "./PhoneInput";
 import { reachGoal } from "@/lib/analytics";
 import { isValidPhone } from "@/lib/phone";
 import { isValidEmail, isValidName } from "@/lib/validate";
-import { BASE_MINUTES, formatNumber, monthlyPrice, tripsFor } from "@/lib/pricing";
+import { BASE_MINUTES, BASE_PRICE, formatNumber, type Plan } from "@/lib/pricing";
 
 type Step = 1 | 2 | 3;
 
@@ -52,7 +52,20 @@ const PERKS = [
   { title: "Карточка в системе", text: "После звонка агент сам заносит ставку, перевозчика и запись разговора." },
 ];
 
-export default function DemoFlow({ kind = "demo", minutes }: { kind?: LeadKind; minutes?: number }) {
+// Объём и тариф, выбранные в блоке «Стоимость» на главной
+export type Volume = { trips: number; minutes: number };
+
+const PLAN_NAMES: Record<Plan, string> = { base: "Базовый", enterprise: "Enterprise" };
+
+export default function DemoFlow({
+  kind = "demo",
+  volume,
+  plan,
+}: {
+  kind?: LeadKind;
+  volume?: Volume;
+  plan?: Plan;
+}) {
   const text = TEXT[kind];
   const [step, setStep] = useState<Step>(1);
   const [email, setEmail] = useState("");
@@ -141,7 +154,9 @@ export default function DemoFlow({ kind = "demo", minutes }: { kind?: LeadKind; 
           website,
           captcha,
           kind,
-          minutes,
+          plan,
+          trips: volume?.trips,
+          minutes: volume?.minutes,
           elapsed: Date.now() - detailsShownAt.current,
         }),
       });
@@ -366,27 +381,34 @@ export default function DemoFlow({ kind = "demo", minutes }: { kind?: LeadKind; 
             </aside>
           ) : (
             <aside className="self-start rounded-[4px] bg-bone p-6 md:p-8">
-              {minutes !== undefined && (
+              {(volume || plan) && (
                 <div className="mb-8">
-                  <p className="text-[13px] text-ink/70">Ваш объём</p>
-                  <p className="mt-3 text-[24px] leading-[1.25] tracking-[-0.015em] text-ink">
-                    {formatNumber(minutes)} минут в месяц
-                  </p>
-                  <p className="mt-2 text-[15px] leading-[1.5] text-driftwood">
-                    ≈ {formatNumber(tripsFor(minutes))} рейсов, Базовый тариф — {formatNumber(monthlyPrice(minutes))}
-                    &nbsp;₽ в месяц
-                  </p>
+                  <p className="text-[13px] text-ink/70">{volume ? "Ваш объём" : "Тариф"}</p>
+                  {volume && (
+                    <>
+                      <p className="mt-3 text-[24px] leading-[1.25] tracking-[-0.015em] text-ink">
+                        {formatNumber(volume.trips)} рейсов в месяц
+                      </p>
+                      <p className="mt-2 text-[15px] leading-[1.5] text-driftwood">
+                        ≈ {formatNumber(volume.minutes)} минут разговоров
+                        {plan && <>, тариф {PLAN_NAMES[plan]}</>}
+                      </p>
+                    </>
+                  )}
+                  {!volume && plan && (
+                    <p className="mt-3 text-[24px] leading-[1.25] tracking-[-0.015em] text-ink">{PLAN_NAMES[plan]}</p>
+                  )}
                   <Link href="/#pricing" className="mt-3 inline-block text-[14px] text-ash transition-colors hover:text-ink">
-                    Изменить объём
+                    Изменить
                   </Link>
                 </div>
               )}
               <p className="text-[13px] text-ink/70">Что дальше</p>
               <Steps items={NEXT_STEPS} />
               <p className="mt-2 border-t border-ink/[0.08] pt-4 text-[14px] leading-[1.5] text-ash">
-                {minutes === undefined
-                  ? `Базовый тариф — ${formatNumber(monthlyPrice(BASE_MINUTES))}\u00a0₽ в месяц за ${formatNumber(BASE_MINUTES)} минут. Внедрение бесплатно.`
-                  : "Внедрение бесплатно. Цена фиксируется в договоре, минуты сверх пакета — 15\u00a0₽."}
+                {plan === "enterprise"
+                  ? "Цену минуты и условия рассчитаем под ваш объём. Внедрение бесплатно."
+                  : `Базовый тариф — ${formatNumber(BASE_PRICE)}\u00a0₽ в месяц за ${formatNumber(BASE_MINUTES)} минут. Внедрение бесплатно.`}
               </p>
             </aside>
           )}

@@ -5,7 +5,7 @@ import { verifyCaptcha } from "@/lib/captcha";
 import { moscowTime } from "@/lib/telegram";
 import { PD_CONSENT_VERSION } from "@/lib/legal";
 import { isValidEmail, isValidName } from "@/lib/validate";
-import { clampMinutes, formatNumber, monthlyPrice, tripsFor } from "@/lib/pricing";
+import { clampMinutes, clampTrips, formatNumber } from "@/lib/pricing";
 
 // Заявка на демо-доступ со страницы /demo или на подключение со страницы /request
 export async function POST(request: Request) {
@@ -40,8 +40,10 @@ export async function POST(request: Request) {
   }
 
   const isRequest = body.kind === "request";
-  // Объём из калькулятора на главной: приходит, только если человек открыл заявку оттуда
-  const minutes = body.minutes === undefined || body.minutes === null ? null : clampMinutes(Number(body.minutes));
+  // Объём и тариф из блока «Стоимость» на главной: приходят, только если человек открыл заявку оттуда
+  const trips = body.trips == null ? null : clampTrips(Number(body.trips));
+  const minutes = body.minutes == null ? null : clampMinutes(Number(body.minutes));
+  const plan = body.plan === "base" ? "Базовый" : body.plan === "enterprise" ? "Enterprise" : null;
 
   const result = await deliverLead({
     title: `${isRequest ? "Подключение" : "Демо"}: ${firstName} ${lastName}`,
@@ -50,12 +52,9 @@ export async function POST(request: Request) {
       `Имя: ${firstName} ${lastName}`,
       `Телефон: ${formatPhone(phone)}`,
       `Email: ${email}`,
-      ...(isRequest && minutes !== null
-        ? [
-            `Объём: ${formatNumber(minutes)} минут в месяц (≈ ${formatNumber(tripsFor(minutes))} рейсов)`,
-            `Базовый тариф по калькулятору: ${formatNumber(monthlyPrice(minutes))} ₽ в месяц`,
-          ]
-        : []),
+      ...(isRequest && trips !== null ? [`Рейсов в месяц: ${formatNumber(trips)}`] : []),
+      ...(isRequest && minutes !== null ? [`Минут в месяц: ≈ ${formatNumber(minutes)}`] : []),
+      ...(isRequest && plan ? [`Тариф: ${plan}`] : []),
       "",
       `Согласие на обработку ПД: дано (редакция ${PD_CONSENT_VERSION})`,
       `${moscowTime()} МСК · cargent.ru/${isRequest ? "request" : "demo"}`,
