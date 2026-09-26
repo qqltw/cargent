@@ -1,11 +1,15 @@
 import { isValidPhone, formatPhone, phoneDigits } from "@/lib/phone";
 import { deliverLead } from "@/lib/leads";
+import { guardForm } from "@/lib/guard";
 import { moscowTime } from "@/lib/telegram";
 import { PD_CONSENT_VERSION } from "@/lib/legal";
 import { isValidEmail, isValidName } from "@/lib/validate";
 
 // Заявка на демо-доступ со страницы /demo
 export async function POST(request: Request) {
+  const blocked = guardForm(request);
+  if (blocked) return blocked;
+
   let body: Record<string, unknown>;
   try {
     body = await request.json();

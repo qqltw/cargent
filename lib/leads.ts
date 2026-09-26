@@ -11,14 +11,15 @@ export type Lead = {
   lines: string[];
 };
 
-// Заявка уходит во все настроенные каналы: задача в YouGile и сообщение в Telegram.
-// Достаточно, чтобы дошла хотя бы в один канал — тогда заявка не потеряется.
+// Заявка уходит задачей в YouGile, в Telegram — уведомление.
+// Telegram — зарубежный сервис, поэтому персональные данные туда уходят, только если заявку
+// не удалось положить в CRM: иначе она бы потерялась.
 // Без настроенных каналов в разработке заявка пишется в лог, в продакшене возвращается ошибка.
 export async function deliverLead(lead: Lead): Promise<DeliveryResult> {
-  const [crm, telegram] = await Promise.all([
-    createYougileTask(lead.title, lead.lines),
-    sendTelegram([lead.heading, "", ...lead.lines].join("\n")),
-  ]);
+  const crm = await createYougileTask(lead.title, lead.lines);
+  const telegram = await sendTelegram(
+    crm ? `${lead.heading}\n\nЗадача создана в YouGile.` : [lead.heading, "", ...lead.lines].join("\n"),
+  );
 
   if (crm === null && telegram === null) {
     if (process.env.NODE_ENV === "production") {

@@ -113,7 +113,7 @@ export default function DemoFlow() {
                   <p className="mt-4 text-[18px] leading-[1.5] text-driftwood">
                     Укажите рабочий email — пришлём на него доступ к платформе.
                   </p>
-                  <form onSubmit={submitEmail} noValidate className="mt-10 flex flex-col gap-5">
+                  <form onSubmit={submitEmail} noValidate className="ym-hide-content mt-10 flex flex-col gap-5">
                     <Field label="Рабочий email" error={errors.email}>
                       <input
                         ref={firstFieldRef}
@@ -145,7 +145,7 @@ export default function DemoFlow() {
                     Пришлём доступ на <span className="text-ink">{email}</span> и позвоним, чтобы помочь с первым
                     звонком агенту.
                   </p>
-                  <form onSubmit={submitDetails} noValidate className="mt-10 flex flex-col gap-5">
+                  <form onSubmit={submitDetails} noValidate className="ym-hide-content mt-10 flex flex-col gap-5">
                     <div className="grid gap-5 sm:grid-cols-2">
                       <Field label="Имя" error={errors.firstName}>
                         <input
@@ -331,8 +331,9 @@ function SubmitButton({ children, disabled }: { children: ReactNode; disabled?: 
   );
 }
 
+// ym-disable-keys: вебвизор Метрики не записывает нажатия клавиш в полях с персональными данными
 function inputClass(invalid: boolean) {
-  return `h-12 rounded-[4px] border bg-transparent px-3.5 text-[16px] text-ink outline-none transition-colors placeholder:text-mist ${
+  return `ym-disable-keys h-12rounded-[4px] border bg-transparent px-3.5 text-[16px] text-ink outline-none transition-colors placeholder:text-mist ${
     invalid ? "border-crimson" : "border-ink/15 focus:border-ink/50"
   }`;
 }
