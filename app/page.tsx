@@ -26,9 +26,9 @@ export default async function Home() {
         <Problem />
         <Products />
         <Integrations partners={partners} />
-        <Process />
         <PhotoBand />
         <Why />
+        <Process />
         <Faq />
         <Vision />
         <CtaBanner />
