@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useLenis } from "lenis/react";
 import Logo from "./Logo";
 
 const NAV = [
@@ -19,9 +20,14 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
+  const lenis = useLenis();
+
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
-  }, [open]);
+    // Плавная прокрутка тоже должна стоять, пока открыто меню
+    if (open) lenis?.stop();
+    else lenis?.start();
+  }, [open, lenis]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
