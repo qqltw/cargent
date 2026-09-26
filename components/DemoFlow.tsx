@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
+import { InvisibleSmartCaptcha } from "@yandex/smart-captcha";
 import Logo from "./Logo";
 import ConsentCheckbox from "./ConsentCheckbox";
 import PhoneInput from "./PhoneInput";
@@ -11,6 +12,9 @@ import { isValidPhone } from "@/lib/phone";
 import { isValidEmail, isValidName } from "@/lib/validate";
 
 type Step = 1 | 2 | 3;
+
+// Невидимая капча Яндекса включается, когда задан ключ клиента
+const CAPTCHA_KEY = process.env.NEXT_PUBLIC_SMARTCAPTCHA_KEY ?? "";
 type Errors = Partial<Record<"email" | "firstName" | "lastName" | "phone" | "consent" | "form", string>>;
 
 const PERKS = [
@@ -29,6 +33,13 @@ export default function DemoFlow() {
   const [website, setWebsite] = useState(""); // ловушка для ботов
   const [errors, setErrors] = useState<Errors>({});
   const [sending, setSending] = useState(false);
+  const [captchaVisible, setCaptchaVisible] = useState(false);
+  // Когда открылся шаг 2: слишком быструю отправку сервер считает ботом
+  const detailsShownAt = useRef(0);
+  // Токен уже получен: закрытие окна капчи после решения не должно сбрасывать отправку
+  const captchaPassed = useRef(false);
+  // Капча не загрузилась или сервис недоступен: дальше отправляем без токена, решает сервер
+  const captchaFailed = useRef(false);
   const firstFieldRef = useRef<HTMLInputElement>(null);
 
   // Кнопка «назад» в браузере возвращает на шаг с email
@@ -55,11 +66,12 @@ export default function DemoFlow() {
     }
     setErrors({});
     reachGoal("demo_email");
+    detailsShownAt.current = Date.now();
     window.history.pushState({ step: 2 }, "");
     setStep(2);
   }
 
-  async function submitDetails(e: FormEvent) {
+  function submitDetails(e: FormEvent) {
     e.preventDefault();
     const next: Errors = {};
     if (!isValidName(firstName)) next.firstName = "Укажите имя";
@@ -70,11 +82,36 @@ export default function DemoFlow() {
     if (Object.keys(next).length) return;
 
     setSending(true);
+    // С капчей заявка уйдёт из onSuccess, когда Яндекс выдаст токен
+    captchaPassed.current = false;
+    if (CAPTCHA_KEY && !captchaFailed.current) setCaptchaVisible(true);
+    else sendLead("");
+  }
+
+  // Сбой может случиться и до нажатия кнопки, тогда только запоминаем его
+  function onCaptchaFailure() {
+    captchaFailed.current = true;
+    if (captchaVisible && !captchaPassed.current) sendLead("");
+  }
+
+  async function sendLead(captcha: string) {
+    captchaPassed.current = true;
+    setCaptchaVisible(false);
+    setSending(true);
     try {
       const res = await fetch("/api/demo", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, firstName, lastName, phone, consent, website }),
+        body: JSON.stringify({
+          email,
+          firstName,
+          lastName,
+          phone,
+          consent,
+          website,
+          captcha,
+          elapsed: Date.now() - detailsShownAt.current,
+        }),
       });
       if (!res.ok) throw new Error(String(res.status));
       reachGoal("demo_submit");
@@ -215,6 +252,39 @@ export default function DemoFlow() {
                     <SubmitButton disabled={sending}>{sending ? "Отправляем…" : "Получить доступ"}</SubmitButton>
                     {errors.form && <p className="text-[14px] text-crimson">{errors.form}</p>}
 
+                    {CAPTCHA_KEY && (
+                      <>
+                        <InvisibleSmartCaptcha
+                          sitekey={CAPTCHA_KEY}
+                          language="ru"
+                          hideShield
+                          visible={captchaVisible}
+                          onSuccess={sendLead}
+                          // Закрыл задание, не решив его: даём нажать кнопку ещё раз
+                          onChallengeHidden={() => {
+                            if (captchaPassed.current) return;
+                            setCaptchaVisible(false);
+                            setSending(false);
+                          }}
+                          // Скрипт капчи заблокирован или сервис недоступен: форма не должна зависнуть
+                          onNetworkError={onCaptchaFailure}
+                          onJavascriptError={onCaptchaFailure}
+                        />
+                        {/* Яндекс требует сообщать об обработке данных, если значок капчи скрыт */}
+                        <p className="text-[13px] leading-[1.5] text-ink/70">
+                          Форма защищена Yandex SmartCaptcha.{" "}
+                          <a
+                            href="https://yandex.ru/legal/smartcaptcha_notice/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline underline-offset-4 hover:text-ink"
+                          >
+                            Условия обработки данных
+                          </a>
+                        </p>
+                      </>
+                    )}
+
                     <button
                       type="button"
                       onClick={() => window.history.back()}
@@ -333,7 +403,7 @@ function SubmitButton({ children, disabled }: { children: ReactNode; disabled?: 
 
 // ym-disable-keys: вебвизор Метрики не записывает нажатия клавиш в полях с персональными данными
 function inputClass(invalid: boolean) {
-  return `ym-disable-keys h-12rounded-[4px] border bg-transparent px-3.5 text-[16px] text-ink outline-none transition-colors placeholder:text-mist ${
+  return `ym-disable-keys h-12 rounded-[4px] border bg-transparent px-3.5 text-[16px] text-ink outline-none transition-colors placeholder:text-mist ${
     invalid ? "border-crimson" : "border-ink/15 focus:border-ink/50"
   }`;
 }

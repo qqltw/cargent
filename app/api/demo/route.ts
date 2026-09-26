@@ -1,6 +1,7 @@
 import { isValidPhone, formatPhone, phoneDigits } from "@/lib/phone";
 import { deliverLead } from "@/lib/leads";
-import { guardForm } from "@/lib/guard";
+import { clientIp, guardForm, looksLikeBot } from "@/lib/guard";
+import { verifyCaptcha } from "@/lib/captcha";
 import { moscowTime } from "@/lib/telegram";
 import { PD_CONSENT_VERSION } from "@/lib/legal";
 import { isValidEmail, isValidName } from "@/lib/validate";
@@ -17,8 +18,8 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: "bad_json" }, { status: 400 });
   }
 
-  // Ловушка для ботов: скрытое поле должно быть пустым
-  if (String(body.website ?? "")) return Response.json({ ok: true });
+  // Бот заполнил скрытое поле или отправил форму за пару секунд: делаем вид, что всё хорошо
+  if (looksLikeBot(body)) return Response.json({ ok: true });
 
   const email = String(body.email ?? "").trim().slice(0, 254);
   const firstName = String(body.firstName ?? "").trim().slice(0, 60);
@@ -32,6 +33,10 @@ export async function POST(request: Request) {
   if (!isValidPhone(phone)) errors.push("phone");
   if (body.consent !== true) errors.push("consent");
   if (errors.length) return Response.json({ ok: false, error: "validation", fields: errors }, { status: 422 });
+
+  if (!(await verifyCaptcha(String(body.captcha ?? ""), clientIp(request)))) {
+    return Response.json({ ok: false, error: "captcha" }, { status: 403 });
+  }
 
   const result = await deliverLead({
     title: `Демо: ${firstName} ${lastName}`,
