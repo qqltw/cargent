@@ -52,10 +52,10 @@ const AGENTS = [
 ];
 
 // Полные имена классов, чтобы Tailwind их увидел
-const ACCENT: Record<string, { bar: string; text: string }> = {
-  forest: { bar: "bg-forest", text: "text-forest" },
-  amber: { bar: "bg-amber", text: "text-amber" },
-  crimson: { bar: "bg-crimson", text: "text-crimson" },
+const ACCENT: Record<string, string> = {
+  forest: "bg-forest",
+  amber: "bg-amber",
+  crimson: "bg-crimson",
 };
 
 const SEGMENTS = [
@@ -104,14 +104,17 @@ export default function Products() {
         lead="Каждый агент отвечает за свой участок работы. Они действуют в одной системе и передают друг другу контекст рейса — подключайте те направления, которые нужны вам."
       />
 
-      <div ref={cardsRef} className="mt-10 grid gap-2 md:grid-cols-3">
+      <div
+        ref={cardsRef}
+        className="mt-10 grid gap-px overflow-hidden rounded-[4px] bg-ink/10 md:grid-cols-3"
+      >
         {AGENTS.map((a, i) => (
           <motion.article
             key={a.n}
             {...reveal(i * 0.06)}
-            className="group relative flex flex-col overflow-hidden rounded-[4px] border border-ink/[0.06] bg-parchment transition-[translate,box-shadow] duration-300 ease-standard hover:-translate-y-0.5 hover:shadow-lg"
+            className="group flex flex-col bg-parchment"
           >
-            <div className="relative aspect-[16/10] overflow-hidden bg-linen">
+            <div className="relative aspect-[4/3] overflow-hidden bg-ink md:aspect-square">
               <motion.div
                 initial={{ scale: 1.08, opacity: 0 }}
                 animate={cardsInView ? { scale: 1, opacity: 1 } : undefined}
@@ -130,37 +133,41 @@ export default function Products() {
                   className="object-cover transition-transform duration-700 ease-standard group-hover:scale-[1.04]"
                 />
               </motion.div>
-            </div>
-            <motion.span
-              aria-hidden="true"
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: cardsInView ? 1 : 0 }}
-              transition={{
-                duration: 0.9,
-                delay: 0.2 + i * 0.1,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className={`absolute inset-x-0 top-0 h-[3px] origin-left ${ACCENT[a.accent].bar}`}
-            />
-            <div className="flex flex-1 flex-col p-6">
-              <span className={`text-[13px] ${ACCENT[a.accent].text}`}>
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-b from-ink/30 via-ink/10 to-ink/85"
+              />
+              <motion.span
+                aria-hidden="true"
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: cardsInView ? 1 : 0 }}
+                transition={{
+                  duration: 0.9,
+                  delay: 0.2 + i * 0.1,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className={`absolute inset-x-0 top-0 h-[3px] origin-left ${ACCENT[a.accent]}`}
+              />
+              <span className="absolute left-6 top-6 text-[13px] tracking-[0.08em] text-parchment/80">
                 {a.n}
               </span>
-              <h3 className="mt-3 text-[22px] leading-[1.3] tracking-[-0.005em] text-ink">
-                {a.title}
-              </h3>
-              <p className="mt-2 text-[16px] leading-[1.5] text-driftwood">
-                {a.benefit}
-              </p>
-              <ul className="mt-6 space-y-2.5 border-t border-ink/[0.06] pt-5 text-[14px] leading-[1.45] text-ink">
-                {a.does.map((d) => (
-                  <li key={d} className="grid grid-cols-[16px_1fr] gap-2">
-                    <span className="text-ink/70">—</span>
-                    {d}
-                  </li>
-                ))}
-              </ul>
+              <div className="absolute inset-x-6 bottom-6">
+                <h3 className="text-[clamp(24px,2.2vw,30px)] font-normal leading-[1.15] tracking-[-0.01em] text-parchment">
+                  {a.title}
+                </h3>
+                <p className="mt-2 max-w-[340px] text-[15px] leading-[1.45] text-parchment/70">
+                  {a.benefit}
+                </p>
+              </div>
             </div>
+            <ul className="flex-1 space-y-2.5 p-6 text-[14px] leading-[1.45] text-ink">
+              {a.does.map((d) => (
+                <li key={d} className="grid grid-cols-[16px_1fr] gap-2">
+                  <span className="text-ink/70">—</span>
+                  {d}
+                </li>
+              ))}
+            </ul>
           </motion.article>
         ))}
       </div>
