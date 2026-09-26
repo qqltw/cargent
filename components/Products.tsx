@@ -61,6 +61,8 @@ const ACCENT: Record<string, string> = {
 const SEGMENTS = [
   {
     name: "Экспедиторские компании",
+    photo: "/photos/seg-forwarders.jpg",
+    alt: "Логист говорит по телефону в светлом офисе, за окном краны порта",
     pain: "Десятки заявок в день, по каждой — торг с перевозчиками. Рост упирается в число логистов.",
     setup: ["Поиск машины", "Контроль перевозки"],
     result:
@@ -68,6 +70,8 @@ const SEGMENTS = [
   },
   {
     name: "Грузовладельцы и производства",
+    photo: "/photos/seg-shippers.jpg",
+    alt: "Рабочий на складе завода показывает большой палец, рядом погрузчик",
     pain: "Регулярные направления, жёсткие окна погрузки и выгрузки, склад и клиенты ждут статус.",
     setup: ["Поиск машины", "Контроль перевозки"],
     result:
@@ -75,6 +79,8 @@ const SEGMENTS = [
   },
   {
     name: "Транспортные компании с парком",
+    photo: "/photos/seg-fleet.jpg",
+    alt: "Водитель у ряда тягачей на солнечной стоянке",
     pain: "Водители, клиенты и диспетчеры звонят одновременно, ночью звонки уходят в никуда.",
     setup: ["Контроль перевозки", "Входящая линия"],
     result:
@@ -82,6 +88,8 @@ const SEGMENTS = [
   },
   {
     name: "Дистрибуция и 3PL",
+    photo: "/photos/seg-3pl.jpg",
+    alt: "Сотрудники распределительного центра со сканерами у стеллажей",
     pain: "Много точек выгрузки и получателей, у каждого вопрос «где груз?».",
     setup: ["Контроль перевозки", "Входящая линия"],
     result:
@@ -225,53 +233,73 @@ export default function Products() {
 
           <div
             role="tabpanel"
-            className="min-h-[300px] rounded-[4px] border border-ink/[0.06] bg-parchment p-6 md:p-8"
+            className="overflow-hidden rounded-[4px] border border-ink/[0.06] bg-parchment"
           >
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={seg.name}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -4 }}
-                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                className="grid gap-8 md:grid-cols-3"
-              >
-                <div>
-                  <p className="text-[13px] text-ink/70">Что обычно болит</p>
-                  <p className="mt-3 text-[16px] leading-[1.5] text-ink">
-                    {seg.pain}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[13px] text-ink/70">Что подключаем</p>
-                  <ul className="mt-3 flex flex-wrap gap-1.5">
-                    {seg.setup.map((s) => (
-                      <li
-                        key={s}
-                        className="rounded-[4px] bg-linen px-2.5 py-1 text-[14px] text-ink"
-                      >
-                        {s}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div>
-                  <p className="text-[13px] text-ink/70">Что получаете</p>
-                  <p className="mt-3 text-[18px] leading-[1.45] text-ink">
-                    {seg.result}
-                  </p>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-            <p className="mt-10 border-t border-ink/[0.06] pt-5 text-[14px] text-ash">
-              Не нашли свою модель?{" "}
-              <Link
-                href="/demo"
-                className="text-ember underline-offset-4 hover:underline"
-              >
-                Настроим сценарий под ваш процесс →
-              </Link>
-            </p>
+            {/* Все фото лежат друг на друге, при смене вкладки меняется только прозрачность — без мигания при загрузке */}
+            <div className="relative aspect-[16/9] bg-ink md:aspect-[21/9]">
+              {SEGMENTS.map((s, i) => (
+                <Image
+                  key={s.photo}
+                  src={s.photo}
+                  alt={i === active ? s.alt : ""}
+                  aria-hidden={i !== active}
+                  fill
+                  sizes="(min-width: 1024px) 60vw, 100vw"
+                  className={`object-cover transition-[opacity,scale] duration-700 ease-standard ${
+                    i === active
+                      ? "scale-100 opacity-100"
+                      : "scale-[1.03] opacity-0"
+                  }`}
+                />
+              ))}
+            </div>
+            <div className="p-6 md:p-8">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={seg.name}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                  className="grid gap-8 md:grid-cols-3"
+                >
+                  <div>
+                    <p className="text-[13px] text-ink/70">Что обычно болит</p>
+                    <p className="mt-3 text-[16px] leading-[1.5] text-ink">
+                      {seg.pain}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-[13px] text-ink/70">Что подключаем</p>
+                    <ul className="mt-3 flex flex-wrap gap-1.5">
+                      {seg.setup.map((s) => (
+                        <li
+                          key={s}
+                          className="rounded-[4px] bg-linen px-2.5 py-1 text-[14px] text-ink"
+                        >
+                          {s}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <p className="text-[13px] text-ink/70">Что получаете</p>
+                    <p className="mt-3 text-[18px] leading-[1.45] text-ink">
+                      {seg.result}
+                    </p>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+              <p className="mt-10 border-t border-ink/[0.06] pt-5 text-[14px] text-ash">
+                Не нашли свою модель?{" "}
+                <Link
+                  href="/demo"
+                  className="text-ember underline-offset-4 hover:underline"
+                >
+                  Настроим сценарий под ваш процесс →
+                </Link>
+              </p>
+            </div>
           </div>
         </div>
       </motion.div>

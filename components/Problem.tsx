@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "motion/react";
 import { Section, reveal } from "./ui";
 
@@ -38,6 +39,23 @@ export default function Problem() {
           <p className="mt-5 max-w-[400px] text-[18px] leading-[1.5] text-driftwood">
             Так звучит логистика, которая упирается не в&nbsp;спрос, а&nbsp;в&nbsp;телефон логиста.
           </p>
+          <div className="relative mt-8 aspect-[4/3] max-w-[420px] overflow-hidden rounded-[4px] bg-ink md:mt-10">
+            <motion.div
+              initial={{ scale: 1.08, opacity: 0 }}
+              whileInView={{ scale: 1, opacity: 1 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+              className="absolute inset-0"
+            >
+              <Image
+                src="/photos/problem-office.jpg"
+                alt="Логист говорит по телефону и записывает детали заявки в блокнот"
+                fill
+                sizes="(min-width: 1024px) 420px, 100vw"
+                className="object-cover"
+              />
+            </motion.div>
+          </div>
         </motion.div>
 
         <ul className="overflow-x-clip">
