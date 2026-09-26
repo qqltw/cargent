@@ -139,7 +139,7 @@ export default function Process() {
         ))}
       </ol>
 
-      <div id="pricing" className="mt-16 scroll-mt-20 md:mt-20">
+      <div id="pricing" className="mt-16 scroll-mt-28 md:mt-20">
         <motion.div {...reveal()} className="max-w-[720px]">
           <p className="text-[13px] text-ink/70">Стоимость</p>
           <h3 className="mt-4 text-[clamp(24px,2.4vw,30px)] leading-[1.25] tracking-[-0.015em] text-ink">
