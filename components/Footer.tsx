@@ -20,6 +20,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
     links: [
       { label: "О компании", href: "/about" },
       { label: "Блог", href: "/blog" },
+      { label: "Вакансии", href: "/careers" },
     ],
   },
   {
