@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 import Analytics from "@/components/Analytics";
 import CookieConsent from "@/components/CookieConsent";
+import MotionProvider from "@/components/MotionProvider";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -19,7 +20,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ru" className={manrope.variable}>
       <body className="min-h-dvh">
-        {children}
+        <MotionProvider>{children}</MotionProvider>
         <CookieConsent />
         <Analytics />
       </body>

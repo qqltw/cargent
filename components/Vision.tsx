@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useInView } from "motion/react";
+import { useRef } from "react";
 import { Section, SectionHead, reveal } from "./ui";
 
 const TIMELINE = [
@@ -31,6 +32,10 @@ const TIMELINE = [
 ];
 
 export default function Vision() {
+  // Линия нулевой ширины до анимации, поэтому следим за видимостью всего списка
+  const listRef = useRef<HTMLOListElement>(null);
+  const inView = useInView(listRef, { once: true, margin: "-80px" });
+
   return (
     <Section id="vision">
       <SectionHead
@@ -43,19 +48,23 @@ export default function Vision() {
         lead="Мы начали со звонков перевозчикам. Цель — чтобы вся телефонная и учётная рутина рейса жила в одной системе, а логист занимался клиентами и решениями."
       />
 
-      <ol className="relative mt-16 grid gap-10 md:grid-cols-4 md:gap-8">
-        <div aria-hidden="true" className="absolute left-0 right-0 top-[5px] hidden h-px bg-stone md:block" />
+      <ol ref={listRef} className="relative mt-16 grid gap-10 md:grid-cols-4 md:gap-8">
+        <motion.div
+          aria-hidden="true"
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: inView ? 1 : 0 }}
+          transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+          className="absolute left-0 right-0 top-[5px] hidden h-px origin-left bg-stone md:block"
+        />
         {TIMELINE.map((t, i) => (
-          <motion.li key={t.title} {...reveal(i * 0.08)} className="relative">
+          <motion.li key={t.title} {...reveal(0.2 + i * 0.15)} className="relative">
             <span
               aria-hidden="true"
-              className={`block h-[11px] w-[11px] rounded-full border ${
-                t.status === "работает" ? "border-ink bg-ink" : "border-ink bg-parchment"
+              className={`relative block h-[11px] w-[11px] rounded-full border-2 ${
+                t.status === "работает" ? "border-forest bg-forest" : "border-amber bg-parchment"
               }`}
             />
-            <p className="mt-5 text-[13px] text-ink/70">
-              {t.stage}
-            </p>
+            <p className="mt-5 text-[13px] text-ink/70">{t.stage}</p>
             <h3 className="mt-3 text-[20px] leading-[1.3] tracking-[-0.005em] text-ink">{t.title}</h3>
             <p className="mt-3 text-[15px] leading-[1.5] text-driftwood">{t.text}</p>
           </motion.li>

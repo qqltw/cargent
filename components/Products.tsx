@@ -1,13 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useInView } from "motion/react";
 import { Section, SectionHead, reveal } from "./ui";
 
 const AGENTS = [
   {
     n: "01",
+    accent: "forest",
     title: "Поиск машины",
     benefit: "Логист получает готовые варианты, а не сорок звонков.",
     does: [
@@ -19,6 +20,7 @@ const AGENTS = [
   },
   {
     n: "02",
+    accent: "amber",
     title: "Контроль перевозки",
     benefit: "О проблеме в пути вы узнаёте первыми, а не от клиента.",
     does: [
@@ -30,6 +32,7 @@ const AGENTS = [
   },
   {
     n: "03",
+    accent: "crimson",
     title: "Входящая линия 24/7",
     benefit: "Ни один звонок клиента или перевозчика не теряется.",
     does: [
@@ -40,6 +43,13 @@ const AGENTS = [
     ],
   },
 ];
+
+// Полные имена классов, чтобы Tailwind их увидел
+const ACCENT: Record<string, { bar: string; text: string }> = {
+  forest: { bar: "bg-forest", text: "text-forest" },
+  amber: { bar: "bg-amber", text: "text-amber" },
+  crimson: { bar: "bg-crimson", text: "text-crimson" },
+};
 
 const SEGMENTS = [
   {
@@ -71,6 +81,9 @@ const SEGMENTS = [
 export default function Products() {
   const [active, setActive] = useState(0);
   const seg = SEGMENTS[active];
+  // Полоски сверху карточек нулевой ширины до анимации, поэтому следим за видимостью всей сетки
+  const cardsRef = useRef<HTMLDivElement>(null);
+  const cardsInView = useInView(cardsRef, { once: true, margin: "-80px" });
 
   return (
     <Section id="products" className="bg-bone">
@@ -80,14 +93,21 @@ export default function Products() {
         lead="Каждый агент отвечает за свой участок работы. Они действуют в одной системе и передают друг другу контекст рейса — подключайте те направления, которые нужны вам."
       />
 
-      <div className="mt-14 grid gap-2 md:grid-cols-3">
+      <div ref={cardsRef} className="mt-14 grid gap-2 md:grid-cols-3">
         {AGENTS.map((a, i) => (
           <motion.article
             key={a.n}
             {...reveal(i * 0.06)}
-            className="flex flex-col rounded-[4px] border border-ink/[0.06] bg-parchment p-6"
+            className="relative flex flex-col overflow-hidden rounded-[4px] border border-ink/[0.06] bg-parchment p-6 transition-[translate,box-shadow] duration-300 ease-standard hover:-translate-y-0.5 hover:shadow-lg"
           >
-            <span className="text-[13px] text-ink/70">{a.n}</span>
+            <motion.span
+              aria-hidden="true"
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: cardsInView ? 1 : 0 }}
+              transition={{ duration: 0.9, delay: 0.2 + i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+              className={`absolute inset-x-0 top-0 h-[3px] origin-left ${ACCENT[a.accent].bar}`}
+            />
+            <span className={`text-[13px] ${ACCENT[a.accent].text}`}>{a.n}</span>
             <h3 className="mt-3 text-[22px] leading-[1.3] tracking-[-0.005em] text-ink">{a.title}</h3>
             <p className="mt-2 text-[16px] leading-[1.5] text-driftwood">{a.benefit}</p>
             <ul className="mt-6 space-y-2.5 border-t border-ink/[0.06] pt-5 text-[14px] leading-[1.45] text-ink">

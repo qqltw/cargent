@@ -1,8 +1,8 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import Link from "next/link";
-import { motion } from "motion/react";
+import { animate, motion, useInView, useReducedMotion } from "motion/react";
 
 export const reveal = (delay = 0) => ({
   initial: { opacity: 0, y: 14 },
@@ -10,6 +10,32 @@ export const reveal = (delay = 0) => ({
   viewport: { once: true, margin: "-80px" },
   transition: { duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] as const },
 });
+
+// Число досчитывается от нуля, когда попадает в экран. На сервере и без JS сразу стоит итоговое значение.
+export function CountUp({ to, duration = 1.4 }: { to: number; duration?: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-40px" });
+  const reduce = useReducedMotion();
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !inView || reduce) return;
+    const controls = animate(0, to, {
+      duration,
+      ease: [0.16, 1, 0.3, 1],
+      onUpdate: (v) => {
+        el.textContent = String(Math.round(v));
+      },
+    });
+    return () => controls.stop();
+  }, [inView, reduce, to, duration]);
+
+  return (
+    <span ref={ref} className="tabular-nums">
+      {to}
+    </span>
+  );
+}
 
 export function Section({
   id,
@@ -32,21 +58,29 @@ export function SectionHead({
   title,
   lead,
   aside,
+  dark = false,
 }: {
   eyebrow: string;
   title: ReactNode;
   lead?: ReactNode;
   aside?: ReactNode;
+  dark?: boolean;
 }) {
   return (
     <motion.div {...reveal()} className="grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
       <div>
-        <p className="text-[13px] text-ink/70">{eyebrow}</p>
-        <h2 className="mt-5 max-w-[760px] text-[clamp(28px,3vw,36px)] font-normal leading-[1.2] tracking-[-0.02em] text-ink">
+        <p className={`text-[13px] ${dark ? "text-parchment/60" : "text-ink/70"}`}>{eyebrow}</p>
+        <h2
+          className={`mt-5 max-w-[760px] text-[clamp(28px,3vw,36px)] font-normal leading-[1.2] tracking-[-0.02em] ${
+            dark ? "text-parchment" : "text-ink"
+          }`}
+        >
           {title}
         </h2>
         {lead && (
-          <p className="mt-5 max-w-[560px] text-[18px] leading-[1.5] text-driftwood">{lead}</p>
+          <p className={`mt-5 max-w-[560px] text-[18px] leading-[1.5] ${dark ? "text-parchment/60" : "text-driftwood"}`}>
+            {lead}
+          </p>
         )}
       </div>
       {aside}

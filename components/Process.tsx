@@ -117,18 +117,28 @@ export default function Process() {
                 </tr>
               </thead>
               <tbody className="text-[15px] text-ink">
-                {PLANS.map((p) => (
-                  <tr key={p.name} className={`border-t border-ink/[0.06] ${p.popular ? "bg-parchment" : ""}`}>
+                {PLANS.map((p) => {
+                  const muted = p.popular ? "text-parchment/60" : "text-driftwood";
+                  return (
+                  <tr
+                    key={p.name}
+                    className={p.popular ? "bg-ink text-parchment" : "border-t border-ink/[0.06]"}
+                  >
                     <td className="px-5 py-4">
                       {p.name}
-                      {p.popular && <span className="ml-2 text-[12px] text-ember">популярный</span>}
+                      {p.popular && (
+                        <span className="ml-2 rounded-[4px] bg-forest px-1.5 py-0.5 text-[12px] text-parchment">
+                          Рекомендуем
+                        </span>
+                      )}
                     </td>
-                    <td className="px-3 py-4 tabular-nums text-driftwood">{p.minutes}</td>
-                    <td className="px-3 py-4 tabular-nums text-driftwood">{p.trips}</td>
+                    <td className={`px-3 py-4 tabular-nums ${muted}`}>{p.minutes}</td>
+                    <td className={`px-3 py-4 tabular-nums ${muted}`}>{p.trips}</td>
                     <td className="px-3 py-4 tabular-nums">{p.price}</td>
-                    <td className="px-5 py-4 text-right tabular-nums text-driftwood">{p.perMin}</td>
+                    <td className={`px-5 py-4 text-right tabular-nums ${muted}`}>{p.perMin}</td>
                   </tr>
-                ))}
+                  );
+                })}
               </tbody>
             </table>
           </div>

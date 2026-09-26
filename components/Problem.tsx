@@ -40,11 +40,14 @@ export default function Problem() {
           </p>
         </motion.div>
 
-        <ul>
+        <ul className="overflow-x-clip">
           {PAINS.map((p, i) => (
             <motion.li
               key={p.fix}
-              {...reveal(i * 0.04)}
+              initial={{ opacity: 0, x: 32 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.8, delay: i * 0.04, ease: [0.16, 1, 0.3, 1] }}
               className="grid gap-4 border-t border-stone py-8 first:border-t-0 first:pt-0 md:grid-cols-[1fr_180px] md:gap-8 md:py-10"
             >
               <div>

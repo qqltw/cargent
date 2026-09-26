@@ -1,8 +1,8 @@
 "use client";
 
-import { motion } from "motion/react";
-import type { ReactNode } from "react";
-import { PrimaryButton, reveal } from "./ui";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useRef, type ReactNode } from "react";
+import { CountUp, PrimaryButton, reveal } from "./ui";
 
 const rise = (delay: number) => ({
   initial: { opacity: 0, y: 12 },
@@ -11,13 +11,20 @@ const rise = (delay: number) => ({
 });
 
 const TRUST = [
-  { value: "20+", label: "звонков одновременно — предел задаёт только ваша телефония" },
+  { value: "20+", count: 20, rest: "+", label: "звонков одновременно — предел задаёт только ваша телефония" },
   { value: "24/7", label: "ночью, в выходные и праздники, без смен и переработок" },
-  { value: "7 дней", label: "от демо до запуска на ваших заявках и базе перевозчиков" },
-  { value: "11+ лет", label: "опыта в логистике у команды — знаем процесс изнутри" },
+  { value: "7 дней", count: 7, rest: " дней", label: "от демо до запуска на ваших заявках и базе перевозчиков" },
+  { value: "11+ лет", count: 11, rest: "+ лет", label: "опыта в логистике у команды — знаем процесс изнутри" },
 ];
 
 export default function Hero({ shot }: { shot: ReactNode }) {
+  // Витрина платформы «доезжает» до места, пока её прокручивают в экран
+  const shotRef = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: shotRef, offset: ["start end", "center center"] });
+  const shotScale = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : [0.94, 1]);
+  const shotY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [40, 0]);
+
   return (
     <section className="px-4 pb-16 pt-[104px] md:px-6 md:pb-24 md:pt-[128px]">
       <div className="mx-auto max-w-[1300px]">
@@ -57,8 +64,11 @@ export default function Hero({ shot }: { shot: ReactNode }) {
           transition={{ duration: 1, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
           className="mt-10 scroll-mt-20 md:mt-14"
           id="product"
+          ref={shotRef}
         >
-          {shot}
+          <motion.div style={{ scale: shotScale, y: shotY }} className="origin-top">
+            {shot}
+          </motion.div>
         </motion.div>
 
         <motion.a
@@ -81,7 +91,16 @@ export default function Hero({ shot }: { shot: ReactNode }) {
         >
           {TRUST.map((t) => (
             <div key={t.value} className="border-t border-stone pt-4">
-              <dt className="text-[clamp(26px,2.6vw,36px)] leading-none tracking-[-0.02em] text-ink">{t.value}</dt>
+              <dt className="text-[clamp(26px,2.6vw,36px)] leading-none tracking-[-0.02em] text-ink">
+                {t.count !== undefined ? (
+                  <>
+                    <CountUp to={t.count} />
+                    {t.rest}
+                  </>
+                ) : (
+                  t.value
+                )}
+              </dt>
               <dd className="mt-3 max-w-[260px] text-[14px] leading-[1.45] text-ash">{t.label}</dd>
             </div>
           ))}

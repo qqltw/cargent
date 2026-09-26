@@ -71,15 +71,16 @@ const APPROACH = [
 ];
 
 function Mark({ v, ours }: { v: boolean | string; ours?: boolean }) {
-  if (v === true) return <span className="text-ink">Да</span>;
-  if (v === false) return <span className="text-mist">—</span>;
-  return <span className={ours ? "whitespace-nowrap text-ink" : "text-[14px] text-ink/70"}>{v}</span>;
+  if (v === true) return <span className="text-parchment">Да</span>;
+  if (v === false) return <span className="text-parchment/30">—</span>;
+  return <span className={ours ? "whitespace-nowrap text-parchment" : "text-[14px] text-parchment/60"}>{v}</span>;
 }
 
 export default function Why() {
   return (
-    <Section id="why">
+    <Section id="why" className="bg-ink text-parchment">
       <SectionHead
+        dark
         eyebrow="Почему Cargent"
         title="Не голосовой робот и не ещё одна пара рук"
         lead="Робот обзванивает по скрипту, но не торгуется. Человек торгуется, но не масштабируется. Агент Cargent делает и то и другое."
@@ -87,12 +88,12 @@ export default function Why() {
 
       <div className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
         {VERSUS.map((v, i) => (
-          <motion.div key={v.vs} {...reveal(i * 0.05)} className="border-t border-ink pt-5">
-            <p className="text-[13px] text-ink/70">{v.vs}</p>
-            <h3 className="mt-3 text-[22px] leading-[1.25] tracking-[-0.01em] text-ink">{v.title}</h3>
+          <motion.div key={v.vs} {...reveal(i * 0.05)} className="border-t border-parchment/40 pt-5">
+            <p className="text-[13px] text-parchment/60">{v.vs}</p>
+            <h3 className="mt-3 text-[22px] leading-[1.25] tracking-[-0.01em] text-parchment">{v.title}</h3>
             <ul className="mt-5 space-y-3">
               {v.points.map((p) => (
-                <li key={p} className="grid grid-cols-[14px_1fr] gap-2 text-[15px] leading-[1.5] text-driftwood">
+                <li key={p} className="grid grid-cols-[14px_1fr] gap-2 text-[15px] leading-[1.5] text-parchment/70">
                   <span aria-hidden="true" className="text-ember">
                     —
                   </span>
@@ -107,10 +108,13 @@ export default function Why() {
       <motion.div {...reveal()} className="mt-20 overflow-x-auto md:mt-24">
         <table className="w-full min-w-[720px] border-collapse text-left text-[15px]">
           <thead>
-            <tr className="text-[13px] text-ink/70">
+            <tr className="text-[13px] text-parchment/60">
               <th className="w-[36%] pb-3 font-normal" />
               {COLS.map((c, i) => (
-                <th key={c} className={`px-4 pb-3 font-normal ${i === 0 ? "text-ember" : ""}`}>
+                <th
+                  key={c}
+                  className={`px-4 pb-3 font-normal ${i === 0 ? "rounded-t-[4px] bg-forest pt-3 text-parchment" : ""}`}
+                >
                   {c}
                 </th>
               ))}
@@ -118,10 +122,10 @@ export default function Why() {
           </thead>
           <tbody>
             {ROWS.map(([label, ...vals]) => (
-              <tr key={label} className="border-t border-stone">
-                <td className="py-4 pr-6 text-ink">{label}</td>
+              <tr key={label} className="border-t border-parchment/15">
+                <td className="py-4 pr-6 text-parchment">{label}</td>
                 {vals.map((v, i) => (
-                  <td key={i} className={`px-4 py-4 ${i === 0 ? "bg-bone" : ""}`}>
+                  <td key={i} className={`px-4 py-4 ${i === 0 ? "bg-forest/25" : ""}`}>
                     <Mark v={v} ours={i === 0} />
                   </td>
                 ))}
@@ -133,10 +137,10 @@ export default function Why() {
 
       <div className="mt-20 grid gap-10 md:mt-28 md:grid-cols-2 md:gap-x-8 md:gap-y-12 lg:grid-cols-4">
         {APPROACH.map((a, i) => (
-          <motion.div key={a.title} {...reveal(i * 0.05)} className="border-t border-stone pt-5">
-            <span className="text-[13px] text-ink/70">0{i + 1}</span>
-            <h3 className="mt-3 text-[20px] leading-[1.3] tracking-[-0.005em] text-ink">{a.title}</h3>
-            <p className="mt-3 text-[15px] leading-[1.5] text-driftwood">{a.text}</p>
+          <motion.div key={a.title} {...reveal(i * 0.05)} className="border-t border-parchment/15 pt-5">
+            <span className="text-[13px] text-parchment/60">0{i + 1}</span>
+            <h3 className="mt-3 text-[20px] leading-[1.3] tracking-[-0.005em] text-parchment">{a.title}</h3>
+            <p className="mt-3 text-[15px] leading-[1.5] text-parchment/70">{a.text}</p>
           </motion.div>
         ))}
       </div>

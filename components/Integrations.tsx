@@ -1,7 +1,7 @@
 import { localLogo, type Partner } from "@/lib/content";
 import Link from "next/link";
 import LogoImage from "./LogoImage";
-import { PrimaryButton, Section } from "./ui";
+import { CountUp, PrimaryButton, Section } from "./ui";
 
 // Иконки лежат в public/partners; у Битрикс24 отдельной иконки нет, рисуем фирменный квадрат «24»
 const INTEGRATIONS: { name: string; icon?: string }[] = [
@@ -59,7 +59,7 @@ export default function Integrations({ partners }: { partners: Partner[] }) {
             ))}
           </ul>
           <p className="mt-8 text-[15px] text-ink">
-            <span className="text-ember">20&nbsp;интеграций</span> в&nbsp;разработке
+            <span className="text-ember"><CountUp to={20} />&nbsp;интеграций</span> в&nbsp;разработке
           </p>
         </div>
       </div>
