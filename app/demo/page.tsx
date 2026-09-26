@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import DemoFlow from "@/components/DemoFlow";
 
 export const metadata: Metadata = {
-  title: "Демо-доступ — Cargent",
+  title: "Демо-доступ",
   description: "20 минут на платформе Cargent: позвоните агенту как перевозчик и посмотрите, как он заносит карточку.",
 };
 

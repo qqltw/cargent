@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import LegalPage, { Fill } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
-  title: "Политика конфиденциальности — Cargent",
+  title: "Политика конфиденциальности",
   description:
     "Политика ИП Чеботарева В. И. в отношении обработки персональных данных пользователей сайта и платформы Cargent.",
 };

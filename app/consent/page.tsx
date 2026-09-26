@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import StubPage from "@/components/StubPage";
 
-export const metadata: Metadata = { title: "Согласие на обработку персональных данных — Cargent" };
+export const metadata: Metadata = { title: "Согласие на обработку персональных данных" };
 
 // TODO: заменить заглушку на реальное содержимое
 export default function Page() {

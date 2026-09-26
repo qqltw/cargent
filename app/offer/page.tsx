@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 
 export const metadata: Metadata = {
-  title: "Публичная оферта — Cargent",
+  title: "Публичная оферта",
   description: "Публичная оферта ИП Чеботарева В. И. на оказание услуг платформы Cargent.",
 };
 

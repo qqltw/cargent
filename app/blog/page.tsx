@@ -7,7 +7,7 @@ import { getPosts } from "@/lib/content";
 import { formatDate } from "@/lib/format";
 
 export const metadata: Metadata = {
-  title: "Блог — Cargent",
+  title: "Блог",
   description: "Статьи о грузоперевозках, работе логистов и AI-агентах.",
 };
 

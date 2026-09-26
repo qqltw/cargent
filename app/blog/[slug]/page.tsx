@@ -18,8 +18,8 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPost(slug);
-  if (!post) return { title: "Статья не найдена — Cargent" };
-  return { title: `${post.title} — Cargent`, description: post.excerpt };
+  if (!post) return { title: "Статья не найдена" };
+  return { title: `${post.title}`, description: post.excerpt };
 }
 
 type BodyImage = { asset?: { url: string; width: number; height: number }; alt?: string; caption?: string };

@@ -6,7 +6,7 @@ import NotFoundRoad from "@/components/NotFoundRoad";
 import { PrimaryButton, SecondaryButton } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Страница не найдена — Cargent",
+  title: "Страница не найдена",
 };
 
 const LINKS = [

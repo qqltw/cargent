@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import StubPage from "@/components/StubPage";
 
-export const metadata: Metadata = { title: "О компании — Cargent" };
+export const metadata: Metadata = { title: "О компании" };
 
 // TODO: заменить заглушку на реальное содержимое
 export default function Page() {

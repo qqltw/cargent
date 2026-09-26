@@ -12,7 +12,10 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Каргент — AI-агенты для логистики",
+  title: {
+    default: "Cargent | AI-агенты для грузоперевозок",
+    template: "%s | Cargent",
+  },
   description:
     "Голосовые и текстовые AI-агенты, которые звонят перевозчикам, бронируют машины и отслеживают грузы 24/7.",
 };
