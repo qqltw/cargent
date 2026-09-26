@@ -10,6 +10,7 @@ import PhoneInput from "./PhoneInput";
 import { reachGoal } from "@/lib/analytics";
 import { isValidPhone } from "@/lib/phone";
 import { isValidEmail, isValidName } from "@/lib/validate";
+import { BASE_MINUTES, formatNumber, monthlyPrice, tripsFor } from "@/lib/pricing";
 
 type Step = 1 | 2 | 3;
 
@@ -17,13 +18,42 @@ type Step = 1 | 2 | 3;
 const CAPTCHA_KEY = process.env.NEXT_PUBLIC_SMARTCAPTCHA_KEY ?? "";
 type Errors = Partial<Record<"email" | "firstName" | "lastName" | "phone" | "consent" | "form", string>>;
 
+// demo — демо-доступ к платформе, request — заявка на подключение из блока «Стоимость»
+export type LeadKind = "demo" | "request";
+
+const TEXT = {
+  demo: {
+    title: "Получите демо-доступ к\u00a0Cargent",
+    lead: "Укажите рабочий email — пришлём на него доступ к платформе.",
+    details: "Пришлём доступ на",
+    detailsTail: "и позвоним, чтобы помочь с первым звонком агенту.",
+    submit: "Получить доступ",
+    done: "Свяжемся с вами в течение рабочего дня и пришлём доступ на",
+  },
+  request: {
+    title: "Заявка на подключение Cargent",
+    lead: "Укажите рабочий email — пришлём на него расчёт под ваш поток и договор.",
+    details: "Пришлём расчёт на",
+    detailsTail: "и позвоним, чтобы обсудить объём и условия.",
+    submit: "Оставить заявку",
+    done: "Свяжемся с вами в течение рабочего дня, обсудим объём и пришлём расчёт на",
+  },
+};
+
+const NEXT_STEPS = [
+  { title: "Созвон на 30 минут", text: "Разберём ваш процесс, направления и сколько рейсов в месяц." },
+  { title: "Расчёт и договор", text: "Уточним число минут и цену, пришлём договор со всеми условиями." },
+  { title: "Запуск до 7 дней", text: "Сами подключим базу перевозчиков, ATI.SU, CRM и телефонию." },
+];
+
 const PERKS = [
   { title: "20 минут полного доступа", text: "Платформа с настроенным агентом — без настройки и обязательств." },
   { title: "Звонок агенту", text: "Позвоните ему как перевозчик: услышите, как он звучит, и попробуйте поторговаться." },
   { title: "Карточка в системе", text: "После звонка агент сам заносит ставку, перевозчика и запись разговора." },
 ];
 
-export default function DemoFlow() {
+export default function DemoFlow({ kind = "demo", minutes }: { kind?: LeadKind; minutes?: number }) {
+  const text = TEXT[kind];
   const [step, setStep] = useState<Step>(1);
   const [email, setEmail] = useState("");
   const [firstName, setFirstName] = useState("");
@@ -65,7 +95,7 @@ export default function DemoFlow() {
       return;
     }
     setErrors({});
-    reachGoal("demo_email");
+    reachGoal(kind === "demo" ? "demo_email" : "request_email");
     detailsShownAt.current = Date.now();
     window.history.pushState({ step: 2 }, "");
     setStep(2);
@@ -110,11 +140,13 @@ export default function DemoFlow() {
           consent,
           website,
           captcha,
+          kind,
+          minutes,
           elapsed: Date.now() - detailsShownAt.current,
         }),
       });
       if (!res.ok) throw new Error(String(res.status));
-      reachGoal("demo_submit");
+      reachGoal(kind === "demo" ? "demo_submit" : "request_submit");
       setStep(3);
     } catch {
       setErrors({ form: "Не получилось отправить заявку. Попробуйте ещё раз или напишите нам в Telegram." });
@@ -145,11 +177,9 @@ export default function DemoFlow() {
               {step === 1 && (
                 <Pane key="email">
                   <h1 className="text-[clamp(32px,4vw,48px)] font-normal leading-[1.1] tracking-[-0.025em] text-ink">
-                    Получите демо-доступ к&nbsp;Cargent
+                    {text.title}
                   </h1>
-                  <p className="mt-4 text-[18px] leading-[1.5] text-driftwood">
-                    Укажите рабочий email — пришлём на него доступ к платформе.
-                  </p>
+                  <p className="mt-4 text-[18px] leading-[1.5] text-driftwood">{text.lead}</p>
                   <form onSubmit={submitEmail} noValidate className="ym-hide-content mt-10 flex flex-col gap-5">
                     <Field label="Рабочий email" error={errors.email}>
                       <input
@@ -179,8 +209,7 @@ export default function DemoFlow() {
                     Как к вам обращаться?
                   </h1>
                   <p className="mt-4 text-[18px] leading-[1.5] text-driftwood">
-                    Пришлём доступ на <span className="text-ink">{email}</span> и позвоним, чтобы помочь с первым
-                    звонком агенту.
+                    {text.details} <span className="text-ink">{email}</span> {text.detailsTail}
                   </p>
                   <form onSubmit={submitDetails} noValidate className="ym-hide-content mt-10 flex flex-col gap-5">
                     <div className="grid gap-5 sm:grid-cols-2">
@@ -249,7 +278,7 @@ export default function DemoFlow() {
                       error={errors.consent}
                     />
 
-                    <SubmitButton disabled={sending}>{sending ? "Отправляем…" : "Получить доступ"}</SubmitButton>
+                    <SubmitButton disabled={sending}>{sending ? "Отправляем…" : text.submit}</SubmitButton>
                     {errors.form && <p className="text-[14px] text-crimson">{errors.form}</p>}
 
                     {CAPTCHA_KEY && (
@@ -303,7 +332,7 @@ export default function DemoFlow() {
                     Спасибо, {firstName}!
                   </h1>
                   <p className="mt-4 text-[18px] leading-[1.5] text-driftwood">
-                    Свяжемся с вами в течение рабочего дня и пришлём доступ на{" "}
+                    {text.done}{" "}
                     <span className="text-ink">{email}</span>.
                   </p>
                   <div className="mt-10 flex flex-wrap gap-2">
@@ -327,26 +356,59 @@ export default function DemoFlow() {
             </AnimatePresence>
           </div>
 
-          <aside className="self-start rounded-[4px] bg-bone p-6 md:p-8">
-            <p className="text-[13px] text-ink/70">Что вы получите</p>
-            <ol className="mt-4">
-              {PERKS.map((p, i) => (
-                <li key={p.title} className="grid grid-cols-[32px_1fr] border-t border-ink/[0.08] py-4">
-                  <span className="text-[13px] leading-[24px] text-ink/70">0{i + 1}</span>
-                  <div>
-                    <p className="text-[16px] leading-[1.5] text-ink">{p.title}</p>
-                    <p className="mt-1 text-[14px] leading-[1.5] text-driftwood">{p.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-2 border-t border-ink/[0.08] pt-4 text-[14px] leading-[1.5] text-ash">
-              Внедрение бесплатно. Если решите подключаться — запуск на ваших заявках до&nbsp;7&nbsp;дней.
-            </p>
-          </aside>
+          {kind === "demo" ? (
+            <aside className="self-start rounded-[4px] bg-bone p-6 md:p-8">
+              <p className="text-[13px] text-ink/70">Что вы получите</p>
+              <Steps items={PERKS} />
+              <p className="mt-2 border-t border-ink/[0.08] pt-4 text-[14px] leading-[1.5] text-ash">
+                Внедрение бесплатно. Если решите подключаться — запуск на ваших заявках до&nbsp;7&nbsp;дней.
+              </p>
+            </aside>
+          ) : (
+            <aside className="self-start rounded-[4px] bg-bone p-6 md:p-8">
+              {minutes !== undefined && (
+                <div className="mb-8">
+                  <p className="text-[13px] text-ink/70">Ваш объём</p>
+                  <p className="mt-3 text-[24px] leading-[1.25] tracking-[-0.015em] text-ink">
+                    {formatNumber(minutes)} минут в месяц
+                  </p>
+                  <p className="mt-2 text-[15px] leading-[1.5] text-driftwood">
+                    ≈ {formatNumber(tripsFor(minutes))} рейсов, Базовый тариф — {formatNumber(monthlyPrice(minutes))}
+                    &nbsp;₽ в месяц
+                  </p>
+                  <Link href="/#pricing" className="mt-3 inline-block text-[14px] text-ash transition-colors hover:text-ink">
+                    Изменить объём
+                  </Link>
+                </div>
+              )}
+              <p className="text-[13px] text-ink/70">Что дальше</p>
+              <Steps items={NEXT_STEPS} />
+              <p className="mt-2 border-t border-ink/[0.08] pt-4 text-[14px] leading-[1.5] text-ash">
+                {minutes === undefined
+                  ? `Базовый тариф — ${formatNumber(monthlyPrice(BASE_MINUTES))}\u00a0₽ в месяц за ${formatNumber(BASE_MINUTES)} минут. Внедрение бесплатно.`
+                  : "Внедрение бесплатно. Цена фиксируется в договоре, минуты сверх пакета — 15\u00a0₽."}
+              </p>
+            </aside>
+          )}
         </div>
       </main>
     </div>
+  );
+}
+
+function Steps({ items }: { items: { title: string; text: string }[] }) {
+  return (
+    <ol className="mt-4">
+      {items.map((p, i) => (
+        <li key={p.title} className="grid grid-cols-[32px_1fr] border-t border-ink/[0.08] py-4">
+          <span className="text-[13px] leading-[24px] text-ink/70">0{i + 1}</span>
+          <div>
+            <p className="text-[16px] leading-[1.5] text-ink">{p.title}</p>
+            <p className="mt-1 text-[14px] leading-[1.5] text-driftwood">{p.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
   );
 }
 

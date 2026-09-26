@@ -5,8 +5,9 @@ import { verifyCaptcha } from "@/lib/captcha";
 import { moscowTime } from "@/lib/telegram";
 import { PD_CONSENT_VERSION } from "@/lib/legal";
 import { isValidEmail, isValidName } from "@/lib/validate";
+import { clampMinutes, formatNumber, monthlyPrice, tripsFor } from "@/lib/pricing";
 
-// Заявка на демо-доступ со страницы /demo
+// Заявка на демо-доступ со страницы /demo или на подключение со страницы /request
 export async function POST(request: Request) {
   const blocked = guardForm(request);
   if (blocked) return blocked;
@@ -38,16 +39,26 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: "captcha" }, { status: 403 });
   }
 
+  const isRequest = body.kind === "request";
+  // Объём из калькулятора на главной: приходит, только если человек открыл заявку оттуда
+  const minutes = body.minutes === undefined || body.minutes === null ? null : clampMinutes(Number(body.minutes));
+
   const result = await deliverLead({
-    title: `Демо: ${firstName} ${lastName}`,
-    heading: "Заявка на демо-доступ",
+    title: `${isRequest ? "Подключение" : "Демо"}: ${firstName} ${lastName}`,
+    heading: isRequest ? "Заявка на подключение" : "Заявка на демо-доступ",
     lines: [
       `Имя: ${firstName} ${lastName}`,
       `Телефон: ${formatPhone(phone)}`,
       `Email: ${email}`,
+      ...(isRequest && minutes !== null
+        ? [
+            `Объём: ${formatNumber(minutes)} минут в месяц (≈ ${formatNumber(tripsFor(minutes))} рейсов)`,
+            `Базовый тариф по калькулятору: ${formatNumber(monthlyPrice(minutes))} ₽ в месяц`,
+          ]
+        : []),
       "",
       `Согласие на обработку ПД: дано (редакция ${PD_CONSENT_VERSION})`,
-      `${moscowTime()} МСК · cargent.ru/demo`,
+      `${moscowTime()} МСК · cargent.ru/${isRequest ? "request" : "demo"}`,
     ],
   });
   if (!result.ok) return Response.json({ ok: false, error: result.error }, { status: result.status });
