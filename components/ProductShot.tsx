@@ -4,6 +4,8 @@ import Image from "next/image";
 import Topography from "./Topography";
 
 // Скриншот платформы: положите файл в public/product/platform.(png|jpg|webp)
+const VISIBLE_SHARE = 0.6;
+
 const CANDIDATES = ["platform.png", "platform.jpg", "platform.jpeg", "platform.webp"];
 
 // Размер нужен, чтобы место под картинку резервировалось в её пропорциях. Для PNG читаем из заголовка файла.
@@ -26,13 +28,15 @@ export default function ProductShot() {
 
   // Витрина: платформа на экране Mac без корпуса и клавиатуры, на подложке с линиями рельефа.
   // Экран повторяет пропорции скриншота; со снимком 2880 × 1800 он будет ровно 16:10, как у MacBook.
+  // Нижняя часть экрана уходит за край подложки: видно примерно 60% его высоты.
+  const visible = shot ? shot.width / (shot.height * VISIBLE_SHARE) : 16 / (10 * VISIBLE_SHARE);
   return (
-    <div className="relative overflow-hidden rounded-[4px] bg-bone px-4 py-8 sm:px-10 sm:py-12 lg:px-20 lg:py-16">
+    <div className="relative overflow-hidden rounded-[4px] bg-bone px-4 pt-8 sm:px-10 sm:pt-12 lg:px-20 lg:pt-16">
       <Topography />
-      <div className="relative mx-auto max-w-[1100px]">
+      <div className="relative mx-auto max-w-[1100px] overflow-hidden" style={{ aspectRatio: visible }}>
         {/* Экран: алюминиевый край, тёмная рамка, камера по центру сверху */}
-        <div className="rounded-[10px] bg-gradient-to-b from-stone to-mist p-[0.3%] shadow-[0_24px_48px_-24px_rgba(38,37,30,0.45)] sm:rounded-[18px]">
-          <div className="rounded-[9px] bg-ink px-[1.5%] pb-[1.5%] sm:rounded-[16px]">
+        <div className="rounded-t-[10px] bg-gradient-to-b from-stone to-mist px-[0.3%] pt-[0.3%] sm:rounded-t-[18px]">
+          <div className="rounded-t-[9px] bg-ink px-[1.5%] sm:rounded-t-[16px]">
             <div className="flex justify-center py-[0.6%]" aria-hidden="true">
               <span className="aspect-square w-[0.6%] min-w-[3px] rounded-full bg-ash/40" />
             </div>
