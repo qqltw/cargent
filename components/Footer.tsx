@@ -69,10 +69,10 @@ function FooterAnchor({ link, className }: { link: FooterLink; className: string
 export default function Footer() {
   return (
     <footer className="border-t border-stone bg-bone">
-      <div className="mx-auto grid max-w-[1300px] grid-cols-2 lg:grid-cols-[3fr_2fr_2fr_2fr_3fr]">
-        <div className="col-span-2 flex items-start px-4 py-10 md:px-6 lg:col-span-1 lg:items-center lg:justify-center lg:py-14">
+      <div className="mx-auto grid max-w-[1300px] grid-cols-1 md:grid-cols-2 lg:grid-cols-[3fr_2fr_2fr_2fr_3fr]">
+        <div className="flex justify-center px-4 py-14 md:col-span-2 md:justify-start md:px-6 md:py-10 lg:col-span-1 lg:items-center lg:justify-center lg:py-14">
           <Link href="/" aria-label="Cargent — на главную" className="text-ink">
-            <Logo className="h-7 w-auto lg:h-9" />
+            <Logo className="h-10 w-auto md:h-7 lg:h-9" />
           </Link>
         </div>
 
@@ -80,15 +80,15 @@ export default function Footer() {
           <nav
             key={col.title}
             aria-label={col.title}
-            className="border-t border-stone px-4 py-8 md:px-6 lg:border-l lg:border-t-0 lg:py-10"
+            className="mx-4 border-t border-stone px-5 py-8 md:mx-0 md:px-6 lg:border-l lg:border-t-0 lg:py-10"
           >
             <p className="text-[13px] text-ink/70">{col.title}</p>
-            <ul className="mt-4 space-y-3">
+            <ul className="mt-5 space-y-4 md:mt-4 md:space-y-3">
               {col.links.map((l) => (
                 <li key={l.label}>
                   <FooterAnchor
                     link={l}
-                    className="text-[14px] text-ink transition-colors duration-150 hover:text-ash"
+                    className="text-[17px] text-ink transition-colors duration-150 hover:text-ash md:text-[14px]"
                   />
                 </li>
               ))}
@@ -96,32 +96,32 @@ export default function Footer() {
           </nav>
         ))}
 
-        <div className="col-span-2 flex flex-col border-t border-stone lg:col-span-1 lg:border-l lg:border-t-0">
-          <div className="px-4 py-8 md:px-6 lg:py-10">
+        <div className="mx-4 flex flex-col border-t border-stone md:col-span-2 md:mx-0 lg:col-span-1 lg:border-l lg:border-t-0">
+          <div className="px-5 py-8 md:px-6 lg:py-10">
             <span aria-hidden="true" className="block h-1.5 w-1.5 bg-ember" />
             <p className="mt-4 max-w-[260px] text-[14px] leading-[1.4] text-ink">AI-агенты для грузоперевозок.</p>
             <p className="mt-1 max-w-[260px] text-[14px] leading-[1.5] text-ash">
               Поиск машины, контроль рейса и входящая линия 24/7 — в одной системе.
             </p>
           </div>
-          <nav aria-label="Документы" className="border-t border-stone px-4 py-8 md:px-6 lg:py-10">
+          <nav aria-label="Документы" className="border-t border-stone px-5 py-8 md:px-6 lg:py-10">
             <p className="text-[13px] text-ink/70">Документы</p>
-            <ul className="mt-4 space-y-3">
+            <ul className="mt-5 space-y-4 md:mt-4 md:space-y-3">
               {LEGAL.map((l) => (
                 <li key={l.href}>
-                  <FooterAnchor link={l} className="text-[14px] text-ash transition-colors duration-150 hover:text-ink" />
+                  <FooterAnchor link={l} className="text-[17px] text-ash transition-colors duration-150 hover:text-ink md:text-[14px]" />
                 </li>
               ))}
               <li>
-                <CookieSettingsButton className="text-[14px] text-ash transition-colors duration-150 hover:text-ink" />
+                <CookieSettingsButton className="text-[17px] text-ash transition-colors duration-150 hover:text-ink md:text-[14px]" />
               </li>
             </ul>
           </nav>
         </div>
       </div>
 
-      <div className="border-t border-stone">
-        <div className="mx-auto flex max-w-[1300px] flex-col gap-3 px-4 py-6 text-[12px] leading-[1.6] text-ink/70 md:px-6 lg:flex-row lg:items-center lg:justify-between">
+      <div className="mx-4 border-t border-stone md:mx-0">
+        <div className="mx-auto flex max-w-[1300px] flex-col gap-3 px-5 py-6 md:px-6 text-[12px] leading-[1.6] text-ink/70 md:px-6 lg:flex-row lg:items-center lg:justify-between">
           <span>
             © {new Date().getFullYear()} Cargent · ИП Чеботарев Владислав Иванович · ИНН 614006921167 · ОГРНИП 326619600107928
           </span>
