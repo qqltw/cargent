@@ -67,7 +67,7 @@ export default function Process() {
         lead="На каждом этапе понятно, что делаем мы и что остаётся у вас на руках."
       />
 
-      <ol className="mt-14">
+      <ol className="mt-10">
         <li className="hidden grid-cols-[220px_1fr_1fr] gap-8 pb-3 text-[13px] text-ink/70 md:grid">
           <span>Этап</span>
           <span>Что делаем</span>
@@ -94,7 +94,7 @@ export default function Process() {
         ))}
       </ol>
 
-      <div id="pricing" className="mt-24 grid scroll-mt-20 gap-10 md:mt-32 lg:grid-cols-[8fr_4fr] lg:gap-16">
+      <div id="pricing" className="mt-16 grid scroll-mt-20 gap-10 md:mt-20 lg:grid-cols-[8fr_4fr] lg:gap-16">
         <motion.div {...reveal()} className="min-w-0">
           <p className="text-[13px] text-ink/70">Стоимость</p>
           <h3 className="mt-4 text-[clamp(24px,2.4vw,30px)] leading-[1.25] tracking-[-0.015em] text-ink">

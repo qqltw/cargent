@@ -13,7 +13,7 @@ const ease = [0.16, 1, 0.3, 1] as const;
 // Финальный призыв перед подвалом — одинаковый на главной и внутренних страницах
 export default function CtaBanner() {
   return (
-    <section id="contact" className="scroll-mt-16 px-4 pb-16 md:px-6 md:pb-24 print:hidden">
+    <section id="contact" className="scroll-mt-16 px-4 pb-16 md:px-6 md:pb-20 print:hidden">
       <motion.div
         {...reveal()}
         className="relative mx-auto flex min-h-[420px] max-w-[1300px] items-center overflow-hidden rounded-[4px] bg-bone md:min-h-[520px]"

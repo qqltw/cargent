@@ -67,7 +67,7 @@ export default function Integrations({ partners }: { partners: Partner[] }) {
       {partners.map((p) => (
         <div
           key={p.id}
-          className="mt-16 grid gap-6 rounded-[4px] border border-ink/[0.06] bg-bone p-6 md:grid-cols-[5fr_7fr] md:items-center md:gap-10 md:p-8"
+          className="mt-12 grid gap-6 rounded-[4px] border border-ink/[0.06] bg-bone p-6 md:grid-cols-[5fr_7fr] md:items-center md:gap-10 md:p-8"
         >
           <div className="flex h-20 items-center">
             {p.logo ? (

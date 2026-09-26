@@ -26,7 +26,7 @@ export default function Hero({ shot }: { shot: ReactNode }) {
   const shotY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [40, 0]);
 
   return (
-    <section className="px-4 pb-16 pt-[104px] md:px-6 md:pb-24 md:pt-[128px]">
+    <section className="px-4 pb-12 pt-[104px] md:px-6 md:pb-16 md:pt-[128px]">
       <div className="mx-auto max-w-[1300px]">
         <div className="grid gap-6 lg:grid-cols-[7fr_5fr] lg:items-end lg:gap-16">
           <div>
@@ -87,7 +87,7 @@ export default function Hero({ shot }: { shot: ReactNode }) {
 
         <motion.dl
           {...reveal()}
-          className="mt-14 grid grid-cols-2 gap-x-6 gap-y-8 md:mt-20 md:grid-cols-4 md:gap-x-8"
+          className="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 md:mt-14 md:grid-cols-4 md:gap-x-8"
         >
           {TRUST.map((t) => (
             <div key={t.value} className="border-t border-stone pt-4">

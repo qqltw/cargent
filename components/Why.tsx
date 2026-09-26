@@ -78,7 +78,7 @@ function Mark({ v, ours }: { v: boolean | string; ours?: boolean }) {
 
 export default function Why() {
   return (
-    <Section id="why" className="bg-ink text-parchment">
+    <Section id="why" className="bg-ink pt-8 text-parchment md:pt-12">
       <SectionHead
         dark
         eyebrow="Почему Cargent"
@@ -86,7 +86,7 @@ export default function Why() {
         lead="Робот обзванивает по скрипту, но не торгуется. Человек торгуется, но не масштабируется. Агент Cargent делает и то и другое."
       />
 
-      <div className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
+      <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
         {VERSUS.map((v, i) => (
           <motion.div key={v.vs} {...reveal(i * 0.05)} className="border-t border-parchment/40 pt-5">
             <p className="text-[13px] text-parchment/60">{v.vs}</p>
@@ -105,7 +105,7 @@ export default function Why() {
         ))}
       </div>
 
-      <motion.div {...reveal()} className="mt-20 overflow-x-auto md:mt-24">
+      <motion.div {...reveal()} className="mt-12 overflow-x-auto md:mt-16">
         <table className="w-full min-w-[720px] border-collapse text-left text-[15px]">
           <thead>
             <tr className="text-[13px] text-parchment/60">
@@ -135,7 +135,7 @@ export default function Why() {
         </table>
       </motion.div>
 
-      <div className="mt-20 grid gap-10 md:mt-28 md:grid-cols-2 md:gap-x-8 md:gap-y-12 lg:grid-cols-4">
+      <div className="mt-12 grid gap-10 md:mt-16 md:grid-cols-2 md:gap-x-8 md:gap-y-12 lg:grid-cols-4">
         {APPROACH.map((a, i) => (
           <motion.div key={a.title} {...reveal(i * 0.05)} className="border-t border-parchment/15 pt-5">
             <span className="text-[13px] text-parchment/60">0{i + 1}</span>

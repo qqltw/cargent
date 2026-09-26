@@ -48,7 +48,7 @@ export default function Vision() {
         lead="Мы начали со звонков перевозчикам. Цель — чтобы вся телефонная и учётная рутина рейса жила в одной системе, а логист занимался клиентами и решениями."
       />
 
-      <ol ref={listRef} className="relative mt-16 grid gap-10 md:grid-cols-4 md:gap-8">
+      <ol ref={listRef} className="relative mt-10 grid gap-10 md:grid-cols-4 md:gap-8">
         <motion.div
           aria-hidden="true"
           initial={{ scaleX: 0 }}
