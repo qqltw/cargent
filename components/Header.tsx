@@ -65,7 +65,7 @@ export default function Header() {
       <div className="px-4 md:px-6">
       <div className="relative mx-auto flex h-[52px] max-w-[1300px] items-center justify-between">
         <Link href="/" aria-label="Cargent — на главную" className="text-ink">
-          <Logo className="h-[17px] w-auto" />
+          <Logo className="h-[20px] w-auto" />
         </Link>
 
         <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 lg:flex" aria-label="Основное меню">

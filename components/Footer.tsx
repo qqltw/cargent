@@ -72,7 +72,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-[1300px] grid-cols-1 md:grid-cols-2 lg:grid-cols-[3fr_2fr_2fr_2fr_3fr]">
         <div className="flex justify-center px-4 py-14 md:col-span-2 md:justify-start md:px-6 md:py-10 lg:col-span-1 lg:items-center lg:justify-center lg:py-14">
           <Link href="/" aria-label="Cargent — на главную" className="text-ink">
-            <Logo className="h-10 w-auto md:h-7 lg:h-9" />
+            <Logo className="h-[46px] w-auto md:h-8 lg:h-[42px]" />
           </Link>
         </div>
 

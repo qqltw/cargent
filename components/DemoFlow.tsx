@@ -175,7 +175,7 @@ export default function DemoFlow({
       <header className="px-4 md:px-6">
         <div className="mx-auto flex h-[52px] max-w-[1300px] items-center justify-between">
           <Link href="/" aria-label="Cargent — на главную" className="text-ink">
-            <Logo className="h-[17px] w-auto" />
+            <Logo className="h-[20px] w-auto" />
           </Link>
           <Link href="/" className="text-[14px] text-ink/60 transition-colors hover:text-ink">
             ← Вернуться на сайт
