@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Integrations from "@/components/Integrations";
+import PhotoBand from "@/components/PhotoBand";
 import Problem from "@/components/Problem";
 import Process from "@/components/Process";
 import Products from "@/components/Products";
@@ -26,6 +27,7 @@ export default async function Home() {
         <Products />
         <Integrations partners={partners} />
         <Process />
+        <PhotoBand />
         <Why />
         <Faq />
         <Vision />

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useInView } from "motion/react";
 import { Section, SectionHead, reveal } from "./ui";
@@ -9,6 +10,8 @@ const AGENTS = [
   {
     n: "01",
     accent: "forest",
+    photo: "/photos/terminal.jpg",
+    alt: "Контейнерный терминал: тягач с контейнером проезжает мимо кранов",
     title: "Поиск машины",
     benefit: "Логист получает готовые варианты, а не сорок звонков.",
     does: [
@@ -21,6 +24,8 @@ const AGENTS = [
   {
     n: "02",
     accent: "amber",
+    photo: "/photos/night.jpg",
+    alt: "Фура ночью на мокрой трассе",
     title: "Контроль перевозки",
     benefit: "О проблеме в пути вы узнаёте первыми, а не от клиента.",
     does: [
@@ -33,6 +38,8 @@ const AGENTS = [
   {
     n: "03",
     accent: "crimson",
+    photo: "/photos/warehouse.jpg",
+    alt: "Погрузка полуприцепа у складских ворот",
     title: "Входящая линия 24/7",
     benefit: "Ни один звонок клиента или перевозчика не теряется.",
     does: [
@@ -56,25 +63,29 @@ const SEGMENTS = [
     name: "Экспедиторские компании",
     pain: "Десятки заявок в день, по каждой — торг с перевозчиками. Рост упирается в число логистов.",
     setup: ["Поиск машины", "Контроль перевозки"],
-    result: "Логист закрывает больше заявок без расширения штата, торг идёт в заданных рамках маржи.",
+    result:
+      "Логист закрывает больше заявок без расширения штата, торг идёт в заданных рамках маржи.",
   },
   {
     name: "Грузовладельцы и производства",
     pain: "Регулярные направления, жёсткие окна погрузки и выгрузки, склад и клиенты ждут статус.",
     setup: ["Поиск машины", "Контроль перевозки"],
-    result: "Машины под регулярные направления находятся заранее, склад знает статус без звонков.",
+    result:
+      "Машины под регулярные направления находятся заранее, склад знает статус без звонков.",
   },
   {
     name: "Транспортные компании с парком",
     pain: "Водители, клиенты и диспетчеры звонят одновременно, ночью звонки уходят в никуда.",
     setup: ["Контроль перевозки", "Входящая линия"],
-    result: "Статусы рейсов собираются автоматически, каждое обращение попадает в систему.",
+    result:
+      "Статусы рейсов собираются автоматически, каждое обращение попадает в систему.",
   },
   {
     name: "Дистрибуция и 3PL",
     pain: "Много точек выгрузки и получателей, у каждого вопрос «где груз?».",
     setup: ["Контроль перевозки", "Входящая линия"],
-    result: "Получатели узнают статус от агента, логисты заняты исключениями, а не справками.",
+    result:
+      "Получатели узнают статус от агента, логисты заняты исключениями, а не справками.",
   },
 ];
 
@@ -98,26 +109,58 @@ export default function Products() {
           <motion.article
             key={a.n}
             {...reveal(i * 0.06)}
-            className="relative flex flex-col overflow-hidden rounded-[4px] border border-ink/[0.06] bg-parchment p-6 transition-[translate,box-shadow] duration-300 ease-standard hover:-translate-y-0.5 hover:shadow-lg"
+            className="group relative flex flex-col overflow-hidden rounded-[4px] border border-ink/[0.06] bg-parchment transition-[translate,box-shadow] duration-300 ease-standard hover:-translate-y-0.5 hover:shadow-lg"
           >
+            <div className="relative aspect-[16/10] overflow-hidden bg-linen">
+              <motion.div
+                initial={{ scale: 1.08, opacity: 0 }}
+                animate={cardsInView ? { scale: 1, opacity: 1 } : undefined}
+                transition={{
+                  duration: 1.2,
+                  delay: i * 0.1,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="absolute inset-0"
+              >
+                <Image
+                  src={a.photo}
+                  alt={a.alt}
+                  fill
+                  sizes="(min-width: 768px) 33vw, 100vw"
+                  className="object-cover transition-transform duration-700 ease-standard group-hover:scale-[1.04]"
+                />
+              </motion.div>
+            </div>
             <motion.span
               aria-hidden="true"
               initial={{ scaleX: 0 }}
               animate={{ scaleX: cardsInView ? 1 : 0 }}
-              transition={{ duration: 0.9, delay: 0.2 + i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+              transition={{
+                duration: 0.9,
+                delay: 0.2 + i * 0.1,
+                ease: [0.16, 1, 0.3, 1],
+              }}
               className={`absolute inset-x-0 top-0 h-[3px] origin-left ${ACCENT[a.accent].bar}`}
             />
-            <span className={`text-[13px] ${ACCENT[a.accent].text}`}>{a.n}</span>
-            <h3 className="mt-3 text-[22px] leading-[1.3] tracking-[-0.005em] text-ink">{a.title}</h3>
-            <p className="mt-2 text-[16px] leading-[1.5] text-driftwood">{a.benefit}</p>
-            <ul className="mt-6 space-y-2.5 border-t border-ink/[0.06] pt-5 text-[14px] leading-[1.45] text-ink">
-              {a.does.map((d) => (
-                <li key={d} className="grid grid-cols-[16px_1fr] gap-2">
-                  <span className="text-ink/70">—</span>
-                  {d}
-                </li>
-              ))}
-            </ul>
+            <div className="flex flex-1 flex-col p-6">
+              <span className={`text-[13px] ${ACCENT[a.accent].text}`}>
+                {a.n}
+              </span>
+              <h3 className="mt-3 text-[22px] leading-[1.3] tracking-[-0.005em] text-ink">
+                {a.title}
+              </h3>
+              <p className="mt-2 text-[16px] leading-[1.5] text-driftwood">
+                {a.benefit}
+              </p>
+              <ul className="mt-6 space-y-2.5 border-t border-ink/[0.06] pt-5 text-[14px] leading-[1.45] text-ink">
+                {a.does.map((d) => (
+                  <li key={d} className="grid grid-cols-[16px_1fr] gap-2">
+                    <span className="text-ink/70">—</span>
+                    {d}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </motion.article>
         ))}
       </div>
@@ -126,20 +169,33 @@ export default function Products() {
         {...reveal()}
         className="mt-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 text-[16px] leading-[1.5] text-ink"
       >
-        <span>Вся система входит в подписку — платите только за минуты разговоров.</span>
-        <a href="#pricing" className="text-[14px] text-ember underline-offset-4 hover:underline">
+        <span>
+          Вся система входит в подписку — платите только за минуты разговоров.
+        </span>
+        <a
+          href="#pricing"
+          className="text-[14px] text-ember underline-offset-4 hover:underline"
+        >
           Тарифы →
         </a>
       </motion.p>
 
-      <motion.div {...reveal()} id="segments" className="mt-24 scroll-mt-20 md:mt-32">
+      <motion.div
+        {...reveal()}
+        id="segments"
+        className="mt-24 scroll-mt-20 md:mt-32"
+      >
         <p className="text-[13px] text-ink/70">Для вашего бизнеса</p>
         <h3 className="mt-4 max-w-[640px] text-[clamp(24px,2.4vw,30px)] leading-[1.25] tracking-[-0.015em] text-ink">
           Выберите свою модель — покажем, что подключить
         </h3>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[4fr_8fr] lg:gap-16">
-          <div role="tablist" aria-label="Тип бизнеса" className="flex flex-col">
+          <div
+            role="tablist"
+            aria-label="Тип бизнеса"
+            className="flex flex-col"
+          >
             {SEGMENTS.map((s, i) => (
               <button
                 key={s.name}
@@ -151,12 +207,19 @@ export default function Products() {
                 }`}
               >
                 {s.name}
-                <span className={`text-[13px] ${i === active ? "text-ember" : "text-transparent"}`}>●</span>
+                <span
+                  className={`text-[13px] ${i === active ? "text-ember" : "text-transparent"}`}
+                >
+                  ●
+                </span>
               </button>
             ))}
           </div>
 
-          <div role="tabpanel" className="min-h-[300px] rounded-[4px] border border-ink/[0.06] bg-parchment p-6 md:p-8">
+          <div
+            role="tabpanel"
+            className="min-h-[300px] rounded-[4px] border border-ink/[0.06] bg-parchment p-6 md:p-8"
+          >
             <AnimatePresence mode="wait">
               <motion.div
                 key={seg.name}
@@ -168,13 +231,18 @@ export default function Products() {
               >
                 <div>
                   <p className="text-[13px] text-ink/70">Что обычно болит</p>
-                  <p className="mt-3 text-[16px] leading-[1.5] text-ink">{seg.pain}</p>
+                  <p className="mt-3 text-[16px] leading-[1.5] text-ink">
+                    {seg.pain}
+                  </p>
                 </div>
                 <div>
                   <p className="text-[13px] text-ink/70">Что подключаем</p>
                   <ul className="mt-3 flex flex-wrap gap-1.5">
                     {seg.setup.map((s) => (
-                      <li key={s} className="rounded-[4px] bg-linen px-2.5 py-1 text-[14px] text-ink">
+                      <li
+                        key={s}
+                        className="rounded-[4px] bg-linen px-2.5 py-1 text-[14px] text-ink"
+                      >
                         {s}
                       </li>
                     ))}
@@ -182,13 +250,18 @@ export default function Products() {
                 </div>
                 <div>
                   <p className="text-[13px] text-ink/70">Что получаете</p>
-                  <p className="mt-3 text-[18px] leading-[1.45] text-ink">{seg.result}</p>
+                  <p className="mt-3 text-[18px] leading-[1.45] text-ink">
+                    {seg.result}
+                  </p>
                 </div>
               </motion.div>
             </AnimatePresence>
             <p className="mt-10 border-t border-ink/[0.06] pt-5 text-[14px] text-ash">
               Не нашли свою модель?{" "}
-              <Link href="/demo" className="text-ember underline-offset-4 hover:underline">
+              <Link
+                href="/demo"
+                className="text-ember underline-offset-4 hover:underline"
+              >
                 Настроим сценарий под ваш процесс →
               </Link>
             </p>
