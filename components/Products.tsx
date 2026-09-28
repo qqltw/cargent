@@ -49,6 +49,20 @@ const AGENTS = [
       "Передаёт обращение ответственному логисту",
     ],
   },
+  {
+    n: "04",
+    accent: "verdant",
+    photo: "/photos/problem-office.jpg",
+    alt: "Логист говорит по телефону и записывает детали в блокнот",
+    title: "Документы и оплаты",
+    benefit: "Документы возвращаются, счета оплачиваются — без напоминаний вручную.",
+    does: [
+      "Следит за возвратом оригиналов документов по рейсам",
+      "Напоминает об оплате счетов клиентам и экспедиторам",
+      "Отправляет письмо и дозванивается, если ответа нет",
+      "Присылает вам итог: что обещали и к какому сроку",
+    ],
+  },
 ];
 
 // Полные имена классов, чтобы Tailwind их увидел
@@ -56,6 +70,7 @@ const ACCENT: Record<string, string> = {
   forest: "bg-forest",
   amber: "bg-amber",
   crimson: "bg-crimson",
+  verdant: "bg-verdant",
 };
 
 const SEGMENTS = [
@@ -64,7 +79,7 @@ const SEGMENTS = [
     photo: "/photos/seg-forwarders.jpg",
     alt: "Логист говорит по телефону в светлом офисе, за окном краны порта",
     pain: "Десятки заявок в день, по каждой — торг с перевозчиками. Рост упирается в число логистов.",
-    setup: ["Поиск машины", "Контроль перевозки"],
+    setup: ["Поиск машины", "Контроль перевозки", "Документы и оплаты"],
     result:
       "Логист закрывает больше заявок без расширения штата, торг идёт в заданных рамках маржи.",
   },
@@ -91,7 +106,7 @@ const SEGMENTS = [
     photo: "/photos/seg-3pl.jpg",
     alt: "Сотрудники распределительного центра со сканерами у стеллажей",
     pain: "Много точек выгрузки и получателей, у каждого вопрос «где груз?».",
-    setup: ["Контроль перевозки", "Входящая линия"],
+    setup: ["Контроль перевозки", "Входящая линия", "Документы и оплаты"],
     result:
       "Получатели узнают статус от агента, логисты заняты исключениями, а не справками.",
   },
@@ -114,7 +129,7 @@ export default function Products() {
 
       <div
         ref={cardsRef}
-        className="mt-10 grid gap-px overflow-hidden rounded-[4px] bg-ink/10 md:grid-cols-3"
+        className="mt-10 grid gap-px overflow-hidden rounded-[4px] bg-ink/10 md:grid-cols-2 xl:grid-cols-4"
       >
         {AGENTS.map((a, i) => (
           <motion.article
@@ -137,7 +152,7 @@ export default function Products() {
                   src={a.photo}
                   alt={a.alt}
                   fill
-                  sizes="(min-width: 768px) 33vw, 100vw"
+                  sizes="(min-width: 1280px) 25vw, (min-width: 768px) 50vw, 100vw"
                   className="object-cover transition-transform duration-700 ease-standard group-hover:scale-[1.04]"
                 />
               </motion.div>

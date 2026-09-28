@@ -9,6 +9,7 @@ import Problem from "@/components/Problem";
 import Process from "@/components/Process";
 import Products from "@/components/Products";
 import ProductShot from "@/components/ProductShot";
+import Team from "@/components/Team";
 import Vision from "@/components/Vision";
 import Why from "@/components/Why";
 import { getPartners } from "@/lib/content";
@@ -28,6 +29,7 @@ export default async function Home() {
         <Integrations partners={partners} />
         <PhotoBand />
         <Why />
+        <Team />
         <Process />
         <Faq />
         <Vision />

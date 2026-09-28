@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import DemoFlow from "@/components/DemoFlow";
-import { clampMinutes, clampTrips, type Plan } from "@/lib/pricing";
+import { PLAN_NAMES, clampMinutes, clampTrips, type Plan } from "@/lib/pricing";
 
 export const metadata: Metadata = {
   title: "Заявка на подключение",
@@ -21,6 +21,6 @@ export default async function RequestPage({
     Number.isFinite(trips) && Number.isFinite(minutes)
       ? { trips: clampTrips(trips), minutes: clampMinutes(minutes) }
       : undefined;
-  const plan: Plan | undefined = q.plan === "base" || q.plan === "enterprise" ? q.plan : undefined;
+  const plan: Plan | undefined = typeof q.plan === "string" && Object.hasOwn(PLAN_NAMES, q.plan) ? (q.plan as Plan) : undefined;
   return <DemoFlow kind="request" volume={volume} plan={plan} />;
 }

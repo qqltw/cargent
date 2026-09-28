@@ -10,7 +10,7 @@ import PhoneInput from "./PhoneInput";
 import { reachGoal } from "@/lib/analytics";
 import { isValidPhone } from "@/lib/phone";
 import { isValidEmail, isValidName } from "@/lib/validate";
-import { BASE_MINUTES, BASE_PRICE, formatNumber, type Plan } from "@/lib/pricing";
+import { BASE_MINUTES, BASE_PRICE, PLAN_NAMES, formatNumber, quote, type Plan } from "@/lib/pricing";
 
 type Step = 1 | 2 | 3;
 
@@ -54,8 +54,6 @@ const PERKS = [
 
 // Объём и тариф, выбранные в блоке «Стоимость» на главной
 export type Volume = { trips: number; minutes: number };
-
-const PLAN_NAMES: Record<Plan, string> = { base: "Базовый", enterprise: "Enterprise" };
 
 export default function DemoFlow({
   kind = "demo",
@@ -408,7 +406,9 @@ export default function DemoFlow({
               <p className="mt-2 border-t border-ink/[0.08] pt-4 text-[14px] leading-[1.5] text-ash">
                 {plan === "enterprise"
                   ? "Цену минуты и условия рассчитаем под ваш объём. Внедрение бесплатно."
-                  : `Базовый тариф — ${formatNumber(BASE_PRICE)}\u00a0₽ в месяц за ${formatNumber(BASE_MINUTES)} минут. Внедрение бесплатно.`}
+                  : volume
+                    ? `По вашему объёму — ≈ ${formatNumber(quote(volume.minutes).price)}\u00a0₽ в месяц. Внедрение бесплатно.`
+                    : `Базовый тариф — ${formatNumber(BASE_PRICE)}\u00a0₽ в месяц за ${formatNumber(BASE_MINUTES)} минут. Внедрение бесплатно.`}
               </p>
             </aside>
           )}

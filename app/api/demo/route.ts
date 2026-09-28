@@ -5,7 +5,7 @@ import { verifyCaptcha } from "@/lib/captcha";
 import { moscowTime } from "@/lib/telegram";
 import { PD_CONSENT_VERSION } from "@/lib/legal";
 import { isValidEmail, isValidName } from "@/lib/validate";
-import { clampMinutes, clampTrips, formatNumber } from "@/lib/pricing";
+import { PLAN_NAMES, clampMinutes, clampTrips, formatNumber, type Plan } from "@/lib/pricing";
 
 // Заявка на демо-доступ со страницы /demo или на подключение со страницы /request
 export async function POST(request: Request) {
@@ -43,7 +43,7 @@ export async function POST(request: Request) {
   // Объём и тариф из блока «Стоимость» на главной: приходят, только если человек открыл заявку оттуда
   const trips = body.trips == null ? null : clampTrips(Number(body.trips));
   const minutes = body.minutes == null ? null : clampMinutes(Number(body.minutes));
-  const plan = body.plan === "base" ? "Базовый" : body.plan === "enterprise" ? "Enterprise" : null;
+  const plan = typeof body.plan === "string" && Object.hasOwn(PLAN_NAMES, body.plan) ? PLAN_NAMES[body.plan as Plan] : null;
 
   const result = await deliverLead({
     title: `${isRequest ? "Подключение" : "Демо"}: ${firstName} ${lastName}`,

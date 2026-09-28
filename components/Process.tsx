@@ -8,13 +8,17 @@ import RangeField from "./RangeField";
 import {
   BASE_MINUTES,
   BASE_PRICE,
+  ENTERPRISE,
   EXTRA_MINUTE,
   MINUTES,
+  VOLUME_RATES,
   TRIPS,
   clampMinutes,
   clampTrips,
   formatNumber,
+  formatRate,
   minutesForTrips,
+  quote,
   tripsForMinutes,
   type Plan,
 } from "@/lib/pricing";
@@ -61,7 +65,7 @@ const PLANS: { plan: Plan; name: string; note: string; items: string[]; cta: str
   {
     plan: "base",
     name: "Базовый",
-    note: `${formatNumber(BASE_MINUTES)} минут разговоров в пакете, дальше ${EXTRA_MINUTE}\u00a0₽ за минуту.`,
+    note: `${formatNumber(BASE_MINUTES)} минут разговоров в пакете, дальше ${EXTRA_MINUTE}\u00a0₽ за минуту. От ${formatNumber(VOLUME_RATES[0].from)} минут в месяц — все минуты по ${formatRate(VOLUME_RATES[0].rate)}\u00a0₽.`,
     items: [
       "Мультиагентная система целиком",
       "Интеграции ATI.SU, Битрикс24, 1С",
@@ -74,9 +78,8 @@ const PLANS: { plan: Plan; name: string; note: string; items: string[]; cta: str
   {
     plan: "enterprise",
     name: "Enterprise",
-    note: "Для компаний с большим потоком рейсов, несколькими отделами или филиалами.",
+    note: `От ${formatNumber(ENTERPRISE.from)} минут в месяц — ${formatRate(ENTERPRISE.rate)}\u00a0₽ за минуту. Для большого потока рейсов, нескольких отделов или филиалов.`,
     items: [
-      "Цена минуты под ваш объём",
       "Интеграции с вашими системами и телефонией",
       "Сценарии под каждое направление",
       "Несколько отделов и филиалов",
@@ -90,6 +93,7 @@ export default function Process() {
   // Ползунки связаны: рейсы пересчитываются в минуты и обратно, ≈ 35 минут на рейс
   const [trips, setTrips] = useState(TRIPS.initial);
   const [minutes, setMinutes] = useState(minutesForTrips(TRIPS.initial));
+  const q = quote(minutes);
   const volume = `trips=${trips}&minutes=${minutes}`;
 
   function changeTrips(n: number) {
@@ -164,6 +168,21 @@ export default function Process() {
               ≈ <span className="tabular-nums">{formatNumber(minutes)}</span> минут разговоров*
             </p>
 
+            <div className="mt-6 border-t border-ink/[0.08] pt-5">
+              <p className="flex flex-wrap items-baseline gap-x-2 text-ink">
+                <span className="text-[clamp(26px,2.4vw,32px)] leading-[1.2] tracking-[-0.02em] tabular-nums">
+                  ≈ {formatNumber(q.price)}&nbsp;₽
+                </span>
+                <span className="text-[15px] text-driftwood">/мес</span>
+              </p>
+              <p className="mt-2 text-[15px] leading-[1.5] text-driftwood">
+                <span className="text-ember">≈ {formatRate(q.rate)}&nbsp;₽ за минуту</span>
+                {q.plan === "enterprise" ? " · тариф Enterprise" : ""}
+                <br />
+                <span className="tabular-nums">{q.note}</span>
+              </p>
+            </div>
+
             <div className="mt-8 flex flex-col gap-7">
               <RangeField id="trips" label="Рейсов в месяц" {...TRIPS} value={trips} onChange={changeTrips} />
               <RangeField id="minutes" label="Минут в месяц" {...MINUTES} value={minutes} onChange={changeMinutes} />
@@ -174,7 +193,7 @@ export default function Process() {
               зависит от направления и базы.
             </p>
             <div className="mt-auto pt-8">
-              <PrimaryButton href={`/request?${volume}`} className="w-full justify-center py-[0.95em] text-[15px]">
+              <PrimaryButton href={`/request?plan=${q.plan}&${volume}`} className="w-full justify-center py-[0.95em] text-[15px]">
                 Обсудить этот объём
               </PrimaryButton>
             </div>
