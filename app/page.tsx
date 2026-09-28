@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Integrations from "@/components/Integrations";
 import PhotoBand from "@/components/PhotoBand";
+import Platform from "@/components/Platform";
 import Problem from "@/components/Problem";
 import Process from "@/components/Process";
 import Products from "@/components/Products";
@@ -25,6 +26,7 @@ export default async function Home() {
       <main>
         <Hero shot={<ProductShot />} />
         <Problem />
+        <Platform />
         <Products />
         <Integrations partners={partners} />
         <PhotoBand />
