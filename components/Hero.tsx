@@ -10,6 +10,8 @@ const rise = (delay: number) => ({
   transition: { duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] as const },
 });
 
+const AGENTS = ["Поиск машины", "Контроль перевозки", "Входящая линия 24/7", "Документы и оплаты"];
+
 const TRUST = [
   { value: "20+", count: 20, rest: "+", label: "звонков одновременно — предел задаёт только ваша телефония" },
   { value: "24/7", label: "ночью, в выходные и праздники, без смен и переработок" },
@@ -38,16 +40,29 @@ export default function Hero({ shot }: { shot: ReactNode }) {
               {...rise(0.06)}
               className="mt-5 text-[clamp(36px,4.4vw,60px)] font-normal leading-[1.08] tracking-[-0.03em] text-ink"
             >
-              Агент находит машину, торгуется и&nbsp;ведёт рейс —{" "}
-              <span className="text-ember">логист только принимает решение</span>
+              Платформа, в&nbsp;которой работают AI-агенты,{" "}
+              <span className="text-ember">обученные специально для логистики</span>
             </motion.h1>
+
+            <motion.ul {...rise(0.1)} className="mt-6 flex flex-wrap gap-2">
+              {AGENTS.map((a) => (
+                <li key={a}>
+                  <a
+                    href="#products"
+                    className="inline-flex rounded-[4px] border border-stone px-3 py-1.5 text-[14px] text-ink transition-colors hover:bg-bone"
+                  >
+                    {a}
+                  </a>
+                </li>
+              ))}
+            </motion.ul>
           </div>
 
           <div className="lg:pb-2">
             <motion.p {...rise(0.12)} className="text-[17px] leading-[1.5] text-driftwood md:text-[18px]">
-              Голосовой агент обзванивает вашу базу и&nbsp;перевозчиков с&nbsp;ATI.SU, договаривается
-              строго в&nbsp;пределах вашей ставки и&nbsp;созванивается с&nbsp;водителем до выгрузки.
-              Каждый разговор, ставка и&nbsp;запись — в&nbsp;одной системе.
+              Агенты ищут машины, ведут рейсы, принимают входящие звонки и&nbsp;возвращают документы
+              с&nbsp;оплатами. Звонят, пишут и&nbsp;торгуются строго в&nbsp;пределах вашей ставки,
+              а&nbsp;итоги сами попадают в&nbsp;ATI.SU, Битрикс24 и&nbsp;1С.
             </motion.p>
 
             <motion.div {...rise(0.18)} className="mt-7 flex flex-wrap items-center gap-2">
@@ -82,7 +97,6 @@ export default function Hero({ shot }: { shot: ReactNode }) {
           <span className="text-ink">Битрикс24</span>
           <span aria-hidden="true">·</span>
           <span className="text-ink">1С</span>
-          <span>→</span>
         </motion.a>
 
         <motion.dl
