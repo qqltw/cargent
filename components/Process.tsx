@@ -147,7 +147,7 @@ export default function Process() {
         <motion.div {...reveal()} className="max-w-[720px]">
           <p className="text-[13px] text-ink/70">Стоимость</p>
           <h3 className="mt-4 text-[clamp(24px,2.4vw,30px)] leading-[1.25] tracking-[-0.015em] text-ink">
-            Платите за минуты разговоров, а не за смены
+            Платите только за минуты разговоров
           </h3>
           <p className="mt-4 text-[16px] leading-[1.5] text-driftwood">
             В подписку входит всё, что описано на сайте, отдельно ничего докупать не нужно. Укажите, сколько рейсов

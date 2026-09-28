@@ -14,7 +14,7 @@ const LAYERS = [
   },
   {
     title: "Люди видят всё в одном окне",
-    text: "Дашборд, заявки и карточки перевозчиков. Логист подключается там, где нужно решение, а не очередной звонок.",
+    text: "Дашборд, заявки и карточки перевозчиков. Логист подключается, когда нужно его решение.",
   },
   {
     title: "Работают внутри ваших систем",
@@ -83,11 +83,11 @@ export default function Platform() {
         <motion.div {...reveal()} className="lg:col-start-1 lg:row-start-1">
           <p className="text-[13px] text-ink/70">Платформа</p>
           <h2 className="mt-5 max-w-[560px] text-[clamp(32px,4vw,52px)] font-normal leading-[1.1] tracking-[-0.03em] text-ink">
-            Не обзвонщик, а&nbsp;<span className="text-ember">платформа для логистики</span>
+            Одна платформа для&nbsp;<span className="text-ember">AI-агентов в&nbsp;логистике</span>
           </h2>
           <p className="mt-5 max-w-[520px] text-[18px] leading-[1.5] text-driftwood">
-            Агентам мало уметь звонить. Им нужны правила, память и&nbsp;доступ к&nbsp;вашим системам — всё это
-            Cargent даёт из&nbsp;коробки.
+            Платформа задаёт агентам правила, хранит историю разговоров и&nbsp;связывает их с&nbsp;ATI.SU, Битрикс24
+            и&nbsp;1С. Всё это работает с&nbsp;первого дня.
           </p>
           <PrimaryButton href="#products" className="mt-8">
             Смотреть агентов
