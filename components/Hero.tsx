@@ -33,7 +33,7 @@ export default function Hero({ shot }: { shot: ReactNode }) {
         <div className="grid gap-6 lg:grid-cols-[7fr_5fr] lg:items-end lg:gap-16">
           <div>
             <motion.p {...rise(0)} className="text-[13px] text-ink/70">
-              Cargent · AI-агенты для грузоперевозок
+              Для перевозчиков, экспедиторов, грузовладельцев и 3PL
             </motion.p>
 
             <motion.h1
